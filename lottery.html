@@ -11,12 +11,12 @@
        1字でも変えるときは、先に本部へ。
      ★2026-12-24 足しました（オーナーさまのご決定4つ）
        1 押す前の画面に、景品を横に並べる（写真だけ・JCJステッカーは並べません）
-       2 STARTの下に「協賛」の見出しと社名（★ロゴは使いません。文字だけです）
+       2 STARTの下に「景品提供」の見出しと社名（★ロゴは使いません。文字だけです）
        3 当たったあとの画面に「ご提供：◯◯」
        4 メーカー名と協賛の社名は、抽選のスプレッドシートで管理します
          ・メーカー名 … LotteryInventory のいちばん右の列（見出し「メーカー」）
          ・協賛の社名 … LotterySponsors というタブ（A列に1行1社）
-       🛑 新しく出る文字は「協賛」と「ご提供：」だけです。ほかの文は1字も変えていません。 -->
+       🛑 新しく出る文字は「景品提供」と「ご提供：」だけです。ほかの文は1字も変えていません。 -->
 <style>
   :root { --primary: #4e342e; --bg: #fdfaf7; --accent: #d4a373; }
   body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--bg); margin: 0;
@@ -54,7 +54,7 @@
   .prize-row img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px;
                    background: #f3ece7; display: block; box-shadow: 0 3px 8px rgba(78,52,46,.12); }
 
-  /* ★2026-12-24 足しました＝STARTの下の「協賛」。★ロゴは使いません。文字だけです。 */
+  /* ★2026-12-24 足しました＝STARTの下の「景品提供」。★2026-12-24 オーナーさまご決定＝協賛はお金をいただく枠にするため、品物は「景品提供」。★ロゴは使いません。文字だけです。 */
   .sponsor { margin-top: 24px; }
   .sponsor-head { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--accent); }
   .sponsor-names { font-size: 15px; line-height: 2.0; letter-spacing: .04em; color: #1A1A1A; margin: 2px 0 0; }
@@ -82,7 +82,7 @@
     <button class="btn-start" id="btnDraw">START</button>
     <!-- ★2026-12-24 足しました＝協賛（社名が1社も無いときは出ません） -->
     <div id="sponsor" class="sponsor hidden">
-      <div class="sponsor-head">協賛</div>
+      <div class="sponsor-head">景品提供</div>
       <p id="sponsorNames" class="sponsor-names"></p>
     </div>
   </div>
