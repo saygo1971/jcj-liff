@@ -621,11 +621,15 @@
          + (ckNo ? ('&ck=' + encodeURIComponent(ckNo)) : ''))
       : "";
     const recordHtml =
-      '<div style="text-align:center;font-size:13px;font-weight:700;color:#2B5D4F;margin:14px 0 2px;line-height:1.7">コーヒー日記に一杯が残ります。<br>あとから書き足せます。</div>' +
       '<div class="recsec">' +
         '<div class="rectitle">今日の一杯は？</div>' +
         '<div class="fine" style="margin-top:4px">まだ香りが残っているうちに。</div>' +
-        '<a id="recordBtn" class="rec"' + (recUrl ? (' href="' + esc(recUrl) + '"') : '') + '>この一杯を残す</a>' +
+        '<a id="recordBtn" class="rec"' + (recUrl ? (' href="' + esc(recUrl) + '"') : '') + '>コーヒー日記を書く</a>' +
+        /* ☕ ★【2026-12-26 マルさまの依頼 項目45・梅津さまGO】ボタンのすぐ下に置く1文です。
+         *  ★文はマルさまの指示書のとおり、一字一句そのままです。
+         *  ★大きさは dhw と同じ（15px・行の高さ2.0・字の間0.04em）にしました。
+         *    ＝2026-11-19 の梅津さまご決定「説明文は15px・行2.0・黒」に合わせています。 */
+        '<div class="dhw">写真1枚とひとことで十分です。あとからでも書けます。</div>' +
         /* ☕ ★【2026-12-18 日記の使い方を教える（マルさんの依頼 項目39・梅津さま決定 2026-12-17）】
          *  ★出す文＝マルさんの指示書のとおり、一字一句そのままです。
          *  ★CONFIG diary_howto_on を off にすると、この1文だけが消えます。
