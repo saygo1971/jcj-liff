@@ -1,6 +1,14 @@
 <!doctype html>
+<!-- ☕ ★★2026-12-25 この中身は【本番の現物】を土台にしています。
+     ★なぜ＝ここに在った中身が本番より古く、いいね／ポイントを足す相手の仕組みが
+       1か所も在りませんでした（オーナーさまご決定「本番を土台にする」2026-12-25）。
+     ★入れ替える前の中身は JCJ事業部/_もどす用_webの4枚_20261225/ に控えてあります。
+     🛑 受け口（GAS_URL）と LINE公式アカウントは【テスト環境のもの】に替えてあります。
+        ★説明の行（<!-- --> や // で始まる行）には本番の文字が残っていますが、
+          動く所からは1か所も読まれません（機械で数えました）。 -->
 <html lang="ja">
 <head>
+<!-- REL discover.html prod v9 (地図の押し間違い改善: ピン=県選択/エリア拡大/地図下カード/離島除外/沖縄別枠を左下+沖縄直行) | 2026-09-09 | v8のlive現物 md5 c15cfa62b6586cb5efb376e982ab13a5 に テストb0bcacd..f44ce21 の差分だけを3方向マージ | 衝突3件は本番の値を正として解決(.lit=var(--accent) / 沖縄別枠は本番座標 translate26,-932.58・rect x17 y33 / onPrefは新実装) | ★OKI_REF_X0=17・OKI_REF_Y1=187.8 は本番の別枠位置に合わせた値(テスト版は83/241.8) | 定数=本番(LIFF 2010671952-guui9dT5 / GAS AKfycbwvdgDo… / SHARE 2010671952-tIFYHtLE / RECOMMEND 2010671952-SBmKAAzv=本便で新規定義) -->
 <meta charset="utf-8" />
 <script>/* LINE/webviewのキャッシュ対策：開いた瞬間に最新を取り直す（?t=が無ければ一度だけ付けて再取得。付いていればループしない）*/if(location.search.indexOf('t=')<0){location.replace(location.pathname+(location.search?location.search+'&':'?')+'t='+Date.now());}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -24,46 +32,10 @@
      その場所を足してください。足さないと地図が出ません。 */</script>
 <style>
   :root{
-    --cream:#FFFFFF; --paper:#ffffff; --ink:#1A1A1A; --sub:#6E6E6E;
-    --brown:#6E6E6E; --brown-d:#1A1A1A; --accent:#2B5D4F; --accent-d:#2B5D4F;
-    --line:#DDD6CE; --sea:#FFFFFF; --land:#EFECE6; --land-has:#8FB8A5; --land-line:#DDD6CE;
-    --sel:#F0997B; --pin:#2B5D4F; --pin-dim:#2B5D4F; --lit:#2B5D4F;
-    /* ★2026-11-17 --sel（指で選んだ県）と --lit（一瞬 光る県）は【もう使っていません】。
-       ★消さずに残しています。使うのをやめた理由＝
-         ・決まり（2026-09-28）の11色のうち、県の面に使える色は
-           緑＝お店の丸／薄い緑＝店あり県／板＝まだない県／白＝海／枠線＝県の境 で尽きます。
-         ・墨は文字の色、赤は『面のベタ塗りにしない』、LINE緑は『友だち追加だけ』と決まっています。
-         ・つまり【選んだ県】と【光る県】に当てられる面の色が、1つも残っていません。
-       ★そこで、決まりの考え方（色でなく形で分ける）に合わせ、【県の境の線】で分けることにしました。
-         選んだ県 … 県の境の線を 墨 #1A1A1A で太く（3px）
-         光る県　 … 県の境の線を 緑 #2B5D4F で太く（3.5px）・0.7秒かけて変わる
-       ★測った数字（基準3.0・いちばん低い面で）
-         ・墨の線 = 7.93 ✓ ／ 緑の線 = 3.44 ✓
-         ・🛑 本部のご指示は『枠線 #DDD6CE のまま太く』でしたが、測ると 1.22 で見えません。
-           決まりの中の墨 #1A1A1A に変えました。戻すのは .prefecture.sel の1行だけです。
-         ・墨の線と緑の線どうしの差は 2.31 で基準に届きませんが、太さ（3/3.5px）と
-           光る方だけ動くこと（0.7秒）で見分けます。
-       ★2026-11-17 に直した面の色＝海 #eef2ef→#FFFFFF／まだない県 #EFE7D6→#EFECE6／
-         県の境 #cdbb9f→#DDD6CE（どれも決まりに名ざしで書かれている色です）。
-       🛑 残っている宿題＝地図の面どうしの差は、決まりの9色を総当たりで測っても
-         どの組み合わせも基準3.0に届きません。これは決まりの側の宿題です。
-         （海×まだない県は 1.09 → 1.18。悪くはなっていません） */
-    /* ★2026-11-17 --pin-dim は【もう使っていません】。消さずに残してあります。
-       ★しぼりこみで外れたお店の丸は【色では分けません。大きさで分けます】。
-           参加しているお店    … 緑で塗りつぶし＋白いふち   ふつう=半径7 ／ 外れた=半径4
-           まだ登録されていないお店 … 中抜き（白い中身＋緑のふち） ふつう=半径7 ／ 外れた=半径4
-       ★決まり（2026-09-28）＝色でなく【形】で分ける。薄い緑 #8FB8A5 は『量』の色で、
-         ボタン・タグ・バッジには使わない。外れたお店の丸も【押せます】（県を選んだあと）。
-       ★ここまでの測り（2026-11-17）
-         ・店あり県を 決まりどおり #C8A46F → #8FB8A5 に直しました（あとの決定は在りませんでした）
-         ・ふつうの丸（緑のベタ塗り）× 地図の面 = 3.44〜6.68 ⇒ ぜんぶ基準3.0を超えます（前は 3.23〜6.68）
-         ・外れた丸も【同じ色】なので、同じ 3.44〜6.68 です。見やすさは下がりません
-         ・うすさ(opacity)で分ける案は取りません＝0.8〜0.2 のどれでも、ふつうの丸との差が
-           基準3.0に届かず（最良で 0.20 の 2.78）、しかも うすくするほど丸が地図から消えます
-         ・中抜きで分ける案も取りません＝その形は 167行目 .pin.pend（まだ登録されていないお店）が
-           すでに使っていて、同じにすると見分けが付きません（差 1.00）
-       ★大きさの指定は JS 側です（PIN_R_ON=7 / PIN_R_DIM=4）。拡大しても見た目を保つため、
-         applyPinScale が viewBox の幅に合わせて掛け算します。 */
+    --cream:#faf5ee; --paper:#ffffff; --ink:#3a2f25; --sub:#8a7a68;
+    --brown:#9f866a; --brown-d:#6f5b44; --accent:#2B5D4F; --accent-d:#2B5D4F;
+    --line:#ece3d6; --sea:#eef2ef; --land:#e3d6bf; --land-has:#d9c39f; --land-line:#cdbb9f;
+    --sel:#f0cdae; --pin:#2B5D4F; --pin-dim:#2B5D4F;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -85,7 +57,7 @@
   .nudge .say{font-size:11px;color:var(--accent-d);font-weight:700;margin-bottom:2px}
   .nudge .nm{font-size:14.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nudge .meta{font-size:11px;color:var(--sub);margin-top:2px}
-  .nudge .go a{background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:9px 13px;border-radius:11px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 9px rgba(180,92,46,.32);cursor:pointer}
+  .nudge .go a{background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:9px 13px;border-radius:11px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 9px rgba(43,93,79,.32);cursor:pointer}
 
   .sec-h{padding:16px 16px 2px;display:flex;align-items:flex-end;justify-content:space-between}
   .sec-h .h{font-weight:800;font-size:18px}
@@ -110,29 +82,60 @@
   .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
   .frow .lab{flex:none;align-self:center;font-size:10.5px;color:var(--sub);font-weight:700;padding-right:2px}
 
+  /* ☕ ★2026-12-04 お店の絞り込みを増やす（文字で探す／テイクアウト／焼き菓子）
+     ★打ち込む所の文字は 15px（記憶 explanation-text-must-be-readable-or-make-it-a-button）。
+     ★色は --accent（#2B5D4F）だけ。ピンクは1色も使いません（2026-09-28 確定トンマナ）。 */
+  .srow{display:flex;align-items:center;gap:7px;padding:2px 8px 8px}
+  .srow .sbox{flex:1;display:flex;align-items:center;gap:6px;min-width:0;
+    border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px}
+  .srow .sbox.on{border-color:var(--accent)}
+  .srow .sico{flex:none;font-size:13px;color:var(--sub)}
+  .srow input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font-family:inherit;font-size:15px;line-height:1.6;color:var(--ink);
+    -webkit-appearance:none;appearance:none}
+  .srow input::placeholder{color:var(--sub);font-weight:400}
+  .srow input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .srow .sclr{flex:none;display:none;border:0;background:transparent;color:var(--sub);
+    font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0 2px;line-height:1}
+  .srow .sclr.on{display:block}
+  .hitline{display:none;padding:0 16px 9px;font-size:15px;line-height:2.0;letter-spacing:.04em;
+    color:var(--ink);font-weight:700}
+  .hitline.show{display:block}
+  .hitline b{color:var(--accent);font-weight:800}
+  /* ★添える1行。★15px・行の高さ2.0・字の間0.04em・黒 を下回らないこと
+     （記憶 explanation-text-must-be-readable-or-make-it-a-button）。細いのは太さだけ。 */
+  .hitline .z{display:block;font-weight:400;color:var(--ink);
+    font-size:15px;line-height:2.0;letter-spacing:.04em}
+
   .mapwrap{padding:6px 14px 14px}
   .mapcard{background:var(--sea);border:1px solid var(--line);border-radius:16px;padding:6px 6px 2px;position:relative}
   .legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:4px 0 6px;font-size:10.5px;color:var(--sub);font-weight:700}
-  /* ★2026-11-17 見本の四角に うすい枠を足しました。
-     ★理由＝「お店がまだない県」の色が 板 #EFECE6 になり、白い画面の上では
-       四角が在るのか無いのか分からなくなるためです（白との差 1.18）。 */
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px}
   .jp-map{width:100%;height:auto;display:block}
-  .prefecture{fill:var(--land);stroke:var(--land-line);stroke-width:1.1px;stroke-linejoin:round;transition:fill .18s,stroke .3s,stroke-width .3s}
+  .prefecture{fill:var(--land);stroke:var(--land-line);stroke-width:1.1px;stroke-linejoin:round;transition:fill .18s}
   .prefecture.has{fill:var(--land-has)}
-  .prefecture.sel{stroke:#1A1A1A;stroke-width:3px}        /* ★2026-11-17 塗りは変えず、県の境の線で分けます */
+  .prefecture.sel{fill:var(--sel)}
   .prefecture.dim{opacity:.42}
-  .prefecture.lit{stroke:#2B5D4F;stroke-width:3.5px;transition:stroke .7s ease,stroke-width .7s ease}   /* ★2026-11-17 同上 */
+  .lake{fill:var(--sea);stroke:var(--land-line);stroke-width:.6px;pointer-events:none;vector-effect:non-scaling-stroke}   /* 🔵 2026-10-13：琵琶湖。指は下の県が受け取る */
+  .lake.dim{opacity:.42}
+  .mapcredit{font-size:10px;line-height:1.5;color:var(--sub);opacity:.75;text-align:right;padding:2px 4px 3px;word-break:break-word}   /* 🔵 2026-10-13：地図データの出どころ */
+  .prefecture.lit{fill:var(--accent) !important;transition:fill .7s ease}
   .prefecture,.pin{vector-effect:non-scaling-stroke}   /* 拡大しても線の太さは一定 */
   .zoomback{display:inline-block;font-size:12px;font-weight:800;color:var(--accent);cursor:pointer;padding:5px 2px 8px}
-  .inset-box{fill:none;stroke:#DDD6CE;stroke-width:1.6;stroke-dasharray:5 4}   /* ★2026-11-17 決まりの枠線 */
-  .inset-label{fill:#6E6E6E;font-size:30px;font-weight:700;font-family:"Noto Sans JP",system-ui,sans-serif}
+  .inset-box{fill:none;stroke:#b7a488;stroke-width:1.6;stroke-dasharray:5 4}
+  .inset-label{fill:#6f5b44;font-size:30px;font-weight:700;font-family:"Noto Sans JP",system-ui,sans-serif}
   .pin{fill:var(--pin);stroke:#fff;stroke-width:2px;cursor:pointer;transition:.15s}
-  /* ★2026-11-17 外れたお店の丸＝ふつうの丸と同じ #2B5D4F で、うすさだけ 0.30 に下げています。
-     ★2026-09-24 に書かれていた「薄い色 #d9c3b2 が 店あり県 #C8A46F と近い」という話は、
-       もう当てはまりません（色も、店あり県の色も、どちらも変わったためです）。 */
-  .pin.dim{fill:var(--pin);stroke:#fff}            /* ★色はふつうの丸と同じ。大きさ（半径4）で分けます */
+  /* ★2026-11-18 しぼりで外れたお店の丸。色は変えず【大きさ】で分けます。
+     薄くする（opacity .45）のをやめました＝下の地の色が混ざって、
+     混ざったあとの見分けやすさが 1.83〜2.07 しか無く、目安の 3.0 に届かないためです。
+     大きさは pinR() で決めます（押せる丸 7／外れた丸 4）。外れた丸も押せます。 */
+  .pin.dim{fill:var(--pin)}
   .pin.big{stroke-width:2.6px}
+  /* 🔴 2026-10-01：全国・エリアを見ているあいだは、お店の丸が指を受け取りません＝県の形が押せます。 */
+  .jp-map.nopin .pin{pointer-events:none}
+  /* 🔴 2026-10-01：まだ参加していないお店のピンは【白ぬき＋色のふち】。参加店は塗りつぶし。 */
+  .pin.pend{fill:#fff;stroke:var(--pin);stroke-width:2.4px}
+  .pin.pend.dim{fill:#fff;stroke:var(--pin);stroke-width:2.4px}
   .gauge{margin:2px 6px 6px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
   .gauge .top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--brown-d);margin-bottom:5px}
   .gauge .top b{color:var(--accent)}
@@ -147,16 +150,20 @@
   .callout .meta{font-size:11px;color:var(--sub);margin-top:1px}
   .callout .go{margin-left:auto;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;cursor:pointer}
 
-  .list{padding:8px 14px 18px;display:none;flex-direction:column;gap:10px}
+  /* 🔴 2026-10-03：お店と お店のあいだを広げます（10px→22px＝見た目で12px→24px）。
+     ★カードと、そのカードの保存ボタンのあいだは 0px のまま（＝くっついたまま）です。
+     ★理由＝カードの地もボタンの地も白なので、間が狭いと「どこまでが1軒ぶんか」が分かりにくいため。 */
+  .list{padding:8px 14px 18px;display:none;flex-direction:column;gap:22px}
   .list.show{display:flex}
-  /* ロースター紹介の入口（一覧の最後） */
+  /* ロースター紹介の入口（一覧の最後）※色は本番discoverの --accent(緑 #2B5D4F) をそのまま使う
+     ★2026-11-18 オーナーさまご判定で、--accent をオレンジ #c96f3f から緑 #2B5D4F に替えました */
   .jointo{background:var(--paper);border:1.5px dashed var(--accent);border-radius:14px;padding:16px 14px;text-align:center;margin-top:4px}
   .ji-h{font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.5}
   .ji-s{font-size:11.5px;color:var(--sub);margin:6px 2px 12px;line-height:1.6}
   .ji-b{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:14px;border-radius:11px;padding:10px 26px;text-decoration:none;cursor:pointer}
   /* 地図で選んだ県/エリアのお店を、地図の下に並べる（案1） */
   .picks{padding:2px 14px 16px}
-  .picks .card{margin-bottom:10px}   /* ロースター一覧タブと同じ間隔(gap:10px)に揃える */
+  .picks .card{margin-bottom:10px}   /* 地図の下のカードの間隔。★2026-10-03：ロースター一覧は 22px に広げましたが、こちらは保存ボタンが無く見分けに困らないので 10px のままです */
   .pick-hdr{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 8px}
   .pick-hdr b{font-size:14px;color:var(--ink)}
   .pick-hdr .pick-cnt{font-size:12px;color:var(--sub)}
@@ -168,44 +175,8 @@
   .pick-rec{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:800;font-size:13.5px;border-radius:11px;padding:11px;text-decoration:none}
   .prefhdr{font-size:11.5px;font-weight:800;color:var(--brown-d);padding:6px 2px 0;display:flex;align-items:center;gap:6px}
   .prefhdr b{background:#fbeee6;color:var(--accent-d);font-size:10.5px;padding:1px 8px;border-radius:999px}
-  /* 🆕 2026-09-24（案1）市区町村でしぼったときの、かたまりの見出し */
-  .subhdr{font-size:11.5px;font-weight:800;color:var(--brown-d);padding:9px 2px 3px;display:flex;align-items:center;gap:6px}
-  .subhdr b{background:#fbeee6;color:var(--accent-d);font-size:10.5px;padding:1px 8px;border-radius:999px}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;cursor:pointer}
   .card .pho{width:132px;min-height:124px;flex:none;background:linear-gradient(135deg,#c3a57c,#7c6448);display:flex;align-items:center;justify-content:center;color:#fff8ee;font-size:26px;overflow:hidden}
-  /* 🆕 2026-09-24（⑨-1）未参加店の写真枠＝無地の落ち着いた面。
-     ★前は「NO PHOTO」と出していました。★英語で「無い」と宣言しない（オーナー指示）。 */
-  .card .pho.nophoto{background:#F7F4F0;border-right:1px solid var(--line)}
-  /* 未参加店の札＝白地＋枠線＋グレー（豆割の札はピンク系なので系統が混ざらない） */
-  .tag.p{background:#fff;color:var(--sub);border:1px solid var(--line);font-weight:500}
-  /* 🆕 2026-09-24（⑦）座標がまだ無いお店。★マイルの行が「ただ出ない」と壊れて見えるので、一言 出す */
-  .nogeo{font-size:11px;color:var(--sub);font-weight:700;margin-top:7px;line-height:1.5}
-  .nogeo b{color:var(--brown-d)}
-  /* 未参加店のピン＝同じ深ピンクのまま、塗りを抜いて輪郭だけ（★色は増やさない） */
-  .pin.pend{fill:#fff;stroke:var(--pin);stroke-width:2.4px}
-  /* 🆕 2026-09-24（案1）未参加店の薄いピン＝★白い丸のまま、枠線だけ赤→薄い色にする。
-     ★前は .pin.pend の「白い塗り」が .pin.dim の指定に勝っていて、
-       ★変わるのは透け具合だけ＝色が1つも変わっていませんでした（2026-09-24 実測）。
-     ★白い塗りは残しています。★ただし 店あり県の地の色（2026-11-17 に #C8A46F → #8FB8A5 へ）との差は
-       2.19 で、基準3.0には届きません（2026-11-17 実測。直す前の #C8A46F では 2.33 でした）。
-       ★この丸が見分けられるのは、白い中身ではなく【緑のふち】の方です（3.44〜6.68）。
-       （2026-09-24 に「差が大きく、点が消えません」と書かれていましたが、測ると違っていました） */
-  .pin.pend.dim{fill:#fff;stroke:var(--pin);stroke-width:2.4px}   /* ★中抜きのまま。大きさ（半径4）で分けます */
-  /* 🆕 2026-09-24 ①全国・エリアを見ているあいだは、お店の丸が指を受け取らない＝県の形だけが押せる */
-  .jp-map.nopin .pin{pointer-events:none}
-  /* 🆕 2026-09-24 ⑤市区町村のボタンは2段に折り返して全部 見せる（★横に隠さない） */
-  .cityrow{display:flex;flex-wrap:wrap;gap:7px;padding:4px 14px 6px;overflow:visible}
-  .cityrow .lab{flex:none;align-self:center;font-size:10.5px;color:var(--sub);font-weight:700;padding-right:2px}
-  .cityrow .chip{flex:none}
-  /* 未参加店の誘い文＝カードの中のベージュブロック（色仕様§3）。枠線は付けない（地の色で分ける） */
-  .pendbox{background:var(--paper,#EFECE6);border-radius:12px;margin:12px 0 0;padding:13px 14px}
-  .pendbox .pb-lead{font-size:14.5px;font-weight:700;line-height:1.6;color:var(--ink)}
-  .pendbox .pb-body{font-size:12.5px;color:var(--ink);margin-top:8px;line-height:1.85}
-  .forshop{margin:14px 0 0;padding:11px 0 0;border-top:1px solid var(--line)}
-  .forshop .fs-t{font-size:11.5px;font-weight:700;color:var(--sub)}
-  .forshop .fs-m{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.75}
-  .forshop .fs-m a{color:var(--accent);font-weight:700;text-decoration:none}
-  .fine{font-size:10.5px;color:var(--sub);margin-top:11px;line-height:1.7}
   .card .pho img{width:100%;height:100%;object-fit:cover}
   .card .in{padding:10px 12px;flex:1;min-width:0}
   .card .pref{font-size:11px;color:var(--sub);font-weight:700}
@@ -214,14 +185,24 @@
   .card .facts{font-size:11px;color:#5c4d3d;margin-top:5px;line-height:1.55}
   .card .facts div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-  /* 🙏 ★2026-10-30 お客さまがすすめてくれたお店。
-     ★この色と大きさは、オーナーさまがモックを見て承認された値です（本部 2026-10-30）。
-       勝手に変えないでください。 */
+  /* 🙏 ★2026-10-31 お客さまがすすめてくれたお店（オーナーさま承認の色と大きさ） */
   .recline{font-size:11.5px;color:#2B5D4F;font-weight:700;margin-top:3px;line-height:1.5}
   .recbox{background:#FFFFFF;border:0.5px solid #E1DACF;border-radius:12px;margin:12px 0 0;padding:13px}
   .recbox .rb-t{font-size:12px;font-weight:500;color:#2B5D4F}
   .recbox .rb-m{font-size:13px;color:#3E372E;line-height:1.75;margin-top:6px;white-space:pre-wrap;word-break:break-word}
   .recbox .rb-by{font-size:11.5px;color:#726A5E;margin-top:9px;text-align:right}
+  /* 🔴 2026-10-02：お店の一覧のカードに「行きたいに保存」を足します（案C・緑の文字）。
+     ★色は 2026-09-28 の緑1色の決まりに合わせています：
+       押せる＝緑 #2B5D4F の文字（★塗りません）／終わったこと＝うすい枠 #DDD6CE ＋ 緑の ✓ */
+  .cardwrap{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cardwrap .card.nb{border:0;border-radius:0}
+  .cardwide{display:block;text-align:center;height:42px;line-height:42px;font-size:12.5px;font-weight:800;cursor:pointer;border-top:1px solid #DDD6CE;color:#2B5D4F;background:#fff;-webkit-tap-highlight-color:transparent}
+  .cardwide.done{color:#6E6E6E;box-shadow:inset 0 0 0 1px #DDD6CE}
+  .cardwide.done b{color:#2B5D4F}
+  /* 🔴 2026-10-03：市区町村でしぼる段（テスト環境から移植。お店が20軒以上ある県だけ出ます） */
+  .cityrow{display:flex;flex-wrap:wrap;gap:7px;padding:4px 14px 6px;overflow:visible}
+  .cityrow .lab{flex:none;align-self:center;font-size:10.5px;color:var(--sub);font-weight:700;padding-right:2px}
+  .cityrow .chip{flex:none}
   .tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px}
   .tag.b{background:#fbeee6;color:var(--accent-d)}
   .milerow{margin-top:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -232,6 +213,18 @@
   .milerow2{margin-top:7px}
   .milewhy{font-size:11px;color:var(--sub);font-weight:700;margin-top:4px;line-height:1.5}
   .travelvow{font-family:inherit;font-size:12.5px;color:var(--brown-d);text-align:center;padding:12px 18px 2px;line-height:1.55;opacity:.92}
+  /* 📣 ★2026-12-05 掲載の宣言（梅津さまのお言葉そのまま・1文字も変えません）。
+     ★読める大きさで出すこと＝15px・行の高さ2.0・字の間.04em・黒
+       （記憶 explanation-text-must-be-readable-or-make-it-a-button）。
+       ⇒ すぐ上の .travelvow（12.5px・うすい茶）より、わざと大きく濃くしてあります。
+     ★押せるものにしていません（行き先が無いため）。
+     🛑 絞り込みでは消えません。お店の性質の話で、何店 見つかったかとは別のものです。 */
+  .pickvow{font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--ink);
+           text-align:center;padding:2px 18px 10px}
+  /* ★375px（iPhoneの幅）では2行になります。そのとき、言葉の途中で折れないように
+     2つに分けてあります＝「自家焙煎ロースターだけを」／「選択して掲載しています」。
+     ★文字は1文字も足していません・変えていません。480pxでは1行のままです。 */
+  .pickvow span{display:inline-block}
   .linenote{font-size:11.5px;color:var(--sub);text-align:center;padding:6px 16px 0;font-weight:700}
   .sd .sdmile{margin-top:9px}
   .empty{padding:30px 20px;text-align:center;color:var(--sub);font-size:12.5px;display:none}
@@ -278,6 +271,35 @@
   /* ★「一覧で見る」に切り替えたときは、地図をいつもの高さに戻して、下に一覧を出します */
   body.nearmode.listmode .nearmapbox{ flex:none; height:300px }
   body.nearmode.listmode .nearlist{ display:block; padding:2px 14px 18px }
+  /* ☕ ★【2026-12-03 みんなの一杯（第1弾・B）】
+       ★お店のカードの下に出します。お店のカードと同じ見え方にします
+         ＝地図を画面いっぱいに使っているあいだ（nearmode）は出しません。
+       ★「一覧で見る」に切り替えたとき（listmode）に、お店のカードの下に出ます。 */
+  .rdbox{padding:2px 0 0}
+  body.nearmode .rdbox{ display:none }
+  body.nearmode.listmode .rdbox{ display:block; padding:2px 14px 22px }
+  .rdbox .rd-h{font-size:15px;font-weight:800;color:var(--ink);margin:4px 2px 2px}
+  .rdbox .rd-s{font-size:12px;color:var(--sub);font-weight:600;margin:0 2px 10px}
+  /* ☕ ★【2026-12-04 読みに行っているあいだに出す文】
+       ★2026-12-05 ご決定で、ご登録の画面の「ご登録しています」（register/index.html の
+         .jcjWaitText＝15px・行の高さ2.0・字の間0.04em・黒）と同じ数にそろえました。
+       ★回る印は この画面の .spin（41行）のまま＝同じ画面に2つの回る印を作りません。*/
+  .rdbox .rd-wait{font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--ink);text-align:center}
+  body.nearmode.listmode #rdWait{ display:block; padding:18px 14px 26px }
+  .rditem{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:10px;cursor:pointer}
+  .rditem .rd-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .rditem .rd-d{font-size:11px;color:var(--sub);font-weight:700}
+  .rditem .rd-who{font-size:11px;color:var(--sub);font-weight:700}
+  .rditem .rd-sh{font-size:14.5px;font-weight:800;color:var(--accent);line-height:1.35;margin-top:2px}
+  .rditem .rd-tg{margin-top:5px}
+  .rditem .rd-tg span{display:inline-block;font-size:11px;font-weight:700;color:var(--brown-d);
+    background:#f6efe4;border-radius:999px;padding:3px 9px;margin:0 5px 4px 0}
+  .rditem .rd-m{font-size:13px;color:var(--ink);line-height:1.7;margin-top:5px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rditem .rd-ph{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin-top:8px;display:block}
+  .rditem .rd-go{font-size:12px;font-weight:800;color:var(--accent);margin-top:8px}
+  .rditem.rd-flat{cursor:default}
+  .rditem.rd-flat .rd-sh{color:var(--ink)}
   body.nearmode.listmode #main{ display:block }
   /* ★地図の上に浮かせるもの */
   body.nearmode .nearmapbox > .nearq{ position:absolute; left:10px; right:10px; top:10px; z-index:7; margin:0 }
@@ -342,29 +364,84 @@
   .ncard .nc-nm{font-size:15px;font-weight:800;line-height:1.3;margin-top:1px}
   .ncard .nc-ac{font-size:11.5px;color:#5c4d3d;margin-top:4px;line-height:1.5}
   .ncard .nc-km{font-size:15px;font-weight:800;color:var(--accent);margin-top:6px}
+  /* ☕ ★【2026-12-07】距離の数字に言葉を付けます。
+       ★オーナーさまのお言葉＝「距離はキロ数だけではわからないから、
+         お店までの距離 2.4kmなどと入れた方がいいよね」。
+       ★一覧のカードには、どこからの距離なのかが1文字も出ていませんでした。
+         横に送るカード（.r-km small＝9.5px）と同じ形にそろえます。
+       ★一覧は11.5px（アクセスの行 .nc-ac と同じ）、横に送るカードは9.5px（いままでのまま）。 */
+  .ncard .nc-km small{font-size:11.5px;color:var(--sub);font-weight:700;margin-left:5px}
+  .ncard .nc-km .km-l,.rcard .r-km .km-l{margin-left:0;margin-right:5px}
   .ncard .nc-b{display:flex;gap:8px;margin-top:10px}
   .ncard .nc-b a{flex:1;text-align:center;font-size:12.5px;font-weight:800;text-decoration:none;padding:10px 3px;border-radius:10px;cursor:pointer}
   .ncard .nb1{background:var(--accent);color:#fff}
   .ncard .nb2{background:var(--paper);color:var(--accent);border:1.4px solid var(--accent)}
+  /* ☕ ★2026-12-15 「近くを探す」の一覧のカードから、その場でチェックインする
+   *  ★出すのは次の4つが全部そろったカードだけです（1つでも欠けたら出しません）
+   *     ①距離の元が【いまいる場所】＝ GPS（登録のお住まいから数えているときは出しません）
+   *     ②そのお店までの距離が【100m以内】（本番の半径が100mなので、これより遠いと押しても必ず断られます）
+   *     ③イベントの場所ではない
+   *     ④お客さまの番号（USER_ID）が在る＝LINEの中で開いている
+   *  ★見た目と文字は、本番のお店の画面（passport/shop.html）の gciBtn / gciBox と同じものです。
+   *  ★このボタンが出たカードでは「このお店を見る」を白地に緑のふちに替えて、
+   *    緑の塗りつぶしがカードの中で1つだけになるようにしています。 */
+  .ncard .nb1.nb1-out{background:var(--paper);color:var(--accent);border:1.4px solid var(--accent)}
+  .ncard .nc-gci{display:block;width:100%;margin-top:10px;padding:13px 3px;border:0;border-radius:10px;
+    background:var(--accent);color:#fff;font-size:14px;font-weight:800;line-height:1.4;text-align:center;
+    font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .ncard .nc-gci:disabled{opacity:.55}
+  .ncard .nc-gcibox:empty{display:none}
+  .ncard .nc-gcibox{margin-top:9px;background:#fff;border:1px solid #E2DAD2;border-radius:11px;padding:13px}
+  .ncard .ncgT{text-align:center;font-size:14.5px;font-weight:800;color:#2A2A2A;line-height:1.5}
+  .ncard .ncgM{font-size:12px;color:#6B6B6B;line-height:1.8;margin-top:9px}
+  .ncard .ncgPlate{width:150px;margin:12px auto 0;background:#fff;border:1px solid #D8CFC4;border-radius:7px;padding:12px 10px;text-align:center}
+  .ncard .ncgPlate .br{font-size:9.5px;color:var(--accent);font-weight:800;letter-spacing:.06em}
+  .ncard .ncgPlate .lg{width:56px;height:56px;border-radius:50%;background:var(--accent);margin:9px auto 0;
+    overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800}
+  .ncard .ncgPlate .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+  .ncard .ncgPlate .cp{font-size:11px;color:var(--accent);font-weight:800;margin-top:9px}
+  .ncard .ncgPlate .qr{width:40px;height:40px;margin:8px auto 0;background:repeating-conic-gradient(var(--accent) 0% 25%,#fff 0% 50%) 50%/8px 8px;border:2px solid #fff;outline:1px solid #D8CFC4}
+  .ncard .ncgWhere{font-size:10.5px;color:#8A8A8A;text-align:center;margin-top:9px;line-height:1.6}
+  /* ☕ ★【2026-12-07 お店のカードに出す「最近の一杯」】
+       ★同じ部品を2つのカードに出します。大きさだけ、それぞれのカードの字の大きさに合わせます。
+       ★横に送るカード（.rcard）は字が 9.5〜14px、一覧のカード（.ncard）は 11〜15px です。
+         ★アクセスの行（.r-ac 10.5px／.nc-ac 11.5px）と同じ大きさにそろえています。
+       ★日記が無いお店には、この行ごと出しません。 */
+  .rcard .r-dy,.ncard .nc-dy{display:flex;align-items:center;gap:7px;min-width:0}
+  .rcard .r-dy{margin-top:4px}
+  .rcard .r-dy img{width:26px;height:26px;flex:0 0 26px;border-radius:6px;object-fit:cover;background:#f2ece2}
+  .ncard .nc-dy img{width:44px;height:44px;flex:0 0 44px;border-radius:9px;object-fit:cover;background:#f2ece2}
+  .rcard .r-dy span,.ncard .nc-dy span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rcard .r-dy span{font-size:10.5px;color:#5c4d3d}
+  .rcard .r-dy em,.ncard .nc-dy em{font-style:normal;color:var(--sub);font-weight:700}
+  /* ☕ ★【2026-12-07 オーナーさま決定＝案C】お店のカードの一杯を、うすい色の枠で囲んで
+       見出し「みんなの一杯」を上に出します。
+       ★ご指摘＝「お店のカードには出てるけど、日記という表現では出てないね。
+         なんか小さな写真があって分かりづらいのかな。」
+       ★写真は大きくしません（お店の写真と見分けがつかなくなるため）。
+       ★日記が無いお店には、枠ごと出しません（rdShopHTML が "" を返します）。 */
+  .ncard .nc-dybox{background:#F7F3EC;border:1px solid var(--line);border-radius:11px;
+    padding:9px 10px;margin-top:9px}
+  .ncard .nc-dyh{font-size:12px;font-weight:800;color:var(--brown-d);margin-bottom:6px}
+  .ncard .nc-dy{margin-top:0}
+  /* ★2026-11-19 ご決定の読ませたい説明文の形＝15px・行の高さ2.0・字の間0.04em・黒。
+     ★折り返しあり（いままでは white-space:nowrap で1行に押し込んでいました）。 */
+  .ncard .nc-dy span{font-size:15px;color:var(--ink);line-height:2.0;letter-spacing:0.04em;
+    white-space:normal;overflow:visible;text-overflow:clip}
+  /* ★横に送るカード（.rcard）＝枠と見出しは付けますが、字の大きさはこのカードに合わせます。
+     ★このカードは お店の名前が13px・ボタンが10.5px です。15pxにすると お店の名前より大きくなります。 */
+  /* 🛑★飲みものの名前が長いと、横に送るカードが本来の幅（305px）より広がります。
+       ★実測＝32字で 本番375px／枠を付けると425px。この1行で どちらも305pxに収まります。
+       ★本番にすでに在った広がりも、同じ1行で直ります。 */
+  .rcard{min-width:0}
+  .rcard .r-dybox{background:#F7F3EC;border:1px solid var(--line);border-radius:9px;
+    padding:6px 8px;margin-top:5px}
+  .rcard .r-dyh{font-size:10.5px;font-weight:800;color:var(--brown-d);margin-bottom:4px}
+  .rcard .r-dy{margin-top:0}
+  .rcard .r-dy span{font-size:11.5px;color:var(--ink)}
 
   .sheet{position:fixed;left:0;right:0;top:0;bottom:0;height:100vh;height:100dvh;background:rgba(28,21,15,.34);display:none;align-items:flex-end;z-index:40}
   .sheet.show{display:flex}
-  .gciBtn{display:block;width:100%;margin:10px 0 0;padding:14px;border:0;border-radius:11px;
-          background:var(--accent,#1F3A2E);color:#fff;font-weight:800;font-size:14.5px;text-align:center}
-  .gciBtn:disabled{opacity:.55}
-  .gciNote{font-size:10.5px;color:#8A8A8A;text-align:center;margin-top:6px}
-  .gciBox:empty{display:none}
-  .gciBox{margin-top:10px;background:#fff;border:1px solid #E2DAD2;border-radius:11px;padding:13px}
-  .gciT{text-align:center;font-size:14.5px;font-weight:800;color:#2A2A2A;line-height:1.5}
-  .gciM{font-size:12px;color:#6B6B6B;line-height:1.8;margin-top:9px}
-  .gciPlate{width:150px;margin:12px auto 0;background:#fff;border:1px solid #D8CFC4;border-radius:7px;padding:12px 10px;text-align:center}
-  .gciPlate .br{font-size:9.5px;color:var(--accent,#1F3A2E);font-weight:800;letter-spacing:.06em}
-  .gciPlate .lg{width:56px;height:56px;border-radius:50%;background:var(--accent,#1F3A2E);margin:9px auto 0;
-                display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:15px;font-weight:800}
-  .gciPlate .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
-  .gciPlate .cp{font-size:11px;color:var(--accent,#1F3A2E);font-weight:800;margin-top:9px}
-  .gciPlate .qr{width:40px;height:40px;margin:8px auto 0;background:repeating-conic-gradient(var(--accent,#1F3A2E) 0% 25%,#fff 0% 50%) 50%/8px 8px;border:2px solid #fff;outline:1px solid #D8CFC4}
-  .gciWhere{font-size:10.5px;color:#8A8A8A;text-align:center;margin-top:9px;line-height:1.6}
   .sheetcard{position:relative;display:flex;flex-direction:column;background:var(--cream);width:100%;max-width:480px;margin:0 auto;border-radius:22px 22px 0 0;min-height:86vh;min-height:86dvh;max-height:95vh;max-height:95dvh;overflow:hidden;animation:up .24s ease}
   @keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:translateY(0);opacity:1}}
   .sheetcard .x{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(60,45,30,.5);color:#fff;border:none;font-size:16px;cursor:pointer;z-index:6}
@@ -401,9 +478,11 @@
   .sd .sw .ct{font-size:13.5px;font-weight:800}
   .sd .sw .cx{font-size:12.5px;color:#5c4d3d;line-height:1.66;margin-top:3px}
   .sd .sw .dots{display:flex;justify-content:center;gap:6px;padding:7px 0 9px}
+  /* 🔴 2026-10-01：絵が1枚だけのお店は点々が空になります。★場所ごと出さないと、絵の下に白い帯(16px)が出ます。 */
+  .sd .sw .dots:empty{display:none}
   .sd .sw .dots i{width:6px;height:6px;border-radius:50%;background:#d8c8b2;transition:width .2s,background .2s}
   .sd .sw .dots i.on{background:var(--accent);width:17px;border-radius:999px}
-  .sheetcard .go{display:block;text-align:center;text-decoration:none;margin-top:10px;height:48px;line-height:48px;border-radius:13px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;box-shadow:0 6px 16px rgba(180,92,46,.3);cursor:pointer}
+  .sheetcard .go{display:block;text-align:center;text-decoration:none;margin-top:10px;height:48px;line-height:48px;border-radius:13px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;box-shadow:0 6px 16px rgba(43,93,79,.3);cursor:pointer}
   .sheetcard .subrow{display:flex;gap:9px;margin-top:8px}
   .sheetcard .sub{flex:1;text-align:center;height:44px;line-height:42px;border-radius:11px;background:#fff;border:1.4px solid var(--brown);color:var(--brown-d);font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:none}
   .sd .info{margin-top:10px;display:flex;flex-direction:column;gap:5px}
@@ -412,13 +491,24 @@
   .sd .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
   .sd .lk{font-size:12px;font-weight:800;color:var(--brown-d);background:#fff;border:1.3px solid var(--brown);border-radius:9px;padding:6px 13px;text-decoration:none}
   .sd .why{font-size:10.5px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.55}
-  .sd .sheetback{display:block;width:100%;margin-top:9px;height:42px;border-radius:12px;background:#fff;border:1.5px solid #2B5D4F;color:#2B5D4F;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+  /* ★2026-09-29 追加：まだJCJに参加していないお店だけに出すもの。★参加店には1つも出ません */
+  .sd .pendbox{margin-top:10px;padding:10px 11px;border-radius:10px;background:#f7f3ee;border:1px solid #e6ddd1}
+  .sd .pendbox .pb-b{font-size:11.5px;color:var(--sub);line-height:1.65}
+  .sd .forshop{margin-top:9px;padding:9px 11px;border-radius:10px;background:#fbf8f4;border:1px dashed #d8cbb8}
+  .sd .forshop .fs-t{font-size:11px;font-weight:700;color:#6F4E37;margin-bottom:3px}
+  .sd .forshop .fs-m{font-size:10.5px;color:var(--sub);line-height:1.6}
+  .sd .forshop .fs-m a{color:#6F4E37;text-decoration:underline}
+  .sd .fine{margin-top:7px;font-size:10px;color:var(--sub);text-align:center;line-height:1.5}
+  .sd .sheetback{display:block;width:100%;margin-top:9px;height:42px;border-radius:12px;background:#f0e7da;border:none;color:var(--brown-d);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 
   .verbadge{position:fixed;right:8px;bottom:8px;background:rgba(58,47,37,.72);color:#fff8ee;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;z-index:60;pointer-events:none;letter-spacing:.02em}
   .toast{position:fixed;left:16px;right:16px;bottom:24px;max-width:448px;margin:0 auto;background:var(--ink);color:#fff8ee;font-size:12.5px;font-weight:700;line-height:1.5;padding:11px 14px;border-radius:12px;text-align:center;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:50}
   .toast.show{opacity:.97;transform:translateY(0)}
 </style>
-<script src="jcj_liff.js"></script>
+<script src="/jcj_liff.js"></script>
+<!-- ☕ ★2026-12-25 足しました＝日記の「いいね」を出す決まり（6つの画面で同じものを使います）。
+     ★書き方は、すぐ上の jcj_liff.js と同じ（先頭に / を付ける形）にそろえています。 -->
+<script src="/jcj_like.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -428,6 +518,11 @@
   <div id="main" class="hidden">
 
     <div class="travelvow">コーヒーを飲みに、日本を旅しよう。<br>遠いほど、物語は濃い。</div>
+    <!-- 📣 ★2026-12-05 掲載の宣言。梅津さまのお言葉そのままです。1文字も変えないでください。
+         ★置いた場所＝旅のお誘いのすぐ下（探す画面のいちばん頭）。
+         🛑 絞り込みでは消えません（JavaScript がこの枠に1文字も触りません）。
+         ★お店ごとの「自家焙煎」の印は付けません。全体の性質なので、ここに1か所だけです。 -->
+    <div class="pickvow"><span>自家焙煎ロースターだけを</span><span>選択して掲載しています</span></div>
     <div id="lineNote" class="linenote hidden">旅の距離はLINEアプリの中で見られます</div>
 
     <div id="nudge" class="nudge hidden">
@@ -455,10 +550,31 @@
     </div>
 
     <div class="filters" id="filtersRow">
-      <div class="frow" id="areaRow"><span class="lab">エリア</span></div>
-      <div class="frow"><span class="lab">こだわり</span>
-        <button class="chip" data-tag="beans" onclick="setTag(this)">🫘 豆割あり</button>
+      <!-- ☕ ★2026-12-04 文字で探す。探す先＝店名・ロースター名・都道府県・市区町村・住所・最寄駅。
+           ★画面に出る文は 2026-12-04 にオーナーさまが確定されたものです。1文字も変えないこと。 -->
+      <div class="srow" id="searchRow">
+        <div class="sbox" id="sBox">
+          <span class="sico" aria-hidden="true">🔍</span>
+          <input id="qBox" type="search" inputmode="search" autocomplete="off"
+                 aria-label="お店をさがす"
+                 placeholder="店名・ロースター名・駅名で さがす"
+                 oninput="setQuery(this.value)" onsearch="setQuery(this.value)">
+          <button class="sclr" id="qClr" type="button" onclick="clearQuery()" aria-label="打ち込んだ文字を消す">✕</button>
+        </div>
       </div>
+      <div class="frow" id="areaRow"><span class="lab">エリア</span></div>
+      <!-- ☕ ★2026-12-04 お店でできることで絞る（テイクアウト／焼き菓子）。
+           ★台帳 spots の AT列・AU列。discover_shops が 1 を返したお店だけ通ります。
+           ★見出しの文字は 2026-12-04 にオーナーさまが確定されたものです。 -->
+      <div class="frow" id="featRow"><span class="lab">お店でできること</span>
+        <button class="chip" id="featTakeout" type="button" onclick="setFeat('takeout',this)">テイクアウト</button>
+        <button class="chip" id="featSweets" type="button" onclick="setFeat('sweets',this)">焼き菓子</button>
+      </div>
+      <!-- 🔴 2026-10-03：市区町村の段（★県を選んだときだけ出ます） -->
+      <div class="cityrow hidden" id="cityRow"><span class="lab">市区町村</span></div>
+      <!-- ☕ ★2026-12-04 絞ったときに何店になったかを、押した指のすぐ下に出します。
+           ★文は 2026-12-04 にオーナーさまが確定されたものです。 -->
+      <div class="hitline" id="hitLine"></div>
     </div>
 
     <div class="mapwrap" id="mapView">
@@ -514,24 +630,23 @@
 <path class="prefecture" data-code="45" d="M337.4 668.2L338.6 669L339.9 669.2L341 668.1L344.3 668.6L346 668.3L346.9 666.9L347.2 665.1L348.5 664.8L349.3 665.1L349.6 665.7L351 665.3L351.4 665.8L352.4 665.7L352.5 666.6L351.8 668.1L352 670.2L353.6 669.7L353.1 670.3L352.5 670.3L352.7 671.2L352.1 671.1L352.1 672.4L351.6 672.5L351 671.7L350.7 671.9L350.6 672.7L349.6 673.2L349.5 674L349 673.4L348.6 674.3L348.3 674.2L348.6 674.6L348.4 675.1L347.8 674.9L348.1 675.4L348.7 675.1L348.7 675.5L347.9 677.2L347.4 677.7L346 678L345.3 679L344.9 680.2L345 682.1L345.3 682.2L345.3 681.8L345.6 682.2L345.6 681.7L346.2 681.5L346.1 682.4L346.8 682.9L346.2 683.1L346.3 683.5L345.4 684.2L344.6 683.9L344.7 683.4L344.4 683.7L343.8 683.5L343.9 684.2L343.5 684.8L343.7 685.3L343.1 685.8L343.5 686L344.1 685.2L344 685.9L344.4 685.8L344.5 685L344.7 686.2L343.7 686.4L345.1 686.6L343.1 687.4L342.6 688.8L342.8 689.3L342.3 689.9L342.5 690.8L341.8 691L340.6 693.7L338.7 701.8L335.5 713.3L336.2 713L335.4 713.6L335 718.3L336.5 720L335.7 721.7L335.6 723.4L335.2 724L335.4 724.3L335.1 724.7L335.7 725.2L334.9 725.5L335.7 727.4L335.3 727.3L335 727.7L335.4 728L335.1 728.4L333.7 729.3L333.2 730.1L333.2 731.3L332.7 730.7L332.3 731.6L332.5 731.9L331.9 732.1L332.2 732.8L331.9 733.2L332.1 734.4L331.5 734L331.5 734.6L332.1 735L332.2 735.8L331.1 736.5L331.5 738.6L330.3 739.6L330.4 740.3L329.8 740.5L329.9 741.2L330.5 741.7L330 742.3L329.2 741.9L328.8 740.7L326.5 741.2L325.7 740L325.9 738.8L325.3 738.9L324.3 737.4L323 737.6L322.4 737.1L322.8 735L324.1 734.2L324 732.4L323.6 732L324.3 730.8L323.5 729.2L323.6 728.5L322.6 727.7L322 728.2L320.5 728.2L318.9 726.6L317.8 728L317.5 727L316.6 726.3L316.7 724.7L316.1 723.9L316.2 721.9L315.4 722.1L314.6 721.7L315.1 720.9L315 720.3L312.6 720L311.9 719L310.5 719L310.2 718.4L310.4 717.6L310.2 717L310.7 716.5L311 715.2L311.8 714.7L311.1 714.7L310.5 713L309.8 712.3L306.9 711.4L306.7 710.2L306.2 709.9L306 708L304.1 706.2L302.8 705.7L302.8 704.6L304.1 703.1L304.4 703.6L304.9 703.3L305.1 703.7L307.8 703.8L308.6 703.2L309.4 703.5L310.3 702.4L311.4 701.8L312.7 702.7L314.4 702.4L314.3 701.8L316.1 699.6L317.1 699.9L318 700.6L318.6 700.4L319.7 700.7L320.2 700.4L319.8 698.2L319.1 697.9L318.5 697L318.6 696.4L317.3 695.6L317.4 695.1L317.8 694.8L317.7 693.8L318.9 694L320.3 691.5L319.6 690.4L318.7 690L318.9 689.2L318.5 688.6L318.4 687.4L317.4 687.3L316.4 685.7L315.8 682.9L316 681.7L316.6 681.5L316.3 680L317.2 679.6L317.4 678.2L317.7 678L319.8 678.4L320.2 678.2L320.7 677L320.5 675.1L321.7 673.3L323.1 673.5L323.2 671.5L325.6 669.8L326 668.3L325.6 667.8L326.9 665.5L330.1 665.1L330.5 666.3L331.3 666.7L333.6 666.2L334.3 665.3L335.9 664.9L337.8 666.8Z"><title>宮崎県</title></path>
 <path class="prefecture" data-code="14" d="M665.1 516.3L666.4 516.5L666.7 517.4L667.2 517.7L668.1 517.3L668.7 517.7L668.9 518.7L670.3 520L671.6 519.4L674.1 519.8L676.6 520.9L679.2 523.8L679 524.3L679.6 525.2L680.3 525.1L680 524.7L680.4 523.5L680.1 522.3L679.7 522.1L679.8 521.3L680.5 520.9L680.2 521.6L680.5 522.1L681.3 521.4L679.5 519.6L678.9 519.8L678.8 519.5L679.4 518.8L680.8 519.8L680.7 519.2L681.6 518.8L682.1 517.8L686.1 519.4L688.1 520.7L688.6 522L689.7 522.5L689.6 523.4L692 523L693.4 523.9L693.6 524.7L692.8 524.8L691.8 523.6L692.3 524.7L691.8 524.8L691.8 524.1L691.2 524.6L691.7 524.9L691 525.3L691.2 524.6L690.6 524.4L690.9 525.3L690.4 525.6L690.2 525.2L690.5 524.9L690.1 525.2L690.3 525.7L689.4 526.2L689.5 525.8L689.1 525.6L689.3 526.2L688.8 526.7L688.2 527L688.3 526.5L687.2 526.6L686.6 527.1L686.9 527.3L686.7 527.8L687.4 527.7L687.5 528.2L688 527.9L687.9 528.4L688.5 528L688.2 528.5L688.5 528.2L688.8 528.4L688.5 528.9L689.2 528.5L688.3 530.4L687.5 529.9L686.6 530L686.6 530.3L687.2 530.4L686.2 530.8L686.8 531L686.4 531.3L686.6 531.5L687.6 531.2L687.2 531.7L687.7 532L687.4 532.3L687.7 533.6L686.2 534.1L686.7 534.7L686.7 534.2L687.9 534.3L687.1 535.4L686.9 535.2L687 535.6L686.6 535.8L686.7 536.1L687.1 535.8L687.9 536.7L687.9 535.8L688.3 535.8L688.7 536.3L688.4 536.5L689.2 537.5L691 537.6L691.6 538.3L690.7 539L690.3 538.6L690.8 539.5L690.2 539.9L690.6 540.4L688.9 540.7L687.7 541.8L688 543.2L688.7 543.6L688.6 544.2L688.1 543.9L687.7 544.3L685.7 544.1L685.9 543.6L685.6 543.4L686.1 543.4L685.7 543L686.4 543L686 542.6L685.9 541.6L685.2 541.3L685.6 540.5L686.2 540.7L686.4 540.2L685.5 539.8L684.9 538.6L684.2 538.3L684.2 537.7L683.9 537.5L683.9 536.1L683.2 536.1L682.9 535.4L682.5 535.3L682 535.7L680.5 535.4L680 535.9L679.9 535.2L678.3 534.8L673.7 535.2L670.1 536.2L665.8 538.9L665.4 542.2L665.7 542.7L665.6 543.5L666.4 544.1L665.2 543.7L663.9 544.1L660.7 543.6L660.6 542.3L658.9 541L658.4 539.2L658.4 537.8L659.7 536.3L660.3 534.2L659.4 531.5L659.5 530.6L658.2 530.3L655.9 530.5L655.9 530L656.4 529.5L656.4 528.6L656.8 528L659.1 526.7L660.6 526.3L661.4 524.8L663.1 524.7L664.3 523.4L664.3 522.7L665 522L664.7 520.8L665.2 519.2L664.8 518.8L664.9 518L664.5 517.3Z"><title>神奈川県</title></path>
 </g>
-<g id="okiInset"><g class="oki-inset" transform="translate(92.00,-878.58) scale(0.9970)">
+<path class="lake" data-code="25" d="M524.9 551.0L524.5 550.8L524.6 550.3L524.9 550.1L524.8 549.3L525.3 548.7L525.3 548.2L525.7 548.1L525.8 547.7L525.7 547.6L526.1 547.2L526.0 546.9L526.1 547.0L526.6 546.4L526.4 546.2L526.7 546.0L526.9 546.1L527.2 545.5L527.4 545.4L527.5 544.9L527.6 545.0L527.2 544.2L527.3 543.8L527.8 543.3L527.2 542.9L526.9 542.0L527.3 541.0L527.5 540.8L527.7 540.8L527.9 540.4L528.9 539.6L528.8 539.0L529.2 538.6L529.5 538.0L531.3 536.9L531.1 536.1L531.7 535.6L532.4 535.7L533.1 534.9L533.9 534.9L533.9 534.5L533.6 534.1L533.4 532.8L532.4 531.8L532.0 531.7L532.0 530.6L532.2 530.3L532.6 530.2L532.5 529.4L532.2 529.0L532.4 528.5L533.7 527.2L534.0 527.3L534.2 528.0L534.9 527.8L535.4 526.2L535.6 526.0L535.8 526.2L536.2 526.2L536.2 526.5L535.9 526.5L535.8 526.9L536.0 527.6L536.6 527.5L536.5 528.2L537.0 528.3L537.3 527.3L537.0 527.2L536.9 526.7L537.5 526.0L537.3 525.5L537.6 525.2L537.4 524.6L537.8 524.5L537.6 524.6L537.8 525.2L538.1 525.4L538.3 525.1L538.7 525.5L538.6 526.4L539.0 527.7L538.5 528.0L538.5 528.4L539.0 528.9L539.0 529.3L539.7 530.3L539.8 530.8L539.7 531.2L539.9 531.1L539.8 531.2L541.0 531.3L542.4 532.4L542.4 533.5L542.0 534.2L542.1 534.4L542.0 534.8L541.4 535.8L541.5 536.1L541.0 536.8L539.9 537.5L539.4 538.1L537.0 539.5L537.1 539.6L536.4 540.0L535.2 540.2L535.3 540.6L534.9 541.0L534.5 541.0L534.4 540.8L534.1 540.9L534.1 541.1L534.4 541.1L534.5 541.4L534.3 541.6L533.7 541.5L533.1 542.1L533.0 543.0L533.3 543.5L533.1 544.0L532.7 544.1L531.3 543.8L531.1 544.4L530.8 544.4L530.0 544.0L529.6 544.4L529.7 544.8L529.5 544.9L529.6 545.1L529.5 544.9L529.2 545.2L528.9 545.1L528.4 544.8L528.2 545.0L527.8 546.6L528.2 547.1L528.3 547.5L528.0 547.8L527.8 547.8L528.0 547.6L527.6 547.5L527.7 547.9L527.5 548.5L526.9 548.9L527.0 549.1L526.5 549.6L526.9 550.1L526.8 550.6L527.1 551.0L526.9 551.4L526.5 551.7L526.6 551.8L526.5 552.4L526.4 552.5L526.0 552.0L525.9 551.2Z"><title>琵琶湖</title></path>
+<g id="okiInset"><g class="oki-inset" transform="translate(26.00,-932.58) scale(0.9970)">
 <path class="prefecture" data-code="47" d="M193.2 985.7L193.4 985.1L193.1 984.2L194.3 984L196.5 981.5L197.3 979.3L197.4 978.7L197 978.3L197.2 977.7L197.9 977.5L197.8 977.8L199 979.1L199.6 979L199.6 979.7L200.3 980.6L200.1 981.7L200.5 983L200.3 983.6L200.6 983.7L200.2 984.7L199.2 985.6L199.3 986L198.6 986.7L198.3 988.1L196.6 990.2L194.5 990.5L193 990.2L193 991.9L191.9 991.6L193 993.5L192.5 993.5L192.5 994.2L191.3 994.4L190.9 995L190.5 995L190.6 995.2L189.3 994.3L188.5 994.5L188.4 993.9L187.9 994.3L188.8 996L187.9 996L187.6 996.5L186.9 996.3L186.7 996.8L186.4 996.5L186.2 996.8L186.6 997.8L185.4 998.6L184.4 998.5L184.1 1000L184.3 1000.3L180.9 999.3L180.2 999.6L179.7 1000.9L179.3 1000.6L179.1 1001L179.7 1002L181.3 1003.4L181.1 1004.3L181.6 1005.3L182.3 1006L183 1006L182.7 1006.3L183.1 1007.7L181.8 1006.9L180.8 1005.2L179.6 1005.8L179.4 1006.4L180 1006.7L178.4 1007.6L178.7 1008.7L177.9 1009.2L177.4 1011.3L176.6 1012L176.7 1012.7L176.1 1012.5L177 1013.4L177 1014.2L177.5 1014.3L177.9 1013.5L178.9 1013.2L179.3 1014.4L177.5 1016.2L177 1016.2L175.7 1017L174.7 1018.4L172.7 1019.3L171.9 1019L172.3 1016.7L172 1016.5L172.3 1016.2L171.6 1016.4L171.4 1015.7L172.3 1015.3L171.4 1015.3L171.7 1014.8L171.4 1014.1L171.7 1014.2L171 1014L171.2 1013.4L170.9 1012.9L171.5 1011.8L172.5 1012.4L172 1011.9L172.9 1011.4L172.3 1010.4L172.7 1010.1L173 1010.5L173.2 1010.3L173 1009.8L174 1008.9L174.7 1009.1L174.8 1008.6L175.4 1008.5L176.1 1007.8L176.2 1007L176 1006.3L175.6 1006.4L175.3 1004.2L174.4 1002.3L174.1 1000.1L174.6 1000.2L175.2 1001.1L176.7 999.9L177.3 1000.5L177.8 1000.4L178.5 999L179.9 998L179.6 997.3L179.8 996.8L180.4 997L180.4 996.5L180.6 996.8L180.8 996.4L181.7 996.8L182.6 996L183 996.1L183.6 994.8L183.9 995.2L184.7 994.6L184.9 994.9L185.7 993.2L185.7 992.4L184.2 991.7L183.2 991.3L182.8 991.7L182 991.5L181.3 989.7L181.3 989L182 988.7L181.1 987.2L181.3 986.1L182.4 986.6L184.5 986.1L185.2 986.4L185.1 986.7L185.3 986.9L185.5 986.7L186.7 987.2L186.9 987.4L186.3 987.7L186.1 989.1L185.8 989.2L186.8 990.2L187.6 990.4L188 990L189.9 989.5L191.3 988.2L191.3 988.7L192 988.8L190.9 987.7L191.6 986.4ZM131.8 1005.1L131.1 1004.3L131.2 1003.9L131 1004.3L131.1 1003.9L134 1002.8L136 1005.2L135.2 1006.2L135.4 1008L134 1007.2L133 1005.5L133.2 1005.4ZM70.8 1090.8L68.8 1089.5L68.4 1088.5L68.8 1087.8L68.9 1088.7L69.7 1088.7L69.4 1087.5L68.7 1087L68.6 1086.4L69.6 1085.5L69.4 1084.2L69.8 1083.8L70.2 1084.2L70.3 1083.7L68.5 1080.4L68.9 1080.8L69.1 1080.5L69.8 1081.9L70.3 1082L71 1084.2L71.9 1085L71.9 1086.2L72.8 1086.7L73.7 1086.7L74.8 1087.9L76.1 1088.2L77.7 1090.4L76.9 1089.8L76.7 1090.1L73.5 1089.8ZM22 1110.9L20.8 1110.5L20.7 1109.8L19.3 1109L20.5 1107.6L20.6 1106.5L19.5 1105.4L18.9 1105.5L18.1 1106.3L17.5 1105.5L17.8 1104.4L19.6 1104.7L19.5 1103.9L19.8 1103.5L19.4 1102.9L20.6 1103.8L20.2 1104.7L20.5 1105L21 1104.4L22.2 1104.6L22.7 1104.2L24 1104.3L24.3 1102L24.7 1102L25.5 1100.9L26.4 1101.6L26.7 1100.1L27.1 1099.8L26.6 1098.8L27.7 1097.3L27.9 1096.2L29 1096.5L28.9 1097.9L27.5 1099.6L27.6 1100.5L26.6 1101.7L26.5 1102.6L25.3 1103.7L25.2 1104.4L25.5 1104.7L25.2 1105.6L25.5 1106.5L25.2 1109.3L24.7 1110L23 1109.6L22.7 1110.6ZM9.1 1114.7L7.4 1113.8L4.1 1113.4L2.6 1112.4L2.5 1113.5L0.8 1113.3L0 1111.9L1.1 1111.8L0.8 1111.2L1 1110.7L2 1111.7L1.8 1109.8L2.3 1110.9L2.9 1110.1L2.9 1110.8L3.2 1110.7L3.9 1111.7L3.6 1110.2L3.8 1109.8L4.2 1109.8L3.5 1108.8L3.9 1108.4L3.5 1107.4L3.9 1107.6L3.8 1107L4.8 1106L4.4 1105.5L5.2 1105.2L6.5 1106.6L6.6 1107.6L7.4 1106.7L8.6 1107.4L9.1 1106.9L9.7 1108L10.5 1107.9L11.2 1108.9L11.9 1108.9L11.4 1110L11.4 1111.6L10.7 1111L10.2 1112.2L10.4 1113.6L9.5 1113.4L9.4 1114.7Z"><title>沖縄県</title></path>
 </g>
-<rect class="inset-box" x="83.0" y="87.0" width="218.0" height="154.8" rx="8"></rect>
-<text class="inset-label" x="88" y="81.0">沖縄</text></g>
+<rect class="inset-box" x="17.0" y="33.0" width="218.0" height="154.8" rx="8"></rect>
+<text class="inset-label" x="22" y="27.0">沖縄</text></g>
 </svg>        <div class="callout" id="callout">
           <div class="pho"><img id="coPhoto" alt="" onerror="this.style.display='none'"></div>
           <div><div class="nm" id="coName">—</div><div class="meta" id="coMeta">—</div></div>
           <a class="go" id="coGo">見る</a>
         </div>
+        <div class="mapcredit">地図データ ©OpenStreetMap contributors</div>
       </div>
       <div class="gauge">
         <div class="top"><span>全国点灯マップ</span><span><b id="gPref">0</b> / 47 県</span></div>
         <div class="bar"><i id="gBar"></i></div>
       </div>
-      <!-- 🆕 2026-09-24（②）市区町村でしぼる。★地図の【下】＝お店が並ぶところの真上に置く。
-           ★前は地図より上にあり、地図を見る位置まで下げると画面の外（-12）に出ていた。 -->
-      <div class="cityrow hidden" id="cityRow"><span class="lab">市区町村</span></div>
       <!-- 地図で選んだ県/エリアのお店を、地図の下に並べる（案1・お店のボタン） -->
       <div id="picks" class="picks hidden"></div>
     </div>
@@ -561,12 +676,88 @@
       </div>
       <div class="nearsum hidden" id="nearSum"></div>
       <div class="nearlist" id="nearList"></div>
+      <!-- ☕ ★【2026-12-03 みんなの一杯（第1弾・B）】
+           ★受け口は shop_recent_diaries（★2026-12-07 に recent_diary から替えました）。
+           ★そのお返事の中の recent（新しい順12件）をこの枠に出します。
+           ★ユーザーIDもLINEのお名前も受け取っていません。
+           ★お名前は、ご本人がパスポートで決められたニックネームだけ出ます。
+           ★１件もないときは、この枠ごと出しません。 -->
+      <!-- ☕ ★【2026-12-04 みんなの一杯：読みに行っているあいだ】
+           ★「お店を読み込んでいます…」（#status）と同じ形です。
+           ★お返事が返ったらこれを消し、下の枠に12件を出します。
+           ★１件もないときは、これも下の枠も出しません。 -->
+      <div class="rdbox hidden" id="rdWait">
+        <div class="spin"></div>
+        <div class="rd-wait">みんなの一杯を読み込んでいます…</div>
+      </div>
+      <div class="rdbox hidden" id="rdBox">
+        <div class="rd-h">みんなの一杯</div>
+        <div class="rd-s">ほかの方が残したコーヒー日記です。新しい順に出ています。</div>
+        <div id="rdList"></div>
+      </div>
     </div>
 
     <div class="list" id="listView"></div>
     <div class="empty" id="emptyView">この条件に合うお店はまだありません。</div>
 
   </div>
+
+  <style>
+  /* 🙋 ★2026-12-04 お店のページの「このお店でできること」の並び。
+     ★説明の文は 15px・行の高さ2.0・字の間0.04em・黒 を下回らないこと
+       （記憶 explanation-text-must-be-readable-or-make-it-a-button）。
+     ★色は緑1色（--accent）だけ。ピンクは1色も使いません。 */
+  #sdFacts{display:none;margin:10px 0 0}
+  #sdFacts.show{display:block}
+  #sdFacts .fh{font-size:13px;color:var(--sub);margin-bottom:6px}
+  /* ★狭い画面では［教える］が次の行へ下がります（文が途中で折れないように） */
+  #sdFacts .fr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
+  #sdFacts .fr:first-of-type{border-top:none}
+  #sdFacts .fk{flex:0 0 6.4em;font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--ink)}
+  #sdFacts .fv{flex:1 1 10em;min-width:10em;font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--accent);font-weight:600}
+  #sdFacts .fv.un{color:var(--ink);font-weight:400}
+  /* ★どこから来たお答えかを添える1行。★15px・行の高さ2.0・字の間0.04em・黒 を下回らないこと。
+     ★うすい色にもしません（記憶 explanation-text-must-be-readable-or-make-it-a-button
+       ＝「小さく・うすく・詰まっていた」の3つとも直す）。細いのは太さだけです。 */
+  #sdFacts .fm{display:block;font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--ink);font-weight:400}
+  /* ★押せるものも15pxにします（指で押しやすく・読みやすく） */
+  #sdFacts .ft{flex:0 0 auto;white-space:nowrap;padding:8px 14px;font-size:15px;line-height:1.4;font-weight:600;background:#fff;
+               color:var(--accent);border:1px solid var(--accent);border-radius:999px;cursor:pointer}
+  #sdFacts .ft:disabled{opacity:.55}
+  #sdFacts .fa{flex:0 0 auto;display:flex;gap:6px}
+  #sdFacts .fa button{padding:8px 16px;font-size:15px;line-height:1.4;font-weight:600;background:#fff;
+               color:var(--accent);border:1px solid var(--accent);border-radius:999px;cursor:pointer}
+  /* 🗂 ★2026-12-08 梅津さまのご決定で足した所＝カテゴリーの行（はじめはこの3行だけが出ます）。
+     ★見た目の数は、上の .fr / .fk / .fv / .ft と同じものを使っています（新しい数を作っていません）。
+     ★色は緑1色（--accent）だけ。ピンクは1色も使いません。 */
+  #sdFacts .fg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line)}
+  #sdFacts .fg:first-of-type{border-top:none}
+  /* ★カテゴリーの名前は、文字の分だけの幅にします。
+     ★理由＝幅を決め打ちにすると「飲みもの・お菓子」「お店での過ごし方」が2行に折れ、
+       1行が54px→92pxになります（375pxの画面で実測しました）。 */
+  #sdFacts .fg .fk{flex:0 0 auto}
+  #sdFacts .fg .fv{flex:1 1 auto;min-width:0}
+  /* 🛑★2026-12-08 梅津さまのご指摘で替えた所。
+     ★カテゴリーの行は【行そのものを押していただきます】。丸いボタンは置きません。
+       お言葉＝「閉じた、閉じる、開く、教えると3つ並んでるから、何が何かわからない」
+     ⇒ 丸いボタンは、答えを入れるもの（［教える］［ある］［ない］［わからない・あとで］）だけです。
+     ★右はしに出すのは、中がいくつ在るかの数と、向きの印だけ（例「2つ ∨」）。 */
+  #sdFacts .fg{cursor:pointer}
+  /* 👆★2026-12-08 審査会3回目 顧客視点の条件＝押したことが目で分かるようにします。
+     ★文字は1つも足していません。色も、すでに本番に在る --cream（#faf5ee）だけです。 */
+  #sdFacts .fg:active{background:var(--cream)}
+  #sdFacts .fo{flex:0 0 auto;margin-left:auto;white-space:nowrap;
+               font-size:13px;font-weight:500;color:var(--accent)}
+  /* ★開いたときに出る中身。カテゴリーの行より中へ入れて、どの行の中身か分かるようにします */
+  #sdFacts .fsub{margin:0 0 0 14px}
+  #sdFacts .fsub[hidden]{display:none}
+  /* ★欄の名前も、文字の分だけの幅にします。
+     ★理由＝6.4em（96px）で決め打ちにすると、「テイクアウトができる」「デカフェが飲める」などが
+       名前の中で2行に折れ、1行が92px→121pxになります（375pxの画面で実測しました）。 */
+  #sdFacts .fsub .fk{flex:0 0 auto}
+  #sdFacts .fsub .fv{flex:1 1 auto;min-width:0}
+  #sdFacts .fsub .ft{margin-left:auto}
+  </style>
 
   <div class="sheet" id="sheet">
     <div class="sheetcard">
@@ -586,35 +777,35 @@
         <div class="acc hidden" id="sdAccessTop"></div>
         <div class="copy hidden" id="sdCopy"></div>
         <div class="chips hidden" id="sdChips"></div>
+        <!-- 🙋 ★2026-12-04 このお店でできること（お店ご自身のお答え＋お客さまのお答え）。
+             ★中身は Apps Script の shop_fact.js が返します。
+               動いていないとき（CONFIG shop_fact_on が off）は、この枠ごと出ません。 -->
+        <div id="sdFacts"></div>
         <div class="info">
           <div class="irow hidden" id="sdClosedRow"><span class="ic">🗓</span><span>定休日：<span id="sdClosed"></span></span></div>
           <div class="irow hidden" id="sdAddrRow"><span class="ic">📍</span><span id="sdAddr"></span></div>
-        </div>
-        <!-- 🙏 ★2026-10-30 お客さまがすすめてくれたお店の「推薦者の声」。
-             ★「推薦者の声」という言葉は、推薦の入口で承諾をいただいたときの言葉と同じにしています
-               （recommend.html「上のひとことを『推薦者の声』としてお店の紹介に載せてもOK」）。
-             ★声掲載可否がOKでない推薦では、この枠ごと出しません。
-             ★文字は textContent で入れます（innerHTML で組み立てません。お客さまが書いた文だからです）。 -->
-        <div class="recbox hidden" id="sdRecBox">
-          <div class="rb-t">推薦者の声</div>
-          <div class="rb-m" id="sdRecNote"></div>
-          <div class="rb-by" id="sdRecBy"></div>
-        </div>
-        <!-- ★未参加店だけに出る誘い文（案A確定・2026-09-18）。参加店では要素ごと隠す -->
-        <div class="pendbox hidden" id="sdPendBox">
-          <div class="pb-lead" id="sdPendLead"></div>
-          <div class="pb-body" id="sdPendBody"></div>
         </div>
         <div class="links" id="sdLinks">
           <a class="lk hidden" id="sdWeb" target="_blank" rel="noopener">公式サイト</a>
           <a class="lk hidden" id="sdIg" target="_blank" rel="noopener">Instagram</a>
           <a class="lk hidden" id="sdLineLink" target="_blank" rel="noopener">LINE</a>
+          <!-- ☕ ★2026-10-15 オーナー指示：日記はページを分ける。
+               🔴★理由＝お店の画面に記録を縦に並べると、記録が増えるほど
+                 住所・定休日・Instagram が下へ押し下げられます（構造として間違い）。
+               ⇒ ここは【1行だけ】。何件 増えても お店の情報は1ミリも下がりません。
+               ★押すと、そのお店の一杯だけのページ（shop.html）へ。 -->
+          <a class="lk hidden" id="sdDiary">コーヒー日記</a>
         </div>
         <div class="why" id="sdWhy">お店に着いたらチェックイン → 旅の記録が残ります</div>
-        <button class="gciBtn" id="sdGci" style="display:none">このお店でチェックインする</button>
-        <div class="gciNote" id="sdGciNote" style="display:none">お店に着いてから押してください</div>
-        <div class="gciBox" id="sdGciBox"></div>
-        <!-- ★お店の方へ（審査会 条件A1）。未参加店だけに出す。行き先は設定値1つで差し替えられる -->
+        <!-- ★2026-09-29 追加：まだ参加していないお店だけに出す3つ。★既定は hidden＝参加店には出ません -->
+        <!-- 🙏 ★2026-10-31 お客さまがすすめてくれたお店の「推薦者の声」。
+             ★声掲載可否がOKでない推薦では、この枠ごと出しません。 -->
+        <div class="recbox hidden" id="sdRecBox">
+          <div class="rb-t">推薦者の声</div>
+          <div class="rb-m" id="sdRecNote"></div>
+          <div class="rb-by" id="sdRecBy"></div>
+        </div>
+        <div class="pendbox hidden" id="sdPendBox"><div class="pb-b" id="sdPendBody"></div></div>
         <div class="forshop hidden" id="sdForShop">
           <div class="fs-t">お店の方へ</div>
           <div class="fs-m" id="sdForShopMsg"></div>
@@ -640,28 +831,36 @@
 
 <script>
   // ===== 設定（テスト環境）=====
-  const LIFF_ID       = "2008851980-9MKW9F8W"; // 発見地図用テストLIFF（JCJテスト環境2008851980配下・エンドポイント=discover.html）
-  const GAS_URL       = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec"; // テスト匿名デプロイ（discover_shops反映後に有効）
-  const SHARE_LIFF_ID = "2008851980-V8WaCaZw"; // 友だちに教える（テスト）
-  // ★未参加店の「お店の方へ」の行き先。本部からURLが来たらここだけ書き換える（1か所）。
-  //   空のあいだは、メールの宛先だけを出す（★届かない宛先は出さない）。
-  // ★テスト用のフォーム（2026-09-18・匿名で開けることと事前入力が効くことを実測で確認）
-  //   ・5問が指定どおりの文字で出ている／ログイン画面に飛ばない（HTTP 200）
-  //   ・?entry.468617520=<店ID> で1問目が埋まる（data-initial-response に反映されることを確認。
-  //     ★わざと1文字違う番号にすると反映されない＝この番号が正しいことの証明）
-  //   ★本番用は「コピーを作成」で別に作るため、entry の番号も本番では取り直すこと。
-  const PEND_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeZrI9gggrnngfgX6q6iFMD5zLh4vkHYIC17gIyEIJAgq51uQ/viewform";
+  const LIFF_ID       = "2010671952-guui9dT5"; // ★本番LIFF（発見地図用・本番チャネル2010671952配下・エンドポイント=本番discover.html）＝オーナー発行の実ID
+  const GAS_URL       = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec"; // ★本番GAS doGet（@481・discover_shops _v3 反映済）
+  const SHARE_LIFF_ID = "2010671952-tIFYHtLE"; // 友だちに教える（★本番 JCJ Share）
+  // ★★2026-09-29 追加：まだ参加していないお店のための設定（★4つ）
+  //   ・PEND_MAP_BASE … 地図の絵の置き場所。★写真と同じ形＝<この下>/<ショップID>/map.svg
+  //   ・PEND_FORM_URL … 「お店の方へ」の行き先。★2026-10-02：フォームを入れました。
+  //       ★フォーム名に「テスト」が付いていますが、作り直さないのがオーナー決定です（2026-09-23/25/29）。
+  //       ★PEND_FORM_ENTRY_SHOPID は、フォームの「お店のID」の欄を指す番号です。
+  //       ★この2つが入ると、お店の方への案内が【メールの宛先】から【フォームのリンク】に変わります。
+  //         （★両方は出ません。どちらか一方です）
+  //   ・PEND_CONTACT_MAIL … ★オーナー指定の実在アドレス。1文字も変えないこと。
+  const PEND_MAP_BASE  = "https://japancoffeejourney.com/jcj_passport_img/shop/";
+  const PEND_FORM_URL  = "https://docs.google.com/forms/d/e/1FAIpQLSeZrI9gggrnngfgX6q6iFMD5zLh4vkHYIC17gIyEIJAgq51uQ/viewform";
   const PEND_FORM_ENTRY_SHOPID = "entry.468617520";
-  const PEND_CONTACT_MAIL = "info@japancoffeejourney.com";   // ★オーナー指定の実在アドレス。1文字も変えない
-  const REC_LIFF_ID   = "2008851980-Xk7hOmMv"; // 推薦フォーム（テスト）※本番反映時にリリース番が本番 2010671952-SBmKAAzv へ差替
+  const PEND_CONTACT_MAIL = "info@japancoffeejourney.com";
+  const REC_LIFF_ID   = "2010671952-SBmKAAzv"; // 推薦フォーム（★本番）※本番liveには定義が無かったため本便で追加（新コードが参照する）
   // ============================
 
   const $ = id => document.getElementById(id);
+  // 🔴 2026-10-03：市区町村でしぼる（テスト環境 2026-09-24 の作りをそのまま移植）。
+  //   curCity="" ＝しぼっていない／"__other__" ＝［その他］。curPrefCode ＝いま選んでいる県（0＝選んでいない）。
+  var curCity="", curPrefCode=0, CITY_TOP=[];
+  const CITY_MIN=20;   // ★その県のお店がこの数より少なければ、市区町村の段は出さない
+  const CITY_MAX=8;    // ★ボタンは多い順にこの数まで。残りは［その他］にまとめる
+  const CITY_EXC=["四日市市","廿日市市","野々市市"];   // ★「市」で切ると途中で切れてしまう地名
   const AREAS = ["北海道・東北","関東","甲信越","北陸","東海","近畿","中国・四国","九州・沖縄"];
   const NAME={1:"北海道",2:"青森",3:"岩手",4:"宮城",5:"秋田",6:"山形",7:"福島",8:"茨城",9:"栃木",10:"群馬",11:"埼玉",12:"千葉",13:"東京",14:"神奈川",15:"新潟",16:"富山",17:"石川",18:"福井",19:"山梨",20:"長野",21:"岐阜",22:"静岡",23:"愛知",24:"三重",25:"滋賀",26:"京都",27:"大阪",28:"兵庫",29:"奈良",30:"和歌山",31:"鳥取",32:"島根",33:"岡山",34:"広島",35:"山口",36:"徳島",37:"香川",38:"愛媛",39:"高知",40:"福岡",41:"佐賀",42:"長崎",43:"熊本",44:"大分",45:"宮崎",46:"鹿児島",47:"沖縄"};
   function FN(code){var n=NAME[code];if(code===1)return n;if(code===13)return n+"都";if(code===26||code===27)return n+"府";return n+"県";}
   const PREF2CODE={}; for(var c=1;c<=47;c++){PREF2CODE[FN(c)]=c;}
-  const CODE2AREA={}; (function(){var m={"北海道・東北":[1,2,3,4,5,6,7],"関東":[8,9,10,11,12,13,14],"甲信越":[15,19,20],"北陸":[16,17,18],"東海":[21,22,23],"近畿":[24,25,26,27,28,29,30],"中国・四国":[31,32,33,34,35,36,37,38,39],"九州・沖縄":[40,41,42,43,44,45,46,47]};Object.keys(m).forEach(function(a){m[a].forEach(function(cc){CODE2AREA[cc]=a;});});})();
+  const CODE2AREA={}; (function(){var m={"北海道・東北":[1,2,3,4,5,6,7],"関東":[8,9,10,11,12,13,14],"甲信越":[15,19,20],"北陸":[16,17,18],"東海":[21,22,23,24],"近畿":[25,26,27,28,29,30],"中国・四国":[31,32,33,34,35,36,37,38,39],"九州・沖縄":[40,41,42,43,44,45,46,47]};Object.keys(m).forEach(function(a){m[a].forEach(function(cc){CODE2AREA[cc]=a;});});})();
   // 都道府県の基準点(県庁所在地の緯度,経度)＝実座標ピン配置の錨
   const CAP={1:[43.06417,141.34694],2:[40.82444,140.74],3:[39.70361,141.1525],4:[38.26889,140.87194],5:[39.71861,140.1025],6:[38.24056,140.36333],7:[37.75,140.46778],8:[36.34139,140.44667],9:[36.56583,139.88361],10:[36.39111,139.06083],11:[35.85694,139.64889],12:[35.60472,140.12333],13:[35.68944,139.69167],14:[35.44778,139.6425],15:[37.90222,139.02361],16:[36.69528,137.21139],17:[36.59444,136.62556],18:[36.06528,136.22194],19:[35.66389,138.56833],20:[36.65139,138.18111],21:[35.39111,136.72222],22:[34.97694,138.38306],23:[35.18028,136.90667],24:[34.73028,136.50861],25:[35.00444,135.86833],26:[35.02139,135.75556],27:[34.68639,135.52],28:[34.69139,135.18306],29:[34.68528,135.83278],30:[34.22694,135.1675],31:[35.50361,134.23833],32:[35.47222,133.05056],33:[34.66167,133.935],34:[34.39639,132.45944],35:[34.18583,131.47139],36:[34.06583,134.55944],37:[34.34028,134.04333],38:[33.84167,132.76611],39:[33.55972,133.53111],40:[33.60639,130.41806],41:[33.24944,130.29889],42:[32.74472,129.87361],43:[32.78972,130.74167],44:[33.23806,131.6125],45:[31.91111,131.42389],46:[31.56028,130.55806],47:[26.2125,127.68111]};
   function slope(X,Y){var n=X.length,sx=0,sy=0,i;for(i=0;i<n;i++){sx+=X[i];sy+=Y[i];}var mx=sx/n,my=sy/n,num=0,den=0;for(i=0;i<n;i++){num+=(X[i]-mx)*(Y[i]-my);den+=(X[i]-mx)*(X[i]-mx);}return den?num/den:0;}
@@ -684,38 +883,34 @@
 
   var svg, pinsG, pinEls=[], SHOPS=[], byCode={}, prefEls={}, PREFCOUNT=0;
   var curArea="全国", curBeans=false, USER_ID="", IS_SAMPLE=false;
-  // 🆕 2026-09-24（案B）市区町村でしぼる。curCity="" ＝しぼっていない／"__other__" ＝［その他］。
-  //   curPrefCode ＝いま選んでいる県。★県を選んでいないときは 0 で、市区町村の段は出さない。
-  var curCity="", curPrefCode=0, CITY_TOP=[];
-  const CITY_MIN=20;   // ★その県のお店がこの数より少なければ、市区町村の段は出さない（そのまま見た方が早いため）
-  const CITY_MAX=8;    // ★ボタンは多い順にこの数まで。残りは［その他］にまとめる
+  // ☕ ★2026-12-04 足した絞り込み。curTakeout/curSweets＝押されているか。QWORDS＝打ち込まれた言葉。
+  var curTakeout=false, curSweets=false, QWORDS=[];
   var USER_CTX={home:null,homePrecise:false,visited:{},now:0};
-  var NINETY_DAYS=90*24*60*60*1000;
+  var NINETY_DAYS=90*24*60*60*1000;   // 🔴 2026-10-01：もう使っていません（90日の分け方をやめたため）。消すと他に影響が無いか確かめてから消すこと
   function haversineKm(a1,o1,a2,o2){var R=6371,dA=(a2-a1)*Math.PI/180,dO=(o2-o1)*Math.PI/180,h=Math.sin(dA/2)*Math.sin(dA/2)+Math.cos(a1*Math.PI/180)*Math.cos(a2*Math.PI/180)*Math.sin(dO/2)*Math.sin(dO/2);return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
-  // 距離マイルの計算（現行GAS仕様：満額=max(10,floor(km))／直近90日訪問=10／起点=居住地）
+  // 距離の計算（現行GAS仕様：満額=max(10,floor(km))／直近90日訪問=10／起点=居住地）
   function mileInfo(s){
     if(!USER_CTX.home||s.lat==null||s.lng==null) return null;
-    var km=Math.floor(haversineKm(USER_CTX.home[0],USER_CTX.home[1],s.lat,s.lng));
-    var last=USER_CTX.visited[s.id];
-    var eligible=(!last)||((USER_CTX.now||Date.now())-last)>=NINETY_DAYS;
-    var full=Math.max(10,km);
-    return {km:km,eligible:eligible,mile:eligible?full:10,full:full,nextDate:eligible?null:new Date(last+NINETY_DAYS)};
+    // 🔴 2026-10-02 から、同じお店にもう一度 行っても【毎回 実距離】が記録されます（決定9）。
+    //   ★だから「ひと休み中」「◯月◯日から また距離が貯まります」は、もう当てはまりません。
+    //   ★90日の分け方そのものをやめました。
+    // 🔴 数え方も新しい決まりに合わせます（決定13）＝最低1km／1km以上は繰り上げ。
+    //   ★「約◯km先」と「もらえる距離」は同じ数にします（別々だと1kmずれて見えるため）。
+    var raw=haversineKm(USER_CTX.home[0],USER_CTX.home[1],s.lat,s.lng);
+    var km=Math.max(1,Math.ceil(raw));
+    return {km:km,mile:km,full:km};
   }
-  // 🛑★2026-10-27 この関数は【どこからも呼んでいません】（審査会で言い方を変えたため）。
-  //   ・前の言い方＝「＋45マイルの寄り道」「片道◯マイルの冒険」など
-  //   ・いまの言い方＝mileHTML の中の「旅の記録 ＋約◯km」
-  //   ★元に戻せるように、消さずに残しています。戻すときは mileHTML から呼び直してください。
-  // 距離マイルを"旅の勲章"の言葉に（遠いほど誇らしく）。数字＝もらえるマイルであり旅した距離でもある
+  // 距離を"旅の勲章"の言葉に（遠いほど誇らしく）。★数字が出るのは15より大きいときだけ＝そのとき必ず km と一致する
   function tierLabel(mile){
     if(mile<=15) return 'ご近所の一杯';
-    if(mile<=49) return '＋'+mile+'マイルの寄り道';
-    if(mile<=149) return '＋'+mile+'マイルの旅';
-    return '片道'+mile+'マイルの冒険';
+    if(mile<=49) return '＋'+mile+'kmの寄り道';
+    if(mile<=149) return '＋'+mile+'kmの旅';
+    return '片道'+mile+'kmのコーヒー旅';
   }
   function mileHTML(s){
     var m=mileInfo(s); if(!m) return '';
     var approx=USER_CTX.homePrecise?'':'（おおよそ）';
-    if(m.eligible){
+    // ★行ったことがあるお店も、同じ出し方にします（★もう一度 行っても距離は貯まります）。
       // ★2026-10-27 審査会で決まった言い方（案1を採用）。
       //   ・丸い色つき＝「旅の記録 ＋約◯km」… 何が増えるのかを、そのまま書いています
       //   ・その横＝「お住まいから」… ◯kmが【どこからの◯km】なのかが分かります
@@ -723,11 +918,6 @@
       //     ＝m.mile は 10 を下回らない決まりがあり、近いお店では距離と違う数字が出るためです。
       //   🛑★「マイル」「寄り道」「冒険」「行けば貯まる」は書かないこと（2026-09-25・2026-10-27 の決定）。
       return '<div class="milerow"><span class="milepill">旅の記録 ＋約'+m.km+'km</span><span class="milekm">お住まいから'+approx+'</span></div>';
-    }
-    // 最近行ったばかり（90日以内）＝数字だけだと"バグ?"と考えさせる→理由を一言そえる
-    var d=m.nextDate, md=(d.getMonth()+1)+'月'+d.getDate()+'日';
-    return '<div class="milerow2"><span class="milepill rest">ひと休み中</span>'+
-      '<div class="milewhy">最近行ったばかり。今行くと +10マイル<br>'+md+'から、また +'+m.full+'マイルに戻ります</div></div>';
   }
 
   function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("show");},2800);}
@@ -823,19 +1013,26 @@
   function buildSwipe(s){
     var track=$("sdTrack"), dots=$("sdDots"), box=$("sdSwipe");
     // 外観/店内は「写真＋説明文」だけ（見出しはカード上部と重複）。お店の人だけロースター名を見出しに出す。
+    // 🔴 2026-10-01：まだ参加していないお店は写真が1枚もありません（photo が返ってきません）。
+    //   ★そのままだと3枚とも捨てられ、枠ごと消えて【絵が1つも出ません】でした。
+    //   ★参加店の「外観写真」と同じ1枚目に、地図の絵を入れます（オーナー決定 2026-10-01）。
+    //   ★参加店の見え方は1つも変わりません（pending===1 のときだけ足すため）。
+    if(s.pending===1){
+      var pmu = PEND_MAP_BASE + encodeURIComponent(String(s.id||"").trim()) + "/map.svg";
+      var pslides=[{k:"map", url:pmu, label:"場所", head:"", text:""}];
+      track.innerHTML=pslides.map(function(sl,idx){ return swSlideHTML(sl, idx===0); }).join("");
+      dots.innerHTML=""; box.style.display="";
+      return;
+    }
     var slides=[
       {k:"ext", url:s.photo,                                          label:"外観",     head:"",          text:s.exteriorText},
       {k:"int", url:s.interiorPhoto||derivePhoto(s.photo,"interior"), label:"店内",     head:"",          text:s.interiorText},
       {k:"ro",  url:s.roasterPhoto ||derivePhoto(s.photo,"roaster"),  label:"お店の人", head:s.roaster||"", text:s.roasterVoice}
     ].filter(function(x){return x.url;});   // 写真URLが空の枚はスキップ
 
-    // 🗺 ★2026-10-27 未参加のお店は、写真のかわりに【地図の絵】を1枚だけ出します。
-    //   ★上の3枚（外観・店内・お店の人）は未参加店には来ないので、ここは必ず空です。
-    //   ★絵が読み込めなければ swFail がそのページごと消し、枠も閉じます
-    //     ＝割れた絵は出ません（在るかは確かめずに出してよい理由）。
-    if(s.pending===1 && s.mapImg){
-      slides=[{k:"map", url:s.mapImg, label:"地図", head:"", text:""}];
-    }
+    // 🗺 ★2026-10-28 本番では、未参加のお店の地図の絵は【この上の pending===1 の所】で
+    //   すでに出しています（PEND_MAP_BASE + <番号> + "/map.svg"・2026-10-01 オーナーさま決定）。
+    //   ★テスト環境だけ、その仕組みが無かったので別に足しました。本番では要りません。
 
     if(!slides.length){ box.style.display="none"; track.innerHTML=""; dots.innerHTML=""; return; }
 
@@ -892,143 +1089,46 @@
     AREAS.forEach(function(a){var b=document.createElement("button");b.className="chip";b.textContent=a;b.dataset.area=a;b.onclick=function(){setArea(b);};row.appendChild(b);});
   }
 
-  // 🆕 2026-09-24 市区町村のボタンの中身を1か所で数える（★地図の段と一覧の段が、同じ数・同じ順になるように）。
-  //   ・その県のお店が CITY_MIN より少なければ null ＝ボタンは出さない
-  //   ・ボタンの数字は★「そこに在る軒数」（参加しているお店も含む）。
-  //     ★押したときに出る枚数は、参加しているお店が常に上に付くぶん、この数より多くなることがあります
-  //     （④＝参加しているお店は市区町村で絞らない、というオーナー決定のため）。
-  //     ★「押したら出る数」にすると、愛知のように参加店が12軒ある県で、全部のボタンが13前後の
-  //     同じ数字になり、どこにお店があるのか分からなくなります（2026-09-24 実データで確認）。
-  function cityStatsFor(code){
-    var arr=code?(byCode[code]||[]):[];
-    if(!code || arr.length<CITY_MIN) return null;
-    var cnt={}, kinds=[], noCity=0;
-    arr.forEach(function(s){ var c=cityOf(s); if(!c){noCity++;return;} if(cnt[c]==null){cnt[c]=0;kinds.push(c);} cnt[c]++; });
-    kinds.sort(function(a,b){ return (cnt[b]-cnt[a]) || (a<b?-1:1); });   // 多い順／同じ数なら文字の順
-    var top=kinds.slice(0,CITY_MAX), covered=0;
-    top.forEach(function(c){ covered+=cnt[c]; });
-    var items=[{key:"",label:"すべて",n:arr.length}];
-    top.forEach(function(c){ items.push({key:c,label:c,n:cnt[c]}); });
-    var rest=arr.length-covered;   // ★上位に入らなかったお店＋市区町村が取れなかったお店
-    if(rest>0) items.push({key:"__other__",label:"その他",n:rest});
-    return {arr:arr, top:top, items:items};
-  }
-
-  // 地図の下の段を作り直す。★県を選んだときだけ出す（code=0 なら段ごと出さない）。
-  function buildCityChips(code){
-    var row=$("cityRow"); if(!row) return;
-    curCity=""; CITY_TOP=[]; curPrefCode=0;
-    row.innerHTML='<span class="lab">市区町村</span>';
-    var st=cityStatsFor(code);
-    if(!st){ row.classList.add("hidden"); refresh(); return; }   // 🔴🆕 ★ここでも塗り直す
-
-    curPrefCode=code; CITY_TOP=st.top;
-    st.items.forEach(function(it,k){
-      var b=document.createElement("button");
-      b.className="chip"+(k===0?" on":""); b.textContent=it.label+" "+it.n; b.dataset.city=it.key;
-      b.onclick=function(){ setCityKey(code, it.key); };
-      row.appendChild(b);
-    });
-    row.classList.remove("hidden");
-    refresh();   // 🔴🆕 2026-09-24 ★しぼりを空に戻したので、ピンの色も塗り直す
-  }
-
-  // 市区町村を選ぶ（★地図の段からも、一覧の段からも、ここを通る＝ふるまいが1つに決まる）
-  window.setCityKey=function(code,key){
-    curPrefCode=code||0;
-    var st=cityStatsFor(code); CITY_TOP=st?st.top:[];
-    curCity=key||"";
-    var row=$("cityRow");
-    if(row && !row.classList.contains("hidden")){
-      [].forEach.call(row.querySelectorAll(".chip"),function(c){ c.classList.toggle("on", (c.dataset.city||"")===curCity); });
-    }
-    refresh();
-    if(curPrefCode && $("mapView").style.display!=="none"){
-      var arr=(byCode[curPrefCode]||[]).filter(shopOK);
-      showPicks(arr, FN(curPrefCode)+"のお店", arr.length?0:curPrefCode);
-    }
-  };
-
-  // 🆕 2026-09-24（①）全国・エリアを見ているあいだは、お店の丸が指を受け取らない＝県の形だけが押せる。
-  //   ★県を選んだあとは、これまでどおり丸を押してお店を開ける。
-  function setPinTap(on){ if(svg) svg.classList.toggle("nopin", !on); }
-
   function centroid(g){var sr=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,r=g.getBoundingClientRect();return {x:(r.left+r.width/2-sr.left)/sr.width*vb.width,y:(r.top+r.height/2-sr.top)/sr.height*vb.height};}
 
   // GPS正確な投影（地図SVGと同じ式）。経度→X（cos補正）、緯度→Y。
-  var PROJ={lonMin:123.6602,latMax:45.5232,SX:52.4105,SY:52.4105,cosMid:Math.cos(34.8888*Math.PI/180),W:1000,H:984,okiS:0.99701,okiTx:92,okiTy:-878.576};
+  var PROJ={lonMin:123.6602,latMax:45.5232,SX:52.4105,SY:52.4105,cosMid:Math.cos(34.8888*Math.PI/180),W:1000,H:984,okiS:0.99701,okiTx:26,okiTy:-932.576};
   function projPin(lng,lat,code){ var x=(lng-PROJ.lonMin)*PROJ.cosMid*PROJ.SX, y=(PROJ.latMax-lat)*PROJ.SY; if(code===47){ x=x*PROJ.okiS+PROJ.okiTx; y=y*PROJ.okiS+PROJ.okiTy; } return {x:x,y:y}; }
-
-  // 🆕 2026-09-24 地図全体の座標を、県の形の「自分の座標」へ入れ直す。
-  //   ★沖縄は別枠（動かせる入れ物）の中に描いてあるため、これをしないと当たり判定が合いません。
-  //   ★別枠に入っていない県では、この計算は「そのまま」になります（結果は変わりません）。
-  function svgLocalPoint_(g,x,y){
-    var p=svg.createSVGPoint(); p.x=x; p.y=y;
-    try{
-      var root=svg.getCTM(), gm=g.getCTM();
-      if(!root||!gm) return p;
-      var M=root.inverse().multiply(gm);   // 県の座標 → 地図全体の座標
-      return p.matrixTransform(M.inverse());
-    }catch(e){ return p; }
-  }
-  function isInPref_(g,x,y){ try{ return !!(g&&g.isPointInFill&&g.isPointInFill(svgLocalPoint_(g,x,y))); }catch(e){ return false; } }
-  // その店にいちばん近い陸へ寄せる。★見つからなければ1ミリも動かさない（勝手に遠くへ運ばない）。
-  function snapToLand_(g,x,y){
-    if(!g||!g.isPointInFill) return {x:x,y:y};
-    if(isInPref_(g,x,y)) return {x:x,y:y};
-    for(var r=0.5;r<=12.0001;r+=0.5){
-      for(var a=0;a<360;a+=15){
-        var nx=x+Math.cos(a*Math.PI/180)*r, ny=y+Math.sin(a*Math.PI/180)*r;
-        if(isInPref_(g,nx,ny)) return {x:nx,y:ny};
-      }
-    }
-    return {x:x,y:y};
-  }
 
   function buildMap(){
     svg=document.querySelector(".jp-map");
-    byCode={};SHOPS.forEach(function(s,i){s.idx=i;s.code=PREF2CODE[s.pref];if(s.code){(byCode[s.code]=byCode[s.code]||[]).push(s);}});
+    byCode={};SHOPS.forEach(function(s,i){s.idx=i;s.code=PREF2CODE[s.pref];if(s.code){s.area=CODE2AREA[s.code]||s.area;(byCode[s.code]=byCode[s.code]||[]).push(s);}});   // 🔵 2026-10-12：お店のエリアは この画面の表(CODE2AREA)で決める＝地図と一覧がいつも同じ分け方になる
     [].forEach.call(svg.querySelectorAll(".prefecture"),function(g){
       var code=+g.getAttribute("data-code");prefEls[code]=g;
       if(byCode[code])g.classList.add("has");
       g.style.cursor="pointer";g.addEventListener("click",function(){onPref(code);});
     });
-    // ピンを実座標(緯度経度)で地図と同じ投影で配置。
-    //   ★2026-09-24 訂正：ここの説明は以前「全ピン陸に」と書いていましたが、
-    //     ★実測で210個のうち23個が海や別の県に乗っていました（成り立っていませんでした）。
-    //     ★いまは snapToLand_ で「いちばん近い陸」へ寄せます。★数字は検算に書いてあります。
+    // ピンを実座標(緯度経度)で地図と同じ投影で配置＝街の上に正しく乗る
     pinsG=document.createElementNS("http://www.w3.org/2000/svg","g");svg.appendChild(pinsG);pinEls=[];
+    setPinTap(zoomedPref!==0);   // 🔴 2026-10-01：はじめは全国＝丸は素通り（県の形が押せます）
     Object.keys(byCode).forEach(function(code){
-      code=+code;var arr=byCode[code];
+      code=+code;var arr=byCode[code];var placed=[];
       arr.forEach(function(s,k){
-        // 🆕 2026-09-24（⑧）★座標がまだ無いお店は、点を出さない。
-        //   ★前は「県の真ん中」に置いていました＝★お店が無い場所に点がある状態でした。
-        //   ★お客さまがその点を見て向かうと、そこには何もありません。
-        //   ★「点が無い」より「違う場所に点がある」ほうが悪い、というオーナー決定（2026-09-24）。
-        //   ★一覧には今までどおり出ますし、カードには「その場でのチェックインができません」と出ます。
-        if(s.lat==null||s.lng==null) return;
-        var p=projPin(s.lng,s.lat,code), x=p.x, y=p.y;
-        // 🆕 2026-09-24（案あ・オーナー決定）★重なりずらしを【やめました】。
-        //   ★前は「別のピンと11目盛り（約23km）以内なら、10目盛り（約21km）横へずらす」作りでした。
-        //   ★実測＝210個のうち156個（74%）がずらされ、本当の場所からのずれは
-        //     中央 約19km・最大 約27km。ほぼ正確なのは53個だけでした。
-        //   ★決めた理由＝ピンは「そこにお店がある」という約束。19kmずらすのは その約束を破ります。
-        //     ★重なって見えるのは見た目の問題、ずれは約束の問題で、大きさが違います。
-        //     ★重なりは拡大すれば解けます（拡大するとピンは小さくなる作りです）。
-        //   ★おまけに、ずらす量は「先に置いたピン」で決まっていたので、1個 変わると
-        //     以降が連鎖して変わりました。★やめたので、同じ座標なら何度 作っても同じ場所になります。
+        var x,y;
+        if(s.lat!=null&&s.lng!=null){ var p=projPin(s.lng,s.lat,code); x=p.x; y=p.y; }
+        else { var c; try{c=centroid(prefEls[code]);}catch(e){c={x:PROJ.W/2,y:PROJ.H/2};} x=c.x;y=c.y; if(arr.length>1){var a0=(k/arr.length)*6.283;x+=Math.cos(a0)*12;y+=Math.sin(a0)*12;} }
+        // ★2026-09-24 オーナー決定：近いピンどうしを自動でずらす処理を【やめました】。
+        //   前は「先に置いたピンから11目盛り（約23km）以内なら、10目盛り（約21km）ずらす」作りでした。
+        //   ★2026-10-07 実測＝この画面のピン165個のうち113個（68%）が、本当の場所から約21km ずれていました。
+        //   決めた理由＝ピンは「そこにお店がある」という約束。重なって見えるのは見た目の問題、
+        //   ずれは約束の問題で、大きさが違います。重なりは拡大すれば解けます。
+        //   ★下の placed は、この処理をやめたことで読む所が無くなりました（行は残してあります）。
         x=Math.max(6,Math.min(PROJ.W-6,x));y=Math.max(6,Math.min(PROJ.H-6,y));
-        // 🆕 2026-09-24 陸に吸着：★その店に【いちばん近い陸】へ寄せる。
-        //   ★前（2026-08-28）は「その県の四角い枠の中心」へ寄せる作りでした。
-        //     ★東京都の枠は伊豆諸島・小笠原を含むので、枠の中心は【海】(678,579)。
-        //     ★海へ向かって寄せるので、いつまでも陸に入らず、★元の位置のまま残っていました
-        //     （★2026-09-24 実測＝210個のうち23個がずれていた。東京20・大阪1・沖縄1・神奈川1）。
-        //     ★大阪も枠の中心が大阪湾＝海でした。★離島を持つ県で同じことが起きます。
-        //   ★いまの形＝店の位置から外へ少しずつ探して、最初に見つかった陸に置く。
-        //     ★どの県でも同じやり方で効き、★お店の本当の場所からいちばん近い所に残ります
-        //     （★「県の中心へ寄せる」と、江東区の店が新宿の方へ動いてしまいます）。
-        //   ★沖縄も対象にします（別枠に描いてあるので、座標の入れ直しをしてから判定する）。
-        var sp=snapToLand_(prefEls[code],x,y); x=sp.x; y=sp.y;
+        // ★2026-10-07 本部判断：ピンを陸へ寄せる処理を【やめました】。
+        //   前は「県の形の外に出たピンを、県の四角枠の中心へ 0.1 刻みで寄せて、必ず陸に乗せる」作りでした。
+        //   ★2026-10-07 実測＝本番165本のうち、県の形の外に座標が在るのは1本だけ
+        //   ＝FIELDSTYLE AICHI の会場で、東北東へ 4.28km 動かされていました。他の164本には効いていません。
+        //   決めた理由＝会場は中部国際空港島（セントレア）に在り、この地図の絵にその島が描かれていません。
+        //   陸へ寄せると、海の上に在るという本当のことが消えて、かえって嘘になります。
+        //   ★2026-09-24 のオーナー決定と同じ理屈＝ずれは約束の問題、見た目は見た目の問題で大きさが違います。
+        //   ★上限を付ける案は採りませんでした＝黙って動く仕組みを残すことになるためです。
+        //   海の上に点が出れば目で気づけます。黙って動かされるより、気づける間違いの方がよい。
+        placed.push([x,y]);
         var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
         el.setAttribute("cx",x);el.setAttribute("cy",y);el.dataset.bx=x;el.dataset.by=y;
         el.setAttribute("r",7);el.setAttribute("class","pin"+(s.pending===1?" pend":""));el.dataset.i=s.idx;
@@ -1036,107 +1136,55 @@
         pinsG.appendChild(el);pinEls.push(el);
       });
     });
-    setPinTap(false);   // 🆕 ①最初は全国＝県の形だけが押せる
-  }
-
-  // 🆕 2026-09-24（案B）住所から市区町村を切り出す。★配られる中身は増やしていません（住所は前から来ています）。
-  //   ・郵便番号を落とす → 先頭の都道府県名を落とす → 最初の「市／区／町／村」までを取る
-  //   ・政令指定都市は「名古屋市」までにまとめる（★区まで分けるとボタンが名古屋の区だけで埋まるため）
-  //   ・★四日市市・廿日市市・野々市市は、先に見ないと「四日市」で切れてしまうので先に当てる
-  //   ・★取れない住所（区が抜けている等）は "" を返し、［その他］に出す＝お店が消えることはない
-  const CITY_EXC=["四日市市","廿日市市","野々市市"];
-  function cityOf(s){
-    if(s._city!=null) return s._city;                      // 1軒につき1回だけ計算する
-    var a=stripZip(s.address||"");
-    if(s.pref && a.indexOf(s.pref)===0) a=a.slice(s.pref.length);
-    a=a.replace(/^\s+/,"");
-    var c="";
-    for(var i=0;i<CITY_EXC.length;i++){ if(a.indexOf(CITY_EXC[i])===0){ c=CITY_EXC[i]; break; } }
-    if(!c){ var m=/^(.+?[市区町村])/.exec(a); c=m?m[1]:""; }
-    s._city=c; return c;
-  }
-  // ★［その他］＝上位のボタンに入らなかったお店（市区町村が取れなかったお店も、ここに出る）
-  function isOtherCity(s){ return CITY_TOP.indexOf(cityOf(s))<0; }
-  function cityOK(s){
-    if(!curCity) return true;                              // しぼっていない
-    // 🆕 2026-09-24（④オーナー決定）★参加しているお店は、市区町村で絞っても【常に全部 出る】。
-    //   ★理由＝参加店は数が少なく、絞ると消えてしまう。お金をいただく相手が先に消えるのは逆。
-    if(s.pending!==1) return true;
-    if(!curPrefCode || s.code!==curPrefCode) return true;  // ★別の県のお店は、このしぼりの対象外（消さない）
-    return (curCity==="__other__") ? isOtherCity(s) : (cityOf(s)===curCity);
-  }
-
-  // 🆕 2026-09-24（案A）並べ方。★参加しているお店が先（並びは1つも動かさない）／未参加のお店だけ混ぜる。
-  //   ★混ぜ方はお店のIDの文字だけから決める＝何度 見ても、誰が見ても同じ並びになる（日替わりにはしない）。
-  function pendOrderKey(s){
-    var t=String(s.id||s.name||""), h=2166136261;
-    for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=(h*16777619)>>>0; }
-    return h;
-  }
-  function orderForDisplay(list){
-    var joined=[], pend=[];
-    list.forEach(function(s){ (s.pending===1?pend:joined).push(s); });
-    pend.sort(function(a,b){
-      var d=pendOrderKey(a)-pendOrderKey(b);
-      if(d!==0) return d;
-      return String(a.id)<String(b.id)?-1:1;               // ★同じ数になっても並びが揺れないようにする
-    });
-    return joined.concat(pend);
   }
 
   function regionOK(s){return curArea==="全国"||s.area===curArea;}
-  function shopOK(s){return regionOK(s)&&(!curBeans||s.beans===1)&&cityOK(s);}
 
-  // 🆕 2026-09-24（案1）市区町村でしぼっているとき、参加しているお店と未参加のお店を
-  //   かたまりに分けて、それぞれに見出しと数を出す。
-  //   ★なぜ要るか＝参加しているお店は市区町村で絞らない決まり（オーナー決定④）のため、
-  //     「足立区 1」を押すと参加店3軒＋足立区の未参加が出ます。見出しが無いと
-  //     「押した区と関係ないお店が出た」ように見えます（オーナー指摘 2026-09-24）。
-  //   ★上の見出しの数は【出ている枚数の合計】のままにします。
-  //     ★理由＝合計と内訳の両方が見えるので、数字の意味がどちらにも取り違えられません。
-  //   ★0軒のかたまりには、見出しを出しません。
-  //   ★しぼっていないときは、いままでどおり1本の並びです（見出しを増やしません）。
-  function cityLabelNow_(){ return (curCity==="__other__") ? "その他" : curCity; }
-
-  // ★2026-09-25（オーナー決定）：まだ登録されていないお店の呼び方は【見出しに1回だけ】出す。
-  //   ★1軒ごとの札は出さない（★お店の数だけ同じ言葉が並ぶと、じゃまになるため）。
-  //   ★文はこの2つだけに書く。★呼ぶ側に書き写さないこと（片方だけ直って食い違うため）。
-  var HDR_JOINED  = "JCJの参加店";
-  // 🙏 ★2026-10-30 オーナーさま決定で、この文を短くしました。
-  //   前 … 「Japan Coffee Journey がオススメの、まだ登録されていないお店」
-  //   理由＝この見出しの下に、お客さまの推薦から載ったお店も並ぶようになりました。
-  //         1軒ずつのカードに「◯◯さんがすすめてくれたお店」と出るので、
-  //         ★誰が選んだかは、カードの方で分かります。
-  //   ★見出しの下に小さな1行を足す案も出ましたが、オーナーさま決定で【出しません】
-  //     （カードに出るのに、見出しの下でもう一度 説明すると くどくなるため）。
-  //   ★この文は、下の「…も混ざっています」（近くを探す）でも使われています。
-  var HDR_PENDING = "まだ登録されていないお店";
-  //   ★件数は、市区町村でしぼったときだけ足す。★言葉そのものは、どの画面でも同じにする。
-  function subhdrHTML_(text, count){
-    return '<div class="subhdr">' + esc(text)
-         + (count === null ? "" : ' <b>' + count + '店</b>') + '</div>';
+  /* ☕ ★2026-12-04【文字で探す】
+     ★探す先＝店名・ロースター名・都道府県・市区町村（display_place）・住所・最寄駅。
+       ★この6つは discover_shops が前から返しています＝GASは1文字も直していません。
+     ★打ち方の違いで見つからなくならないように、次を揃えてから比べます。
+       ・大文字と小文字（HUBLIC ／ hublic）
+       ・全角と半角（ＨＵＢＬＩＣ ／ HUBLIC）
+       ・ひらがなとカタカナ（ろーすたー ／ ロースター）
+       ・空白・中黒・読点・ハイフン・丸かっこ（「コーヒー・ノード」／「コーヒーノード」）
+     ★言葉を2つ以上 打ったときは【ぜんぶ入っているお店】だけ出します（「札幌 深煎り」）。
+     ★欄の切れ目には | を残すので、別の欄にまたがって当たることはありません。 */
+  function jcjNorm_(v){
+    var s=String(v==null?"":v);
+    try{ if(s.normalize) s=s.normalize("NFKC"); }catch(e){}
+    s=s.toLowerCase();
+    s=s.replace(/[\u3041-\u3096]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96);});
+    return s.replace(/[\s\u3000・，、．。\-ー―–−_\/／()（）\[\]【】]/g,"");
   }
-
-  function groupedCardsHTML(list, code){
-    var ord=orderForDisplay(list);                                    // ★登録ずみが先・未登録が後ろ（前からの並び）
-    var joined=ord.filter(function(s){return s.pending!==1;});
-    var pend  =ord.filter(function(s){return s.pending===1;});
-    // ★市区町村でしぼっているときだけ、件数を出す（★参加店は市区町村で絞らない決まりのため、
-    //   「押した区と関係ないお店が出た」と見えないよう、数で内訳を示す＝2026-09-24の形を残す）
-    var withCount = !(!curCity || !curPrefCode || curPrefCode!==code);
-    var h="";
-    // ★登録ずみの見出しは、市区町村でしぼったときだけ出す（ふだんは見出し1つで足りる）
-    if(joined.length){
-      if(withCount) h += subhdrHTML_(HDR_JOINED, joined.length);
-      h += joined.map(cardHTML).join("");
-    }
-    // ★未登録の見出しは、1軒でも在れば出す。★0軒のときは出さない（中身の無い見出しを出さない）
-    if(pend.length){
-      h += subhdrHTML_(HDR_PENDING, withCount ? pend.length : null);
-      h += pend.map(cardHTML).join("");
-    }
-    return h;
+  function jcjHay_(s){
+    if(s._q!=null) return s._q;
+    s._q=jcjNorm_([s.name,s.roaster,s.pref,s.place,s.address,s.access].join("|"))
+         .split("|").map(function(x){return x;}).join("|");
+    return s._q;
   }
+  function textOK(s){
+    if(!QWORDS.length) return true;
+    var h=jcjHay_(s);
+    for(var i=0;i<QWORDS.length;i++){ if(h.indexOf(QWORDS[i])<0) return false; }
+    return true;
+  }
+  /* ☕ ★2026-12-04【テイクアウト・焼き菓子で絞る】
+     ★discover_shops が 1（あり）を返したお店だけ通します。
+       0（なし）・null（伺えていない）・項目が無いお店（未参加のお店）は通りません。
+     🛑★まだ参加していないお店573軒は、この2つが台帳に1マスも入っていません。
+       ⇒ どちらかを押すと、その573軒はぜんぶ画面から消えます（＝急に減って見える所）。
+       ⇒ だから hitLine で「いま何店か」を必ず出します。
+     ★2つとも押したときは【両方あるお店】だけ出します。 */
+  function featOK(s){
+    if(curTakeout && s.takeout!==1) return false;
+    if(curSweets  && s.sweets !==1) return false;
+    return true;
+  }
+  function anyFilterOn(){ return curArea!=="全国"||curBeans||!!curCity||curTakeout||curSweets||QWORDS.length>0; }
+  function shopOK(s){return regionOK(s)&&(!curBeans||s.beans===1)&&cityOK(s)&&featOK(s)&&textOK(s);}
+  // ☕ ★2026-12-04 市区町村のボタンの数を数えるときだけ使います（市区町村そのものは外します）。
+  function shopOKNoCity(s){return regionOK(s)&&(!curBeans||s.beans===1)&&featOK(s)&&textOK(s);}
 
   function hidePicks(){ var b=$("picks"); if(b){ b.classList.add("hidden"); b.innerHTML=""; } }
   // 地図で選んだ県/エリアのお店を、地図の下に並べる（案1）。お店を押すと詳細。お店がまだ無い県は推薦導線を残す。
@@ -1149,21 +1197,20 @@
     } else {
       // 一覧タブと同じ写真つきカード(cardHTML)を使う＝情報量を揃える（新しい見た目を発明しない）
       b.innerHTML='<div class="pick-hdr"><b>'+header+'</b><span class="pick-cnt">'+shops.length+'店</span></div>'+
-        groupedCardsHTML(shops, curPrefCode);   // ★参加が先／未参加は固定の混ぜ方（案A）＋案1の見出し
+        shops.map(cardHTML).join("");
     }
     b.classList.remove("hidden");
   }
   // ── 地図の拡大（エリア単位）──viewBoxをそのエリアの県の外接範囲へ差し替え。線の太さはCSSで一定、ピンrはviewBox幅に比例させ見た目を一定に。
-  var ORIG_VB="0 0 1000 984", ORIG_VB_W=1000, ORIG_VB_H=984, zoomedArea=null, zoomedPref=0;   // 🆕 zoomedPref＝いま県まで拡大している県（0＝していない）
-  /* ★2026-11-17 外れたお店の丸は【小さくする】ことで分けます（色では分けません）。
-     ★決まり（2026-09-28）＝色でなく形で分ける。ふつう＝半径7／外れた＝半径4。
-     ★うすさ(opacity)は使いません。うすくすると地図の上で丸そのものが見えなくなるためです。 */
+  var ORIG_VB="0 0 1000 984", ORIG_VB_W=1000, ORIG_VB_H=984, zoomedArea=null, zoomedPref=0;   // 🔴 zoomedPref＝いま県まで寄っている県の番号（0＝寄っていない）
+  // ★2026-11-18 お店の丸の大きさ。押せる丸＝7／しぼりで外れた丸＝4。
+  //   色は どちらも緑 #2B5D4F のままで、大きさだけで分けます。
   var PIN_R_ON=7, PIN_R_DIM=4, PIN_SCALE=1;
   function pinR(c){ return (c.classList.contains("dim")?PIN_R_DIM:PIN_R_ON)*PIN_SCALE; }
   function applyPinScale(vbW){ PIN_SCALE=vbW/ORIG_VB_W; pinEls.forEach(function(c){c.setAttribute("r",pinR(c));}); }
   function showBack(on){ var b=$("zoomBack"); if(b) b.classList.toggle("hidden",!on); }
   // ── 沖縄の別枠（inset）──全国では左上の元位置。九州・沖縄に拡大したときだけ、別枠（県の形＋枠＋ラベル）と沖縄のピンを“同じ変換”で拡大後の画面の左下へ。九州・沖縄以外の拡大では出さない。ピンのrはapplyPinScaleが統一＝見た目サイズは一定。
-  var OKI_REF_W=218, OKI_REF_X0=83, OKI_REF_Y1=241.8, OKI_FRAC=0.20;   // 別枠の基準：幅218/左端83/下端241.8（inset-box基準）。拡大後の枠幅の20%に収める
+  var OKI_REF_W=218, OKI_REF_X0=17, OKI_REF_Y1=187.8, OKI_FRAC=0.20;   // 別枠の基準：幅218/左端17/下端187.8（★本番のinset-box x=17 y=33 h=154.8 に合わせた値。テスト版は83/241.8）。拡大後の枠幅の20%に収める
   function okiG(){ return document.getElementById("okiInset"); }
   function okiPins(){ return pinEls.filter(function(c){ var s=SHOPS[+c.dataset.i]; return s&&s.code===47; }); }
   function okiHome(){   // 全国＝元の位置・表示に戻す
@@ -1225,14 +1272,9 @@
     if(bw/bh<AR){bw=bh*AR;}else{bh=bw/AR;}   // 地図枠の縦横比に合わせる＝枠は伸び縮みしない
     return [cx-bw/2,cy-bh/2,bw,bh];
   }
-  // 🆕 2026-09-24（⑥）県を選んだら、その県の形いっぱいに地図を拡大する（もう一段）。
-  //   ★エリアの拡大と同じ仕組み（見える範囲の差し替え＝viewBox）を、県ひとつに使っています。
-  //   ★_mainbox は「いちばん大きなかたまり」を取るので、離れた島は枠に入りません
-  //     （東京の伊豆・小笠原、鹿児島の南西諸島など）。
-  //   ★最後に地図枠の縦横比に合わせるので、細長い県でも画面からはみ出しません。
-  //   ★沖縄(47)は全国マップで別枠に描いているため、この拡大は使いません（false を返す）。
+  // 🔴 2026-10-01：県ひとつぶんの地図の枠を出す。★下請け（_pts・_mainbox・prefEls）は元から在るものです。
   function prefViewBox(code){
-    if(code===47) return null;
+    if(code===47) return null;                 // ★沖縄は別枠で出しているので寄せません
     var g=prefEls[code]; if(!g) return null;
     var P=_pts(g); if(P.length<3) return null;
     var mb=_mainbox(P);
@@ -1240,30 +1282,108 @@
     var padx=Math.max((x1-x0)*0.18,8), pady=Math.max((y1-y0)*0.18,8);
     x0-=padx;x1+=padx;y0-=pady;y1+=pady;
     var bw=x1-x0,bh=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2,AR=ORIG_VB_W/ORIG_VB_H;
-    if(bw/bh<AR){bw=bh*AR;}else{bh=bw/AR;}   // 地図枠の縦横比に合わせる＝はみ出さない
+    if(bw/bh<AR){bw=bh*AR;}else{bh=bw/AR;}     // 地図枠の縦横比に合わせる＝はみ出さない
     return [cx-bw/2,cy-bh/2,bw,bh];
   }
+  // 🔴 2026-10-01：県ひとつまで寄せる。★寄せられない県（沖縄）は false を返して、何も変えません。
   function zoomToPref(code){
     var vb=prefViewBox(code); if(!vb) return false;
     svg.setAttribute("viewBox",vb[0]+" "+vb[1]+" "+vb[2]+" "+vb[3]);
     zoomedPref=code; applyPinScale(vb[2]); showBack(true);
-    okiHide();   // 県まで寄ったら、沖縄の別枠は出さない
+    okiHide();                                 // 県まで寄ったら、沖縄の別枠は出しません
     return true;
   }
+  // 🔴 2026-10-01：お店の丸が指を受け取るかどうか。false＝県の形が押せます。
+  // 🔴 2026-10-03：住所から市区町村を切り出す（★spots に専用の列はありません。住所から取ります）
+  function cityOf(s){
+    if(s._city!=null) return s._city;                      // 1軒につき1回だけ計算する
+    var a=stripZip(s.address||"");
+    if(s.pref && a.indexOf(s.pref)===0) a=a.slice(s.pref.length);
+    a=a.replace(/^\s+/,"");
+    var c="";
+    for(var i=0;i<CITY_EXC.length;i++){ if(a.indexOf(CITY_EXC[i])===0){ c=CITY_EXC[i]; break; } }
+    if(!c){ var m=/^(.+?[市区町村])/.exec(a); c=m?m[1]:""; }
+    s._city=c; return c;
+  }
+  function cityStatsFor(code){
+    // ☕ ★2026-12-04 絞り込みを通したあとのお店だけで数えます。
+    //   ★これが無いと「北海道 3店」の下に「すべて 61・札幌市 26」と出て、数が食い違います。
+    var arr=code?(byCode[code]||[]).filter(shopOKNoCity):[];
+    if(!code || arr.length<CITY_MIN) return null;
+    var cnt={}, kinds=[];
+    arr.forEach(function(s){ var c=cityOf(s); if(!c)return; if(cnt[c]==null){cnt[c]=0;kinds.push(c);} cnt[c]++; });
+    kinds.sort(function(a,b){ return (cnt[b]-cnt[a]) || (a<b?-1:1); });   // 多い順／同じ数なら文字の順
+    var top=kinds.slice(0,CITY_MAX), covered=0;
+    top.forEach(function(c){ covered+=cnt[c]; });
+    var items=[{key:"",label:"すべて",n:arr.length}];
+    top.forEach(function(c){ items.push({key:c,label:c,n:cnt[c]}); });
+    var rest=arr.length-covered;   // ★上位に入らなかったお店＋市区町村が取れなかったお店
+    if(rest>0) items.push({key:"__other__",label:"その他",n:rest});
+    return {arr:arr, top:top, items:items};
+  }
+  function isOtherCity(s){ return CITY_TOP.indexOf(cityOf(s))<0; }
+  function cityOK(s){
+    if(!curCity) return true;                              // しぼっていない
+    // ★参加しているお店は、市区町村で絞っても【常に全部 出る】（オーナー決定 2026-09-24）
+    if(s.pending!==1) return true;
+    if(!curPrefCode || s.code!==curPrefCode) return true;  // ★別の県のお店は、このしぼりの対象外
+    return (curCity==="__other__") ? isOtherCity(s) : (cityOf(s)===curCity);
+  }
+  function cityRowHTML(code){
+    var st=cityStatsFor(code); if(!st) return "";
+    var on=(curPrefCode===code)?curCity:"";
+    var h='<div class="cityrow"><span class="lab">市区町村</span>';
+    st.items.forEach(function(it){
+      h+='<button class="chip'+(((it.key||"")===on)?" on":"")+'" onclick="setCityKey('+code+',\''+esc(it.key)+'\')">'+esc(it.label)+' '+it.n+'</button>';
+    });
+    return h+'</div>';
+  }
+  function buildCityChips(code){
+    var row=$("cityRow"); if(!row) return;
+    curCity=""; CITY_TOP=[]; curPrefCode=0;
+    row.innerHTML='<span class="lab">市区町村</span>';
+    var st=cityStatsFor(code);
+    if(!st){ row.classList.add("hidden"); refresh(); return; }
+    curPrefCode=code; CITY_TOP=st.top;
+    st.items.forEach(function(it,k){
+      var b=document.createElement("button");
+      b.className="chip"+(k===0?" on":""); b.textContent=it.label+" "+it.n; b.dataset.city=it.key;
+      b.onclick=function(){ setCityKey(code, it.key); };
+      row.appendChild(b);
+    });
+    row.classList.remove("hidden");
+    refresh();
+  }
+  window.setCityKey=function(code,key){
+    curPrefCode=code||0;
+    var st=cityStatsFor(code); CITY_TOP=st?st.top:[];
+    curCity=key||"";
+    var row=$("cityRow");
+    if(row && !row.classList.contains("hidden")){
+      [].forEach.call(row.querySelectorAll(".chip"),function(c){ c.classList.toggle("on", (c.dataset.city||"")===curCity); });
+    }
+    refresh();
+    if(curPrefCode && $("mapView").style.display!=="none"){
+      var arr=(byCode[curPrefCode]||[]).filter(shopOK);
+      showPicks(arr, FN(curPrefCode)+"のお店", arr.length?0:curPrefCode);
+    }
+  };
+  function setPinTap(on){ if(svg) svg.classList.toggle("nopin", !on); }
   function zoomToArea(area){
     var vb=areaViewBox(area); if(!vb) return;
     svg.setAttribute("viewBox",vb[0]+" "+vb[1]+" "+vb[2]+" "+vb[3]);
-    zoomedArea=area; zoomedPref=0; applyPinScale(vb[2]); showBack(true);   // 🆕 エリアに戻したら県の拡大は解除
+    zoomedArea=area; zoomedPref=0; applyPinScale(vb[2]); showBack(true); setPinTap(false); buildCityChips(0);   // 🔴 エリアに戻したら県の拡大と市区町村のしぼりは解除
     if(area==="九州・沖縄") okiToCorner(vb); else okiHide();   // 沖縄の別枠＋ピンは九州・沖縄の拡大時だけ左下に出す
   }
   window.zoomOut=function(){
-    svg.setAttribute("viewBox",ORIG_VB); zoomedArea=null; zoomedPref=0; applyPinScale(ORIG_VB_W); showBack(false); hidePicks();
-    buildCityChips(0); setPinTap(false);   // 🆕 案B（全国に戻る＝県を選んでいない）＋①丸を押せなくする
+    svg.setAttribute("viewBox",ORIG_VB); zoomedArea=null; zoomedPref=0; applyPinScale(ORIG_VB_W); showBack(false); hidePicks(); setPinTap(false); buildCityChips(0);
     okiHome();   // 沖縄の別枠＋ピンを全国の位置（左上）に戻す
     [].forEach.call(svg.querySelectorAll(".prefecture"),function(g){g.classList.remove("sel");});
   };
   function showAreaPicks(area){
-    var arr=SHOPS.filter(function(s){return s.area===area&&(!curBeans||s.beans===1);});
+    // ☕ ★2026-12-04 文字で探す・テイクアウト・焼き菓子も、ここに効かせます
+    //   （地図で選んだエリアの並びと、一覧の並びが食い違わないように）。
+    var arr=SHOPS.filter(function(s){return s.area===area&&(!curBeans||s.beans===1)&&featOK(s)&&textOK(s);});
     showPicks(arr, area+"のお店", 0);
   }
   function onPin(i){
@@ -1282,20 +1402,19 @@
         if(code===47){
           // ★沖縄は全国マップで独立した別枠＝タップしたら「沖縄のお店」を直接出す（九州全体ではなく沖縄だけ）
           if(prefEls[code]) prefEls[code].classList.add("sel");
-          buildCityChips(code); setPinTap(true);   // 🆕 案B（★先に作る）＋①県を選んだので丸を押せる
           var oa=(byCode[code]||[]).filter(shopOK);
           showPicks(oa, FN(code)+"のお店", oa.length?0:code);
         } else {
-          buildCityChips(0); setPinTap(false);      // 🆕 案B（エリア全体＝県を選んでいない）＋①
           showAreaPicks(area);
         }
       }
     } else {
-      // 既にそのエリアに拡大中 → 🆕（⑥）その県まで もう一段 拡大して、中の県で絞り込み
+      // 既にそのエリアに拡大中 → 🔴 2026-10-01：その県まで もう一段 寄せる
       if(prefEls[code]) prefEls[code].classList.add("sel");
       if(zoomedPref!==code){
-        zoomToPref(code);                          // 🆕 ⑥（沖縄など拡大しない県では、そのまま）
-        buildCityChips(code); setPinTap(true);     // 🆕 案B（★先に作る）＋①県を選んだので丸を押せる
+        zoomToPref(code);        // ★寄せられない県（沖縄）は、そのままで何も起きません
+        setPinTap(true);         // ★県を選んだので、お店の丸を押せるようにします
+        buildCityChips(code);    // 🔴 2026-10-03：その県の市区町村のボタンを出す
       }
       var arr=(byCode[code]||[]).filter(shopOK);
       showPicks(arr, FN(code)+"のお店", arr.length?0:code);
@@ -1305,14 +1424,33 @@
   window.setArea=function(el){
     curArea=el.dataset.area;
     [].forEach.call(el.parentNode.querySelectorAll(".chip"),function(c){c.classList.remove("on");});
-    el.classList.add("on");
-    buildCityChips(0); setPinTap(false);   // 🆕 案B（エリアを変えたら、市区町村のしぼりは外す）＋①
-    refresh();
+    el.classList.add("on");refresh();
     // ★エリア名チップ＝そのエリアに拡大＋そのエリアのお店（「全国」チップで全国に戻る）
     [].forEach.call(svg.querySelectorAll(".prefecture"),function(g){g.classList.remove("sel");});
     if(curArea==="全国"){ zoomOut(); } else { zoomToArea(curArea); showAreaPicks(curArea); }
   };
   window.setTag=function(el){curBeans=!curBeans;el.classList.toggle("on",curBeans);refresh();};
+  /* ☕ ★2026-12-04 こだわりのボタン（テイクアウト／焼き菓子）。押すたびに入れ替わります。 */
+  window.setFeat=function(which,el){
+    if(which==="takeout") curTakeout=!curTakeout; else curSweets=!curSweets;
+    el.classList.toggle("on", which==="takeout"?curTakeout:curSweets);
+    refresh();
+    logAction("filter_feat",{feat:which,on:(which==="takeout"?curTakeout:curSweets)?1:0});
+  };
+  /* ☕ ★2026-12-04 文字で探す。打った文字は どこへも送りません（この画面の中だけで比べます）。 */
+  window.setQuery=function(v){
+    var raw=String(v==null?"":v);
+    QWORDS=raw.split(/[\s\u3000]+/).map(jcjNorm_).filter(function(w){return w.length>0;});
+    $("qClr").classList.toggle("on", raw.length>0);
+    $("sBox").classList.toggle("on", raw.length>0);
+    refresh();
+  };
+  window.clearQuery=function(){
+    var b=$("qBox"); if(b) b.value="";
+    QWORDS=[]; $("qClr").classList.remove("on"); $("sBox").classList.remove("on");
+    refresh();
+    if(b) b.focus();
+  };
   window.setView=function(v){
     // ★2026-10-27 行き先が3つになりました（near＝近くを探す ／ map＝日本地図 ／ list＝一覧）。
     //   ★map と list のふるまいは前と同じです。near を足しただけです。
@@ -1342,147 +1480,45 @@
     logAction("toggle_view",{mode:v});
   };
 
+  // ★2026-10-01：豆の割引が終わったので、お店のカードに出す札はありません。
+  //   ★返す形（文字）は変えていないので、呼んでいる所は今までどおり動きます。
   function tagHTML(s){
-    // ★未参加店の札（審査会 条件A5＝参加店と区別がつくこと）。
-    //   ★2026-09-24 オーナー決定で「JCJが見つけた一軒」→「JCJがオススメのお店」に変えました。
-    //   ★「見つけた」は起きたことの報告、「オススメ」はJCJが責任を持つ言葉です。
-    //     ★この言葉を使い続けるなら、載せるお店を人が選ぶ手間は省けません
-    //     （275軒→151軒に絞り、東京はオーナーが手で選び、4店舗以上を外し、閉店を確かめた上での言葉です）。
-    // ★2026-09-25（オーナー決定）：1軒ごとの札は出さない。★見出しに1回だけ出す形にした。
-    //   ★理由＝お店の数だけ同じ言葉が並ぶと、じゃまになる。
-    if(s.pending===1) return "";
-    return s.beans===1?'<span class="tag b">🫘 豆割あり</span>':"";
+    return "";
   }
-  // 🙏 ★2026-10-30 お客さまがすすめてくれたお店の1行（オーナーさま決定＝「名前を出して、理由は別のところに出したい」）。
-  //   お名前が在るとき … 「◯◯さんがすすめてくれたお店」
-  //   お名前が無いとき … 「お客さまがすすめてくれたお店」
-  //     ★何も出さないと、お客さまの推薦だと分かりません（2026-10-30 オーナーさま決定 4）
-  //   ★理由（推薦のひとこと）は、ここには出しません。カードを押すと開くお店の画面に出します。
-  //   🛑★esc() を必ず通します。お名前はお客さまが書いた文字なので、画面の組み立てに混ぜません。
-  //   ★2026-09-25 のオーナーさま決定（1軒ごとには出さず、見出しに1回だけ出す）との関係＝
-  //     あれは未参加の418軒すべてに【同じ言葉】が並ぶ話で、
-  //     こちらは推薦から載ったお店だけ・文字もお店ごとに違います。
-  //     ★オーナーさまに確かめて「1軒ごとに違う文字を出してよい」と決まりました（2026-10-30）。
+  // ★2026-09-29：まだ参加していないお店は、写真の代わりに【地図の絵】を出します。
+  //   ★置き場所は写真と同じ形＝<PEND_MAP_BASE>/<ショップID>/map.svg
+  //   🔴★絵が無い軒（404）は、★いままでどおり ☕ の枠に落ちます（画面は壊れません）。
+  // 🙏 ★2026-10-31 お客さまがすすめてくれたお店の1行。
+  //   🛑★esc() を必ず通します（お名前はお客さまが書いた文字です）。
   function recLineHTML(s){
     if(s.rec!==1) return "";
     var by=String(s.recBy||"").trim();
     return '<div class="recline">'+(by?(esc(by)+'さんがすすめてくれたお店'):'お客さまがすすめてくれたお店')+'</div>';
   }
-  // ★未参加店に「まだ無いもの」を小さく後ろに置く（誘い文の原則＝事務情報は小さく下へ）
-  // 写真枠：参加店＝写真（無ければ☕）／★未参加店＝無地の面（2026-09-24 ⑨-1）
-  //   ★ロゴ帳と同じ「頭文字」は使わない。頭文字は「ロゴをまだ登録していないお店」という
-  //   別の意味を既に持っているので、借りると意味まで借りてしまう（オーナー指摘 2026-09-18）。
-  //   ★「NO PHOTO」の文字はやめました。無いものを英語で宣言しないため（オーナー指示 2026-09-24）。
   function ph(s){
-    // 🗺 ★2026-10-27 未参加のお店には【地図の絵】を出します（オーナーさま指示）。
-    //   ★これはお店の写真ではありません。こちらが地図から描いた絵です。
-    //     お店の写真3枚は、いままでどおり1枚も出しません。
-    //   ★絵が無い軒は onerror で絵ごと隠れ、★いままでどおりの空の枠になります
-    //     （2026-10-27 時点で未参加418軒のうち6軒に絵が在りません）。
-    if(s.pending===1) return s.mapImg?'<img src="'+s.mapImg+'" alt="" onerror="this.style.display=\'none\'">':"";
+    if(s.pending===1){
+      var mu = PEND_MAP_BASE + encodeURIComponent(String(s.id||"").trim()) + "/map.svg";
+      return '<img src="'+mu+'" alt="" loading="lazy" onerror="this.style.display=\'none\';if(this.parentNode)this.parentNode.textContent=\'☕\';">';
+    }
     return s.photo?'<img src="'+s.photo+'" alt="" onerror="this.style.display=\'none\'">':"☕";
   }
-  // 定休日ガード：定休日らしい文字だけ表示（キャンペーン文/ハッシュタグ/@等の混入を弾く）
-  function cd(s){ var v=(s.closed||"").trim(); if(!v)return""; if(v.length>24)return""; if(/[#@]|https?:|一周|km|。/.test(v))return""; return /(曜|休)/.test(v)?v:""; }
-  function factsHTML(s){
-    var f='', c=cd(s);
-    if(s.access) f+='<div>'+s.access+'</div>';
-    if(c) f+='<div>🗓 定休日：'+c+'</div>';
-    return f?'<div class="facts">'+f+'</div>':'';
-  }
-  // 🆕 2026-09-24（⑦）座標がまだ無いお店に出す一言。
-  //   ★なぜ要るか＝座標が無いと mileInfo が null を返し、マイルの行が【ただ消えます】。
-  //     何も書かないと「壊れている」ように見えます（オーナー指摘 2026-09-24）。
-  //   ★「できません」で終わらせず、できることを書く。
-  //   ★根拠＝文字を送るチェックインは座標を見ていません（コード.js 4428〜4439行。
-  //     座標が無いときは距離ぶんが付かず、マイルは 10 のまま。チェックインそのものは通ります）。
-  //     ★これはコードを読んで確かめたもので、実機のLINEで送って試してはいません。
-  function nogeoHTML(s){
-    if(s.lat!=null&&s.lng!=null) return "";
-    return '<div class="nogeo">この場所では、その場でのチェックインができません。<br>'+
-           'トークに <b>「'+esc(s.name)+' に来ました」</b> と送ると、チェックインできます</div>';
-  }
-  // 🆕 2026-09-24（⑨-3）カードの1行目に市区町村まで出す。
-  //   ★前は「東京都」だけ＝162軒すべて同じ文字で、場所の手がかりが1つもありませんでした。
-  //   ★市区町村は住所から切り出しています（配られる中身は増えていません）。
-  //   ★切り出せないお店は、今までどおり都道府県だけ出します。
-  function prefCityHTML(s){
-    var c=cityOf(s);
-    return esc(s.pref)+(c?' '+esc(c):'');
-  }
-  // ★2026-09-24（⑨-2）「ロゴ・豆割はまだありません」の行を消しました。
-  //   ★無いものを言わない（参加店に「試飲チケットはありません」と書かないのと同じ）。
-  function cardHTML(s){
-    return '<div class="card" onclick="openSheet('+s.idx+')"><div class="pho'+(s.pending===1?" nophoto":"")+'">'+ph(s)+'</div><div class="in">'+
-      '<div class="pref">'+prefCityHTML(s)+'</div><div class="nm">'+s.name+'</div>'+
-      recLineHTML(s)+
-      factsHTML(s)+mileHTML(s)+nogeoHTML(s)+'<div class="tags">'+tagHTML(s)+'</div></div></div>';
-  }
-  // 🆕 2026-09-24（③案え）一覧の中に出す市区町村の段。★地図の段と同じ数え方（cityStatsFor）を使う。
-  function cityRowHTML(code){
-    var st=cityStatsFor(code); if(!st) return "";
-    var on=(curPrefCode===code)?curCity:"";
-    var h='<div class="cityrow"><span class="lab">市区町村</span>';
-    st.items.forEach(function(it){
-      h+='<button class="chip'+(((it.key||"")===on)?" on":"")+'" onclick="setCityKey('+code+',\''+esc(it.key)+'\')">'+esc(it.label)+' '+it.n+'</button>';
-    });
-    return h+'</div>';
-  }
-  function renderList(){
-    var wrap=$("listView"),out="",arr=SHOPS.filter(shopOK);
-    var codes=[];arr.forEach(function(s){if(s.code&&codes.indexOf(s.code)<0)codes.push(s.code);});
-    codes.sort(function(a,b){return a-b;});
-    codes.forEach(function(code){
-      var g=arr.filter(function(s){return s.code===code;});
-      out+='<div class="prefhdr">'+FN(code)+' <b>'+g.length+'店</b></div>';
-      out+=cityRowHTML(code);   // 🆕 2026-09-24（③案え）県の見出しの真下に市区町村のボタンを出す
-      out+=groupedCardsHTML(g, code);   // ★案A（並べ方）＋案1（かたまりの見出し）
-    });
-    // ロースター紹介の入口（一覧のいちばん最後）＝推薦フォーム(テスト)へ。src=discover_list
-    if(arr.length){
-      out+='<div class="jointo"><div class="ji-h">探しても、見つからなかったお店。</div>'+
-           '<div class="ji-s">まだここに並んでいないお店を教えてください。<br>一店ずつ、ご案内をお送りさせていただきます。</div>'+
-           '<a class="ji-b" href="https://liff.line.me/'+REC_LIFF_ID+'?src=discover_list">お店を教える</a></div>';
-    }
-    wrap.innerHTML=out;
-    $("emptyView").classList.toggle("show",arr.length===0);
-  }
-
-  function setRow(rowId,valId,val){ if(val){ $(valId).textContent=val; $(rowId).classList.remove("hidden"); } else { $(rowId).classList.add("hidden"); } }
-  function setLink(id,url){ if(url){ $(id).href=url; $(id).classList.remove("hidden"); } else { $(id).classList.add("hidden"); } }
-
-  // ★Instagramのアドレスを整える（2026-09-18）。
-  //   いまの62店は全部 https://www.instagram.com/… の形（実測で確認・混在ゼロ）。
-  //   ★これから足す未参加店の行は人が手で書くので、@handle や handle だけで入ることがある。
-  //   ⇒ 読む側で整える。★すでにURLの形のものは1文字も変えない（実測した62店の見え方を守る）。
-  function igUrl(v){
-    var t = String(v==null?"":v).trim();
-    if(!t) return "";
-    if(/^https?:\/\//i.test(t)) return t;                       // ★もうURL＝そのまま（既存62店はここ）
-    if(/^(www\.)?instagram\.com\//i.test(t)) return "https://"+t.replace(/^www\./i,"");
-    var h = t.replace(/^@/,"").replace(/^instagram\.com\//i,"").replace(/\/+$/,"");
-    if(!/^[A-Za-z0-9._]+$/.test(h)) return "";                   // ★それらしくない字は出さない（壊れたリンクを出さない）
-    return "https://www.instagram.com/"+h+"/";
-  }
-
-  // ★未参加店だけの出し分け。参加店では触ったものを全部元に戻す（1か所で完結させる）
+  // ★2026-09-29：まだ参加していないお店だけに出す3つを組み立てます。
+  //   ★参加店では、3つとも hidden に戻します（＝1つも出ません）。
   function pendFormLink(s){
     if(!PEND_FORM_URL) return "";
-    var u=PEND_FORM_URL;
-    // ★アプリから開くときは店IDをフォームに埋める＝どのお店かを取り違えない
-    if(PEND_FORM_ENTRY_SHOPID && s.id){
-      u += (u.indexOf("?")>=0?"&":"?") + encodeURIComponent(PEND_FORM_ENTRY_SHOPID) + "=" + encodeURIComponent(s.id);
+    var u = PEND_FORM_URL;
+    if(PEND_FORM_ENTRY_SHOPID && s && s.id){
+      u += (u.indexOf("?")<0?"?":"&") + PEND_FORM_ENTRY_SHOPID + "=" + encodeURIComponent(String(s.id).trim());
     }
     return u;
   }
-  // ★2026-10-27 お店の印（深めの焙煎／テイクアウト／焼き菓子）。spots の AS・AT・AU列。
+  // ★2026-10-28 お店の印（深めの焙煎／テイクアウト／焼き菓子）。spots の AS・AT・AU列。
   //   ・discover_shops.js が 1＝あり ／ 0＝なし ／ null＝伺えていない で渡してきます。
-  //   ・★1 のときだけ出します。0・null・項目そのものが無いとき（未参加店）は何も出しません。
+  //   ・★1 のときだけ出します。0・null・項目が無いとき（未参加店）は何も出しません。
   //   ・3つとも出ないときは、入れ物ごと隠します（空の枠を出さないため）。
   // 🛑★「深めの焙煎」は、いまは出しません（2026-10-27 審査会 条件2）。
   //   理由＝docs/2026-10-08_connexcoffee登録_申し送り.md の22行に
   //         「AS（深めの焙煎）は あり と記入したが、実際は常時ではない」と本部自身の記録が残っています。
-  //         味の話は日によって変わるため、設備の話（テイクアウト・焼き菓子）より後に出します。
   //   ★登録の担当がお店に確かめ直したら、下の SHOW_DARK_ROAST を true にするだけで出ます。
   var SHOW_DARK_ROAST = false;
   function renderShopChips(s){
@@ -1496,10 +1532,7 @@
     box.innerHTML=h; box.classList.remove("hidden");
   }
 
-  // 🙏 ★2026-10-30 お店の詳細に「推薦者の声」を出す／出さない。
-  //   出すのは、推薦から載ったお店で【ひとことが在るとき】だけです。
-  //   ★声掲載可否がOKでない推薦では recNote が空で届くので、この枠ごと出ません。
-  //   ★文字は textContent で入れます（innerHTML で組み立てません）。
+  // 🙏 ★2026-10-31 お店の詳細に「推薦者の声」を出す／出さない。
   function renderRecVoice(s){
     var box=$("sdRecBox"); if(!box) return;
     var note=String(s.recNote||"").trim();
@@ -1511,57 +1544,124 @@
       return;
     }
     $("sdRecNote").textContent=note;
-    $("sdRecBy").textContent=by?(by+" さん"):"";   // ★「◯◯ さん」＝本部の指定どおり（間に空き）
+    $("sdRecBy").textContent=by?(by+" さん"):"";
     box.classList.remove("hidden");
   }
 
   function renderPending(s){
-    var isP = (s.pending===1);
+    var isP = (s && s.pending===1);
     ["sdPendBox","sdForShop","sdPendFine"].forEach(function(id){
       var el=$(id); if(el) el.classList.toggle("hidden", !isP);
     });
     // ★2026-10-01：マイルの使い道が終わったので、その案内は出しません。
-    //   ★参加店・未参加店とも同じ1文になりました（★本番の discover.html と同じ文です）。
-    //   ★2026-10-27：テスト環境だけ古い文が残っていたので、本番に合わせました。
+    //   ★参加店・未参加店とも同じ1文になりました。
     var why=$("sdWhy");
     if(why) why.textContent = "お店に着いたらチェックイン → 旅の記録が残ります";
     if(!isP) return;
-
-    // ★案A確定版の誘い文（2026-09-18・オーナー指摘を受けた書き直し）
-    //   謝らない／JCJの事情を書かない／できることを先に、無いものを後に／
-    //   最後の一行は「この店が足りない」でなく「参加には値打ちがある」向きに。
-    // ★2026-09-24（⑨-4）一覧の札と同じ言葉に揃えました。
-    //   ★前は「JCJが選びました」＝一覧の札と違うことを言っていました。
-    //   ★2026-09-24（夜）オーナー決定で「JCJがオススメのお店」に変えました（★一覧の札と同じ言葉）。
-    // ★2026-09-25（オーナー決定・★同日に戻しました）：
-    //   ★消すのは「Japan Coffee Journey が…／JCJが…／オススメ／選んだ」の部分だけ。
-    //     ★理由＝見出しに1回 出るので、詳細で繰り返すとじゃまになる。
-    //   ★★役に立つ情報は、下の sdPendBody に1つにまとめました（★2026-09-25）。
-    //     ★理由＝ここに足すと「チェックイン」を2回 言うことになるため。
-    //   🛑★ここに文を足さないこと。★足すと、下の文と重なります。
-    $("sdPendLead").textContent = "";
-    $("sdPendLead").classList.add("hidden");
-    // ★2026-09-24（⑨-5）「ロゴと豆割は、参加されているお店のものです。」を消しました。
-    //   ★無いものを言わない（⑨-2と同じ理由）。
-    // ★2026-09-25（オーナー決定）：未登録のお店の説明は、この1文だけにする。
-    //   ★入れている3つ
-    //     (1)「その場でチェックイン」… ★未登録のお店には【チェックインプレートがありません】。
-    //        書いていないと、お客さまが店頭で探し、見つからないことになります。
-    //     (2)「旅の記録も、お店までの距離も、いつもと同じように残ります」… 未登録のお店でも損しません。
-    //     (3)「ロゴはまだ届いていません」… ロゴが無い理由（★お店の不備ではない、と伝わります）。
-    //   🛑★JCJの名前・「オススメ」「選んだ」「気になっている」は書かないこと（★見出しの役目）。
-    //   🛑★「チェックイン」を2回 言わないこと（★文を足すときは、この1文を書き直す）。
-    //   🛑★「マイル」と書かないこと（★2026-09-25 オーナー決定＝終わる機能のため）。
-    //     ★言い換えは「お店までの距離」。★「動いた距離」ではありません（★オーナーの言い方）。
-    $("sdPendBody").innerHTML   =
+    // ★文言は 2026-09-25 オーナー決定のものをそのまま使います。★書き足さないこと。
+    var body=$("sdPendBody");
+    if(body) body.innerHTML =
       "お店に着いたら「その場でチェックイン」で記録できます。"
       + "旅の記録も、お店までの距離も、いつもと同じように残ります。ロゴはまだ届いていません。";
-
-    var link=pendFormLink(s);
-    $("sdForShopMsg").innerHTML = link
-      ? ('掲載の停止・内容の訂正は<a href="'+link+'" target="_blank" rel="noopener">こちらのフォーム</a>から承ります。ご連絡をいただければ、翌朝までに取り下げます。')
-      : ('掲載の停止・内容の訂正は <b>'+PEND_CONTACT_MAIL+'</b> まで。ご連絡をいただければ、翌朝までに取り下げます。');
+    var msg=$("sdForShopMsg");
+    if(msg){
+      var link=pendFormLink(s);
+      msg.innerHTML = link
+        ? ('掲載の停止・内容の訂正は<a href="'+link+'" target="_blank" rel="noopener">こちらのフォーム</a>から承ります。')
+        : ('掲載の停止・内容の訂正は <b>'+PEND_CONTACT_MAIL+'</b> まで。ご連絡をいただければ、翌朝までに取り下げます。');
+    }
   }
+  // 定休日ガード：定休日らしい文字だけ表示（キャンペーン文/ハッシュタグ/@等の混入を弾く）
+  function cd(s){ var v=(s.closed||"").trim(); if(!v)return""; if(v.length>24)return""; if(/[#@]|https?:|一周|km|。/.test(v))return""; return /(曜|休)/.test(v)?v:""; }
+  function factsHTML(s){
+    var f='', c=cd(s);
+    if(s.access) f+='<div>'+s.access+'</div>';
+    if(c) f+='<div>🗓 定休日：'+c+'</div>';
+    return f?'<div class="facts">'+f+'</div>':'';
+  }
+  function cardHTML(s){
+    // 🔴 2026-10-02：保存ボタンは .card の【外】に置きます。
+    //   ★こうすると、ボタンを押しても「カードを押した＝お店の画面を開く」が動きません（押し分け）。
+    return '<div class="cardwrap"><div class="card nb" onclick="openSheet('+s.idx+')"><div class="pho">'+ph(s)+'</div><div class="in">'+
+      '<div class="pref">'+s.pref+'</div><div class="nm">'+s.name+'</div>'+
+      recLineHTML(s)+
+      factsHTML(s)+mileHTML(s)+'<div class="tags">'+tagHTML(s)+'</div></div></div>'+
+      '<a class="cardwide" onclick="saveFromList(event,this,\''+s.id+'\')">♡ 行きたいに保存</a></div>';
+  }
+  function renderList(){
+    var wrap=$("listView"),out="",arr=SHOPS.filter(shopOK);
+    var codes=[];arr.forEach(function(s){if(s.code&&codes.indexOf(s.code)<0)codes.push(s.code);});
+    codes.sort(function(a,b){return a-b;});
+    codes.forEach(function(code){
+      var g=arr.filter(function(s){return s.code===code;});
+      out+='<div class="prefhdr">'+FN(code)+' <b>'+g.length+'店</b></div>';
+      out+=cityRowHTML(code);   // 🔴 2026-10-03：県の見出しの真下に市区町村のボタン
+      g.forEach(function(s){out+=cardHTML(s);});
+    });
+    // ロースター紹介の入口（一覧のいちばん最後）＝推薦フォーム(★本番)へ。src=discover_list
+    if(arr.length){
+      out+='<div class="jointo"><div class="ji-h">探しても、見つからなかったお店。</div>'+
+           '<div class="ji-s">まだここに並んでいないお店を教えてください。<br>一店ずつ、ご案内をお送りさせていただきます。</div>'+
+           '<a class="ji-b" href="https://liff.line.me/2010671952-SBmKAAzv?src=discover_list">お店を教える</a></div>';
+    }
+    wrap.innerHTML=out;
+    // ☕ ★2026-12-04 絞り込みで0店になったときは、hitLine がその文を出しています。
+    //   ★ここでも出すと、同じことを2回 言うことになるので出しません。
+    $("emptyView").classList.toggle("show",arr.length===0&&!anyFilterOn());
+  }
+
+  function setRow(rowId,valId,val){ if(val){ $(valId).textContent=val; $(rowId).classList.remove("hidden"); } else { $(rowId).classList.add("hidden"); } }
+  // ☕ ★2026-10-15 このお店のコーヒー日記が何件あるかを数えて、1行のリンクに出す。
+  //   ★0件のお店では出しません（「誰も来ていない店」に見えるため）。
+  //   ★受け口＝shop_diary。★ユーザーIDもLINEのお名前も受け取っていません。
+  //   ★読めなくても、お店の画面は普通に出ます。
+  function diaryPageUrl(shopId, shopName){
+    // ★2026-10-15 飛び先は shop_diary.html（日記だけのページ）。
+    //   🔴★discover.html と【同じ並び】に置くので、本番もテストも同じ書き方で開けます。
+    //     ★以前ここで住所を当てようとして、本番で404を2回 出しました。もう当てません。
+    //   ★お店の名前は URL で渡します（受け口は名前を返さないため）。お店の名前であって、人ではありません。
+    return "shop_diary.html?shop=" + encodeURIComponent(shopId)
+         + "&name=" + encodeURIComponent(shopName || "") + "&t=" + Date.now();
+  }
+  async function loadDiaryCount(shopId, shopName){
+    var el = $("sdDiary"); if(!el) return;
+    el.classList.add("hidden"); el.textContent = "コーヒー日記";
+    if(!shopId) return;
+    try{
+      var res = await fetch(GAS_URL+"?action=shop_diary&shop="+encodeURIComponent(shopId)+"&limit=1&_="+Date.now());
+      var d = await res.json();
+      var n = (d && d.ok) ? Number(d.total||0) : 0;
+      if(!(n > 0)) return;                       // 0件なら出さない
+      el.textContent = "コーヒー日記 " + n;
+      el.href = diaryPageUrl(shopId, shopName);
+      el.classList.remove("hidden");
+    }catch(e){ /* 読めなくても お店の画面は普通に出す */ }
+  }
+
+  function setLink(id,url){ if(url){ $(id).href=url; $(id).classList.remove("hidden"); } else { $(id).classList.add("hidden"); } }
+
+  // 🔴 2026-10-02：保存の処理を1か所にまとめました（★詳細の画面と、一覧のカードの両方から使います）。
+  function doSave_(spotId, btn, doneLabel){
+    if(!USER_ID){ toast("LINEの中で開くと保存できます"); return; }
+    if(!spotId || !btn) return;
+    if(btn.getAttribute("data-busy")==="1") return;
+    btn.setAttribute("data-busy","1");
+    var org=btn.innerHTML; btn.textContent="保存中…";
+    fetch(GAS_URL+"?action=discover_save&spotId="+encodeURIComponent(spotId)+"&userId="+encodeURIComponent(USER_ID)+"&source=discover_map&_="+Date.now())
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j&&j.ok){ toast(j.already?"すでに行きたいリストにあります":"「行きたい」に保存しました");
+          btn.innerHTML=doneLabel; btn.classList.add("done"); }
+        else { toast("保存できませんでした"); btn.innerHTML=org; btn.removeAttribute("data-busy"); }
+      })
+      .catch(function(){ toast("通信できませんでした"); btn.innerHTML=org; btn.removeAttribute("data-busy"); });
+  }
+  // 🔴 一覧のカードの保存ボタン。★stopPropagation は念のための二重の備えです
+  //   （ボタンは .card の外にあるので、これが無くてもお店の画面は開きません）。
+  window.saveFromList=function(ev, btn, spotId){
+    if(ev && ev.stopPropagation) ev.stopPropagation();
+    doSave_(spotId, btn, '保存しました <b>✓</b>');
+  };
 
   window.openSheet=function(i){
     var s=SHOPS[i];
@@ -1581,135 +1681,243 @@
     renderShopChips(s);
     setRow("sdClosedRow","sdClosed",cd(s));
     setRow("sdAddrRow","sdAddr",stripZip(s.address));
+    setLink("sdWeb",s.web); setLink("sdIg",s.ig); setLink("sdLineLink",s.line);
+    // 🔴★2026-09-29：まだ参加していないお店には、公式サイトとLINEを出しません。
+    //   ★理由＝承諾をいただいていないお店の窓口を、こちらから案内しないためです。
+    //   ★Instagram は出します（★2026-09-18 オーナー決定）。
+    if(s.pending===1){ setLink("sdWeb",""); setLink("sdLineLink",""); }
     renderPending(s);
     renderRecVoice(s);
-    // ★未参加店に出すリンクは【Instagramだけ】（2026-09-18 オーナー決定）。
-    //   ・公式サイトとLINEは出さない（承諾のないお店の窓口を、こちらで案内しない）
-    //   ・★Instagramが無ければリンクの要素ごと出さない。「準備中」も空のボタンも出さない
-    //     ＝お店によって画面の形が変わると、お客さまが迷うため
-    //   ・文字は「お店のInstagramを見る」＝★押す前に何が開くかを伝える
-    if(s.pending===1){
-      setLink("sdWeb","");                  // 出さない
-      setLink("sdLineLink","");             // 出さない
-      var iu = igUrl(s.ig);
-      setLink("sdIg", iu);
-      // ★既存の setLink は「隠す」だけで飛び先を消しません（共有の部品なので変えません）。
-      //   隠れていれば押せないので害はありませんが、★前に開いたお店の飛び先が残るのは気持ちが悪いので、
-      //   ここで消します。★消すのは未参加店の道だけ＝参加店のふるまいには1つも触りません。
-      if(!iu) $("sdIg").removeAttribute("href");
-      $("sdIg").textContent = "お店のInstagramを見る";
-    } else {
-      setLink("sdWeb",s.web); setLink("sdIg",s.ig); setLink("sdLineLink",s.line);
-      $("sdIg").textContent = "Instagram";  // ★参加店の文字は元のまま（前に開いた未参加店の文字が残らないように）
-    }
+    renderShopFacts(s);   /* 🙋 ★2026-12-04 このお店でできること（返事を待ちません） */
     $("sdWeb").onclick=function(){logOutbound(s.id,"official_web");};
     $("sdIg").onclick=function(){logOutbound(s.id,"instagram");};
     $("sdLineLink").onclick=function(){logOutbound(s.id,"official_line");};
     if(s.mapUrl){$("sdGo").href=s.mapUrl;$("sdGo").style.display="";$("sdGo").onclick=function(){logOutbound(s.id,"google_map");};}else{$("sdGo").removeAttribute("href");$("sdGo").onclick=null;$("sdGo").style.display=IS_SAMPLE?"":"none";}
     $("sdShare").onclick=function(){ if(s.id){location.href="https://liff.line.me/"+SHARE_LIFF_ID+"?shopId="+encodeURIComponent(s.id)+"&source=discover_map";} };
     $("sdSave").textContent="行きたいに保存"; $("sdSave").removeAttribute("data-busy");
-    $("sdSave").onclick=function(){
-      if(!USER_ID){ toast("LINEの中で開くと保存できます"); return; }
-      if(!s.id) return;
-      var btn=$("sdSave");
-      if(btn.getAttribute("data-busy")==="1") return;
-      btn.setAttribute("data-busy","1");
-      var org=btn.textContent; btn.textContent="保存中…";
-      fetch(GAS_URL+"?action=discover_save&spotId="+encodeURIComponent(s.id)+"&userId="+encodeURIComponent(USER_ID)+"&source=discover_map&_="+Date.now())
-        .then(function(r){return r.json();})
-        .then(function(j){
-          if(j&&j.ok){ toast(j.already?"すでに行きたいリストにあります":"「行きたい」に保存しました"); btn.textContent="保存済み ✓"; }
-          else { toast("保存できませんでした"); btn.textContent=org; btn.removeAttribute("data-busy"); }
-        })
-        .catch(function(){ toast("通信できませんでした"); btn.textContent=org; btn.removeAttribute("data-busy"); });
-    };
-    gciSetup(s);
+    $("sdSave").onclick=function(){ doSave_(s.id, $("sdSave"), "保存済み ✓"); };
+    loadDiaryCount(s.id, s.name);   // ☕ ★2026-10-15 件数を数えて1行のリンクに出す（返事を待たない）
     $("sheet").classList.add("show");
   };
   window.closeSheet=function(){$("sheet").classList.remove("show");};
 
-  // ── 📍 GPSチェックイン（設計＝docs/2026-09-12_GPSチェックイン_設計骨子_v2.md）
-  //    入口は新設しない＝いま見ているこの画面に置く。GPSは「そこにいるか」の証明だけに使う。
-  //    ★関門0：位置は「その場で取り直す・高精度」。maximumAge:60000 は 41秒後に前回と同じ座標を返すことを
-  //      実測済み（2026-09-12）＝古い位置の使い回し。ここを緩めると半径を何mにしても判定が成立しない。
-  function gciGeo(){
-    return new Promise(function(res){
-      if(!navigator.geolocation){ res({geo:"unsupported"}); return; }
-      navigator.geolocation.getCurrentPosition(
-        function(p){ res({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)}); },
-        function(e){ res({geo:(e&&e.code===1)?"denied":((e&&e.code===3)?"timeout":"unavailable")}); },
-        { enableHighAccuracy:true, timeout:15000, maximumAge:0 }
-      );
+  /* ===== 🙋 このお店でできること（2026-12-04） =====
+     決まったこと＝
+       ・お店ご自身が答えている欄は、その答えを出します（お店がいつでも優先）
+       ・お客さまのお答えは、2票そろって2票とも同じときだけ出します
+       ・まだ分かっていない欄は「まだ情報がありません」＋［教える］
+     ✅ 2026-12-08 梅津さまのご決定で足したもの＝
+       ・はじめは【カテゴリーの3行だけ】を出します。
+         🛑★カテゴリーの行は【行そのものを押していただきます】。丸いボタンは置きません。
+            右はしに出すのは、中がいくつ在るかの数と向きの印だけです（例「2つ ∨」）。
+            ⇒ 丸いボタンは、答えを入れるものだけ＝［教える］［ある］［ない］［わからない・あとで］
+         🛑 カテゴリーの見出しの文字は、この画面には1文字も在りません。
+            Apps Script の shop_fact.js の SF_CAT_NAMES から来ます。
+       ・カテゴリーの行に、もう分かっている中身が在るときは、閉じたまま その中身を出します
+         （例「売っているもの　焼き菓子あり　［開く］」）＝押していただく必要が有りません
+       ・［教える］を押したあとの押せるものを3つにしました（ある／ない／わからない・あとで）。
+         🛑［わからない・あとで］は記録を0行 作ります（Apps Script を1回も呼びません）
+       ・欄から「店内で焙煎している」を外し、「深煎りが飲める」「ペット可」を入れました
+       🛑★この画面に出る欄の言い方（「テイクアウトができる」など）も、
+          ぜんぶ shop_fact.js から来ます。この画面の中で文字を作りません。
+       🛑・チェックインは条件にしません＝そのお店へ行っていない方でも、
+          知っているお店の情報を いつでも入れていただけます
+       ・★第1段では、お客さまのお答えで絞り込みはしません（ここに出すだけ）。
+         ★絞り込みが読むのは、いままでどおり spots の列だけです
+           （discover_shops.js は1行も直していません）
+     🛑 ここに出る文は ぜんぶ Apps Script の shop_fact.js の SF_TEXT から来ます。
+        この画面の中で文字を作りません（文が決まったら shop_fact.js の1か所を直すだけ）。
+     🛑 どなたが答えたかは1文字も返ってきません（画面に出すものが有りません）。 */
+  var sfText=null;
+  /* ★「まだ情報がありません」を どこに出すか（Apps Script の shop_fact.js が決めます）。
+     ★返ってこなかったときは、いままでどおり両方に出します。 */
+  var sfOpts={ unknownOnClosed:true, unknownOnOpen:true };
+
+  async function renderShopFacts(s){
+    var box=$("sdFacts"); if(!box) return;
+    box.classList.remove("show"); box.innerHTML="";
+    if(!s || !s.id) return;
+    try{
+      var res=await fetch(GAS_URL+"?action=shop_facts&shopId="+encodeURIComponent(s.id)+"&_="+Date.now());
+      var d=await res.json();
+      if(!d || !d.ok || !d.on || !d.items || !d.items.length) return;   /* 動いていない＝枠ごと出しません */
+      sfText=d.text||null;
+      /* ★「まだ情報がありません」を どこに出すか。Apps Script から来ます。
+         ★古い Apps Script のときは opts が来ないので、いままでどおり両方に出します。 */
+      sfOpts=(d.opts)?{ unknownOnClosed: !!d.opts.unknownOnClosed, unknownOnOpen: !!d.opts.unknownOnOpen }
+                     :{ unknownOnClosed: true, unknownOnOpen: true };
+      /* 🛑 見出しの文も Apps Script の shop_fact.js の SF_TEXT から来ます。
+         この画面の中で文字を作りません。 */
+      var head=(sfText&&sfText.factsHead)?sfText.factsHead:"";
+      /* 🗂 ★2026-12-08 梅津さまのご決定＝はじめはカテゴリーの3行だけを出します。
+         ★groups が返ってきたときは、その3行を出します。
+         ★groups が返ってこなかったときは、いままでどおり欄を1つずつ並べます
+           （＝Apps Script が古いままでも、この画面は止まりません）。 */
+      var body;
+      if(d.groups && d.groups.length){
+        body=d.groups.map(function(g,i){ return sfGroupHTML(s.id,g,i); }).join("");
+      }else{
+        body=d.items.map(function(it){ return sfRowHTML(s.id,it); }).join("");
+      }
+      box.innerHTML=(head?'<div class="fh">'+esc(head)+'</div>':'')+body;
+      box.classList.add("show");
+      sfWireGroups(box, s.id);
+      sfWire(box, s.id);
+    }catch(e){ /* ★止めません。枠が出ないだけです */ }
+  }
+
+  function sfRowHTML(shopId, it){
+    var k='<span class="fk">'+esc(it.field)+'</span>';
+    if(it.from==="shop"){
+      return '<div class="fr">'+k+'<span class="fv">'+esc(it.value)+'</span></div>';
+    }
+    if(it.from==="users"){
+      var m=(sfText&&sfText.fromUsers)?String(sfText.fromUsers).replace("{件数}",String(it.count||0)):"";
+      return '<div class="fr">'+k+'<span class="fv">'+esc(it.value)+
+             (m?'<span class="fm">'+esc(m)+'</span>':'')+'</span></div>';
+    }
+    /* まだ分かっていない欄。
+       ★お答えが割れたまま4票たまった欄は、サーバが canTeach:false を返します。
+         そのときは［教える］を出しません（押しても受け取らないため）。 */
+    var un=(sfText&&sfText.unknown)?sfText.unknown:"";
+    var tc=(sfText&&sfText.teach)?sfText.teach:"";
+    if(!it.canTeach){
+      /* ★［教える］を出さない欄。ここだけは、文が無いと1行が空になってしまうので、
+         切り替えに関わらず「まだ情報がありません」を出します。 */
+      return '<div class="fr">'+k+'<span class="fv un">'+esc(un)+'</span></div>';
+    }
+    /* 🛑★data-f ＝ お客さまの画面に出す言い方（替えてよい）
+       🛑★data-k ＝ 表に残す欄の名前（替えない）。1票を送るときは こちらを送ります。
+         ★古い Apps Script のときは key が返ってこないので、そのときは data-f を送ります。 */
+    return '<div class="fr" data-f="'+esc(it.field)+'" data-k="'+esc(it.key||it.field)+'">'+k+
+           sfUnknownHTML()+
+           '<button class="ft" data-act="teach">'+esc(tc)+'</button></div>';
+  }
+
+  /* 🗂 ★2026-12-08 足した所＝カテゴリーの1行と、開いたときの中身。
+     カテゴリーの行に出すもの＝
+       ・分かっている中身が在るとき … その中身（例「深煎りの豆あり」）＝緑の字
+       ・1つも分かっていないとき   … 「まだ情報がありません」＝黒の字
+       ・まだ分かっていない欄が1つでも在るとき … ［開く］
+       ・ぜんぶ分かっているとき … ［開く］は出しません（押していただく必要が有りません） */
+  function sfGroupHTML(shopId, g, i){
+    var sum=String(g.summary||"");
+    /* ★閉じている行に「まだ情報がありません」を出すかどうかは、
+       Apps Script の shop_fact.js の SF_UNKNOWN_ON_CLOSED で決まります。
+       この画面では決めません。 */
+    var v = '';
+    if(sum){ v='<span class="fv">'+esc(sum)+'</span>'; }
+    else if(sfOpts.unknownOnClosed){
+      var un=(sfText&&sfText.unknown)?sfText.unknown:"";
+      v='<span class="fv un">'+esc(un)+'</span>';
+    }
+    var rows=(g.items||[]).map(function(it){ return sfRowHTML(shopId,it); }).join("");
+    var n=(g && g.count!=null) ? g.count : ((g&&g.items)?g.items.length:0);
+    /* ★data-n ＝ 中にいくつ欄が在るか。開け閉めのたびに数え直さなくて済むように、行に書いておきます。 */
+    return '<div class="fg" data-g="'+i+'" data-n="'+n+'" role="button" tabindex="0">'+
+             '<span class="fk">'+esc(g.cat)+'</span>'+v+
+             '<span class="fo">'+esc(sfFoText(n,false))+'</span>'+
+           '</div>'+
+           '<div class="fsub" data-gsub="'+i+'" hidden>'+rows+'</div>';
+  }
+
+  /* ★カテゴリーの行の右はしに出す文字＝「2つ ∨」／「2つ ∧」。
+     🛑 文字も印も Apps Script の shop_fact.js の SF_TEXT から来ます。
+        この画面の中で文字を作りません。 */
+  function sfFoText(n, opened){
+    var c=(sfText&&sfText.count)?String(sfText.count).replace("{数}",String(n)):String(n);
+    var ar=opened ? ((sfText&&sfText.arrowOpen)?sfText.arrowOpen:"∧")
+                  : ((sfText&&sfText.arrowClosed)?sfText.arrowClosed:"∨");
+    return c+" "+ar;
+  }
+
+  function sfWireGroups(box, shopId){
+    box.querySelectorAll('.fg[data-g]').forEach(function(row){
+      function toggle(){
+        var i=row.getAttribute("data-g");
+        var sub=box.querySelector('.fsub[data-gsub="'+i+'"]');
+        if(!sub) return;
+        var opened=!sub.hasAttribute("hidden");
+        if(opened){ sub.setAttribute("hidden",""); }
+        else      { sub.removeAttribute("hidden"); }
+        var fo=row.querySelector(".fo");
+        if(fo) fo.textContent=sfFoText(Number(row.getAttribute("data-n"))||0, !opened);
+      }
+      row.addEventListener("click", toggle);
+      /* ★指で押せない方（キーボード）でも開けるようにします */
+      row.addEventListener("keydown", function(e){
+        if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); }
+      });
     });
   }
-  // 断り画面に出すプレートの絵。ロゴはその店のものを規則URLから（★新しい素材は要らない）。
-  // 読み込めなければ店名の頭文字を出す＝★壊れた画像の枠は絶対に出さない。
-  function gciPlate(s){
-    var ini=(s.name||"?").trim().charAt(0);
-    return '<div class="gciPlate"><div class="br">JAPAN COFFEE JOURNEY</div>'
-      + '<div class="lg"><img src="https://japancoffeejourney.com/jcj_passport_img/shop/'
-      + encodeURIComponent(s.id) + '/logo.png" alt="" '
-      + 'onerror="this.parentNode.textContent=' + JSON.stringify(ini) + '"></div>'
-      + '<div class="cp">来店を記録する</div><div class="qr"></div></div>'
-      + '<div class="gciWhere">レジ横や展示物があるエリアなどに置かれています。</div>';
+
+  function sfWire(box, shopId){
+    box.querySelectorAll('.ft[data-act="teach"]').forEach(function(b){
+      b.addEventListener("click", function(){
+        var row=b.closest(".fr"); if(!row) return;
+        var yes=(sfText&&sfText.btnYes)?sfText.btnYes:"ある";
+        var no =(sfText&&sfText.btnNo) ?sfText.btnNo :"ない";
+        /* 🛑★2026-12-08 梅津さまのご決定で足した3つめ＝［わからない・あとで］。
+           ★押されても記録は0行です（Apps Script を1回も呼びません）。
+             その行は、元の見え方（「まだ情報がありません」＋［教える］）に戻ります。
+           ★文字は Apps Script の shop_fact.js の SF_TEXT.btnDk から来ます。
+             ★古い Apps Script のときは btnDk が返ってこないので、この3つめは出ません
+               （押せないものを出さないため）。 */
+        var dk =(sfText&&sfText.btnDk) ?sfText.btnDk :"";
+        b.outerHTML='<span class="fa">'+
+          '<button data-a="ある">'+esc(yes)+'</button>'+
+          '<button data-a="ない">'+esc(no)+'</button>'+
+          (dk?('<button data-a="__dk">'+esc(dk)+'</button>'):'')+'</span>';
+        row.querySelectorAll(".fa button").forEach(function(x){
+          x.addEventListener("click", function(){
+            var a=x.getAttribute("data-a");
+            if(a==="__dk"){ sfBackToTeach(shopId, row); return; }   /* 記録は0行 */
+            sfSend(shopId, row, a);
+          });
+        });
+      });
+    });
   }
-  // ★未参加店（pending:1）にはチェックインプレートがありません。
-  //   プレートの絵と「置いてあります」の案内を出すと、無い物を案内することになります。
-  //   ⇒ 未参加店では、絵を出さず、プレートに触れない文に差し替えます。
-  //   ※文言は下の GCI_NG_PENDING にまとめてあります（直すのはここ1か所）。
-  var GCI_NG_PENDING = {
-    no_geo:        "いまいる場所が確認できませんでした。お店に着いてから、もう一度どうぞ。",
-    acc_too_large: "場所をうまく読み取れませんでした。お店の中は電波が弱いことがあります。少し場所を変えて、もう一度どうぞ。",
-    too_far:       "このお店の近くにいることが確認できませんでした。お店に着いてから、もう一度どうぞ。",
-    failed:        "うまくいきませんでした。少し時間をおいて、もう一度お試しください。"
-  };
-  function gciNg(s,title,msg,reason){
-    var isPending = (s && s.pending === 1);
-    var body = msg;
-    if (isPending && reason && GCI_NG_PENDING[reason]) body = GCI_NG_PENDING[reason];
-    // 未参加店にはプレートが無いので、絵も出さない
-    var plate = isPending ? "" : gciPlate(s);
-    $("sdGciBox").innerHTML='<div class="gciT">'+title+'</div><div class="gciM">'+body+'</div>'+plate;
-  }
-  function gciSetup(s){
-    var b=$("sdGci"), n=$("sdGciNote"); $("sdGciBox").innerHTML="";
-    // LINEの外・ユーザー不明・イベント会場では出さない（押しても必ず断られるため）
-    var isEvent = /EV|_FS_/i.test(s.id||"") || (s.name||"").indexOf("イベント")>=0;
-    if(!USER_ID || !s.id || isEvent || IS_SAMPLE){ b.style.display="none"; n.style.display="none"; return; }
-    b.style.display=""; n.style.display=""; b.disabled=false; b.textContent="このお店でチェックインする";
-    b.onclick=function(){ gciGo(s); };
-  }
-  async function gciGo(s){
-    var b=$("sdGci"); if(b.disabled) return;
-    b.disabled=true; b.textContent="いまの場所を確認しています…";
-    $("sdGciBox").innerHTML="";
-    var g=await gciGeo();
-    b.textContent="記録しています…";
+
+  async function sfSend(shopId, row, answer){
+    row.querySelectorAll(".fa button").forEach(function(x){ x.disabled=true; });
+    var field=row.getAttribute("data-f")||"";
+    var fkey =row.getAttribute("data-k")||field;   /* ★表に残す名前を送ります */
     try{
-      var q=new URLSearchParams({action:"checkin_gps_do",userId:USER_ID,spot:s.id,_:Date.now()});
-      if(g.lat!==undefined){ q.set("lat",g.lat); q.set("lng",g.lng); q.set("acc",g.acc); }
-      else { q.set("geo",g.geo||"unavailable"); }
-      var r=await (await fetch(GAS_URL+"?"+q.toString())).json();
-      b.disabled=false; b.textContent="このお店でチェックインする";
-      if(r&&r.ok){
-        $("sdGciBox").innerHTML='<div class="gciT">お店に着いたことを、確認しました</div>'
-          + '<div class="gciM" style="text-align:center">'
-          + (r.alreadyToday ? "今日はすでに記録ずみです。" : "旅マイル <b>+"+(r.earnedMile||0)+"</b>　合計 "+(r.newTotal||0)+" マイル")
-          + '</div>';
-        b.style.display="none"; $("sdGciNote").style.display="none";
+      var res=await fetch(GAS_URL+"?action=shop_facts&shopId="+encodeURIComponent(shopId)+
+        "&field="+encodeURIComponent(fkey)+"&vote="+encodeURIComponent(answer)+
+        "&userId="+encodeURIComponent(USER_ID)+"&_="+Date.now());
+      var d=await res.json();
+      if(d&&d.ok){
+        var t=(d.thanks||(sfText&&sfText.thanks)||"");
+        row.innerHTML='<span class="fk">'+esc(field)+'</span><span class="fv">'+esc(t)+'</span>';
         return;
       }
-      var e=(r&&r.error)||"failed";
-      if(e==="no_geo")            gciNg(s,"いまの場所が確認できませんでした","お店に置いてある<b>このチェックインプレート</b>にスマホをかざすと、そのままチェックインできます。マイルはそのまま受け取れます。","no_geo");
-      else if(e==="acc_too_large")gciNg(s,"場所をうまく読み取れませんでした","お店の中は電波が弱いことがあります。<b>このチェックインプレート</b>にスマホをかざしてください。マイルはそのまま受け取れます。","acc_too_large");
-      else if(e==="too_far")      gciNg(s,"このお店の近くにいることが確認できませんでした","お店に着いてから、もう一度どうぞ。<b>このチェックインプレート</b>にスマホをかざしてもチェックインできます。","too_far");
-      else if(e==="not_registered") gciNg(s,"はじめに登録が必要です","JOURNEY PASSPORTに登録すると、この記録が残せます。");
-      else if(e==="off")          { b.style.display="none"; $("sdGciNote").style.display="none"; }
-      else                        gciNg(s,"うまくいきませんでした","少し時間をおいて、もう一度お試しください。<b>このチェックインプレート</b>にスマホをかざしてもチェックインできます。","failed");
-    }catch(err){
-      b.disabled=false; b.textContent="このお店でチェックインする";
-      gciNg(s,"通信できませんでした","電波の良い場所で、もう一度お試しください。","failed");
-    }
+    }catch(e){ /* 下の1行へ進みます */ }
+    /* ★書けなかったときは、元の見え方に戻します。
+       ★「失敗しました」とは出しません＝お客さまにお願いしたことではないためです。 */
+    sfBackToTeach(shopId, row);
+  }
+
+  /* ★その1行を、元の見え方（「まだ情報がありません」＋［教える］）に戻します。
+     使う所は2つ＝①［わからない・あとで］を押されたとき（記録は0行）
+                  ②書けなかったとき */
+  function sfBackToTeach(shopId, row){
+    var field=row.getAttribute("data-f")||"";
+    var tc=(sfText&&sfText.teach)?sfText.teach:"";
+    /* ★data-f と data-k は、この行に付いたまま残ります（innerHTML は中身だけを替えます）。 */
+    row.innerHTML='<span class="fk">'+esc(field)+'</span>'+sfUnknownHTML()+
+                  '<button class="ft" data-act="teach">'+esc(tc)+'</button>';
+    sfWire(row, shopId);
+  }
+
+  /* ★［開く］で出てきた欄の行に出す「まだ情報がありません」。
+     🛑 出すかどうかは Apps Script の shop_fact.js の SF_UNKNOWN_ON_OPEN で決まります。
+        この画面では決めません。 */
+  function sfUnknownHTML(){
+    if(!sfOpts.unknownOnOpen) return '';
+    var un=(sfText&&sfText.unknown)?sfText.unknown:"";
+    return '<span class="fv un">'+esc(un)+'</span>';
   }
 
   /* ===== 📍 2026-10-27「近くを探す」=====
@@ -1725,6 +1933,18 @@
        条件4 … 5km以内が0軒でも止めず、「いちばん近いのは ◯km先の ◯◯（都道府県）」を必ず出します
        条件6 … 地図に描く丸は【いま見えている範囲】のお店だけ。まとめる仕掛け（クラスタ）は作っていません
      ★座標が入っていないお店（2026-10-27 時点で5軒）は、地図にもお店のカードにも出しません       */
+  /* 🛑★2026-10-28 夜の直し＝HDR_PENDING が【使われているのに決められていない】状態でした。
+       ★そのため nearRenderList が毎回 止まり、
+         ・地図を動かして「この場所で再検索」を押してもカードが変わらない
+         ・地図の印を押してもカードが変わらない
+       という形で、お客さまの画面が動かなくなっていました（★オーナーさまが見つけられた）。
+       ★入った時期＝2026-10-28 朝の便（★それより前のファイルには1か所も在りません）。
+       ★文言はテスト環境（LIFF/discover.html）と同じものです。
+         ★2026-09-25 オーナー決定の言い方＝「見出しに1回だけ出す」。書き写さないこと。 */
+  // 🙏 ★2026-10-31 オーナーさま決定で、この文を短くしました。
+  //   誰が選んだかは、1軒ずつのカードの方で分かります。
+  var HDR_PENDING = "まだ登録されていないお店";
+
   var NEAR_ZOOM     = 13;    // 地図を開いたときの寄り具合（見た目の案2 と同じ）
 
   /* 🗺 地図の色（★2026-10-28 審査会 条件つき合格 86.3点・オーナーさま決定）
@@ -1774,10 +1994,21 @@
     {featureType:"transit.station",      elementType:"labels.icon",       stylers:[{visibility:"on"}]},  // ★駅の印＝色は指定しない
     {featureType:"transit.station.bus",  stylers:[{visibility:"off"}]}                 // バス停の印は出さない
   ];
+
   var NEAR_CARD_MAX = 40;    // お店のカードに並べる数（★数は全部のお店で数えます）
   var NEAR_PIN_MAX  = 150;   // 地図に描く丸の数の上限（★見えている範囲がこれを超えたら、中心に近い順）
   var nearOrigin    = null;  // [緯度,経度]＝ここからの距離を出す
   var nearOriginKind= "";    // "gps"＝いまいる場所／"home"＝登録のお住まい／"center"＝地図を動かした先
+  /* ☕ ★【2026-12-07 オーナーさまご決定＝乙】数える元を2つに分けました。
+   *  ★nearOrigin / nearOriginKind …【並べる元】お店を並べる順と、地図の印に使います。
+   *      地図を動かすと、見えている所の真ん中に入れ替わります。
+   *  ★nearMeOrigin / nearMeKind   …【距離の元】カードに出す距離の数と、まとめの行、
+   *      それに地図の青い丸（いる場所）に使います。
+   *      いまいる場所（gps）か お住まい（home）で、地図を動かしても1度も変わりません。
+   *  🛑 この2つをまぜないでください。まぜると、地図を動かすたびに距離の数が動きます
+   *     （2026-12-07 オーナーさまご指摘＝「少し地図を動かしただけで、距離が大きくズレる」）。 */
+  var nearMeOrigin  = null;  // [緯度,経度]＝距離の数を出す元。地図を動かしても変わりません
+  var nearMeKind    = "";    // "gps"＝いまいる場所／"home"＝登録のお住まい
   var nearOnlyJoined= false; // 参加している店だけにしぼっているか
   var nearQuery     = "";    // エリア・店名で探す（小文字にしてから入れる）
   var nearAll       = [];    // しぼったあとの全部（近い順）
@@ -1786,6 +2017,9 @@
   var nearLogoOK     = {};    // お店の番号 → true(ロゴが読めた)／false(無い)／null(調べ中)
   var gmapMarkerByIdx= {};    // お店の番号(SHOPSの位置) → 地図の印
   var nearSelIdx     = null;  // いま選ばれているお店（SHOPSの位置）
+  /* 🗺 ★2026-12-07 お客さまが指で地図を動かしたか。
+       ★panTo（こちらが動かす）では立ちません＝ぐるぐる回らないための見分けです。 */
+  var nearUserMoved  = false;
   var nearRailOn     = true;  // true＝横に送るカード／false＝いままでの縦並び
   var _railT=null, _redrawT=null;
   var nearCards     = [];    // そのうち、お店のカードに出す分
@@ -1838,17 +2072,43 @@
   // 距離を計算して近い順に並べる（haversineKm は前から在るものを使います）
   function nearCompute(){
     if(!nearOrigin){ nearAll=[]; nearCards=[]; return; }
+    /* ☕ ★2026-12-07（乙）_d＝カードに出す距離（距離の元から）。
+     *  ★_ds＝並べる順に使う距離（並べる元から）。出しません。
+     *  ★距離の元がまだ無いとき（ふつうは起きません）は、並べる元で代わりに数えます。 */
+    var me = nearMeOrigin || nearOrigin;
     nearAll=nearGeoShops().filter(nearPass).map(function(s){
       var o={}; for(var k in s){ o[k]=s[k]; }
-      o._d=haversineKm(nearOrigin[0],nearOrigin[1],s.lat,s.lng);
+      o._d =haversineKm(me[0],me[1],s.lat,s.lng);
+      o._ds=haversineKm(nearOrigin[0],nearOrigin[1],s.lat,s.lng);
       return o;
-    }).sort(function(a,b){ return a._d-b._d; });
+    }).sort(function(a,b){ return a._ds-b._ds; });
     nearCards=nearAll.slice(0,NEAR_CARD_MAX);
   }
 
   // ★「（おおよそ）」は、登録のお住まいから数えているときだけ付けます。
   //   ★いまいる場所が取れた方には付けません＝本当にその場所からの距離だからです（審査会の提案）。
-  function nearApprox(){ return (nearOriginKind==="home" && !USER_CTX.homePrecise) ? "（おおよそ）" : ""; }
+  /* ☕ ★2026-12-07（乙）見るのは【距離の元】です。出している数がどこから数えた数か、で決めます。 */
+  function nearApprox(){ return ((nearMeKind||nearOriginKind)==="home" && !USER_CTX.homePrecise) ? "（おおよそ）" : ""; }
+  /* ☕ ★【2026-12-07】距離の行に出す言葉は、この2つだけです。
+   *  ★ここを直せば、一覧のカードと横に送るカードの両方が同時に変わります。
+   *  ★うしろの3通り（いまの場所から／お住まいから／ここから）は、
+   *    横に送るカードにすでに在った言い方をそのまま使っています。新しい言い方は作っていません。 */
+  var KM_LEAD = "お店までの距離";
+  function kmFrom_(){
+    /* ☕ ★2026-12-07（乙）見るのは【距離の元】です。
+     *  ★距離の元は gps か home のどちらかなので、「ここから」は出なくなります。
+     *    ★3通り目は、距離の元がまだ無いときのためだけに残してあります。 */
+    var k = nearMeKind || nearOriginKind;
+    return (k==="gps") ? "いまの場所から"
+         : (k==="home") ? "お住まいから" : "ここから";
+  }
+  /* ★距離の行を組み立てます（2つのカードで同じ中身・大きさだけCSSで変えます）。
+   *  ★approx＝「（おおよそ）」を付けるか。本番では一覧のカードだけに付いていて、
+   *    横に送るカードには付いていません。そのままにしています。 */
+  function kmLineHTML_(d, approx){
+    return '<small class="km-l">'+KM_LEAD+'</small>'+kmText_(d)+(approx?nearApprox():"")
+         + '<small>'+kmFrom_()+'</small>';
+  }
 
   // 地図の下の数字。★0軒で止めないこと（条件4）
   function nearRenderSum(){
@@ -1864,8 +2124,13 @@
     if(n5>0)       h+='<div class="ns-l">5km以内に <b>'+n5+'</b> 軒　／　10km以内に <b>'+n10+'</b> 軒</div>';
     else if(n10>0) h+='<div class="ns-l">5km以内にはありません。10km以内に <b>'+n10+'</b> 軒</div>';
     else           h+='<div class="ns-l">5km以内にはありません。</div>';
+    /* ☕ ★2026-12-07（乙）nearAll[0] は【並べる元（地図の真ん中）】にいちばん近いお店です。
+     *  🛑 そのまま出すと、地図を大阪へ動かしたときに
+     *     「いちばん近いのは 400km先の（大阪のお店）」と出てしまいます。
+     *  ⇒ ここは【距離の元から いちばん近いお店】を選び直します。出す文は1文字も変えていません。 */
     var t=nearAll[0];
-    h+='<div class="ns-n">いちばん近いのは <b>'+t._d.toFixed(1)+'</b>km先の '+esc(t.name)+'（'+esc(t.pref)+'）'+nearApprox()+'</div>';
+    for(var ti=1; ti<nearAll.length; ti++){ if(nearAll[ti]._d < t._d) t=nearAll[ti]; }
+    h+='<div class="ns-n">いちばん近いのは '+kmSumHTML_(t._d)+' '+esc(t.name)+'（'+esc(t.pref)+'）'+nearApprox()+'</div>';
     box.innerHTML=h; box.classList.remove("hidden");
   }
 
@@ -1879,11 +2144,151 @@
       + '<div class="nc-nm">'+esc(s.name)+'</div>'
       + recLineHTML(s)
       + (s.access?('<div class="nc-ac">'+esc(s.access)+'</div>'):"")
-      + '<div class="nc-km">'+s._d.toFixed(1)+' km'+nearApprox()+'</div>'
+      /* ☕ ★2026-12-07（オーナーさまご決定）一杯の枠は【距離の数字の下】です。
+           ★近い順に探す画面なので、距離の数字が下へ動くと探しづらくなるため。 */
+      + '<div class="nc-km">'+kmLineHTML_(s._d, true)+'</div>'
+      + rdShopHTML(s.id,"list")
+      + ncGciHTML_(s)
       + '<div class="nc-b">'
-      +   '<a class="nb1">このお店を見る</a>'
+      +   '<a class="nb1'+(ncGciOK_(s)?" nb1-out":"")+'">このお店を見る</a>'
       +   '<a class="nb2" href="'+esc(dir)+'" target="_blank" rel="noopener" data-id="'+esc(s.id)+'">ここへの経路</a>'
       + '</div></div>';
+  }
+
+  /* ☕ ★★【2026-12-15】「近くを探す」の一覧のカードから、その場でチェックインする
+   *  ★オーナーさまのご指示＝「近くのお店が並んでいるのだから、その場でチェックインのボタンを押せるようにしたい」。
+   *  ★出すのは【100m以内のカードだけ】です（オーナーさまがお選びになった形）。
+   *    ★なぜ100mか＝本番のチェックインの半径が100mだからです。
+   *      これより遠いお店にボタンを出すと、押しても必ず断られます。
+   *  ★押されたときの中身は、本番のお店の画面（passport/shop.html）の
+   *    gciSetup / gciGo / gciGeo / gciNg をそのまま写したものです。新しく考えたものは在りません。
+   *  🛑 距離の行（「お店までの距離 0.0 km」）には手を入れていません。
+   *     40mでも「0.0 km」と出ますが、お客さまの画面に出る文字なのでオーナーさまのお返事待ちです。
+   *  🛑 alert は使っていません（Apps Script が配る画面では1文字も出ないため）。
+   *     うまくいかなかったことは、そのカードの中に書き出します。 */
+  var NC_GCI_M = 0.1;   // ★100m（本番のチェックインの半径と同じ数）
+  /* ☕ ★2026-12-15（オーナーさまご承認）距離の行は、100m以内のときだけメートルで出します。
+   *  ★なぜ＝100m以内はどこに立っても「0.0 km」としか出ず、お店がどれだけ近いのか分かりませんでした。
+   *  ★100mという数は、すぐ上のボタンを出す数（NC_GCI_M）と同じにそろえてあります。
+   *    ★そろえた理由＝数字とボタンがいつも一緒に変わるので、
+   *      「同じ数字なのに片方だけ押せない」が起きなくなります。
+   *  ★10m単位に丸めます。10mより近いときも「約10m」です（「約0m」は出しません）。
+   *  ★100mより遠いときは、いままでと1文字も変わりません（N.N km）。
+   *  ★「約」を付けるのは、いまいる場所に誤差があるためです（実測＝LINEの中10m・外のブラウザ7m）。
+   *  ★前後の言葉（「お店までの距離」「いまの場所から」「（おおよそ）」）は1文字も変えていません。 */
+  function kmText_(d){
+    if(!(d <= NC_GCI_M)) return d.toFixed(1)+' km';
+    var m = Math.round(d*1000/10)*10;
+    if(m < 10) m = 10;
+    return '約'+m+'m';
+  }
+  /* ☕ ★2026-12-15 地図の下のまとめの行（「いちばん近いのは ◯ 先の ◯◯」）も、
+   *  カードの距離の行と同じ出し方にそろえます。
+   *  ★100m以内 ⇒「いちばん近いのは 約40m先の NODE（北海道）」
+   *  ★100mより遠いとき ⇒ いままでと1文字も変わりません（「いちばん近いのは 0.3km先の …」）。
+   *  ★ここだけ別の関数にしている理由＝カードの距離の行とちがって、
+   *    「km」が太字の外に在り、数字との間に空きが在りません（<b>0.3</b>km先の）。
+   *    kmText_ をそのまま入れると「km」が二重に出てしまうので、形を残したまま入れ替えます。
+   *  ★「いちばん近いのは」「先の」という言葉は1文字も変えていません。 */
+  function kmSumHTML_(d){
+    return (d <= NC_GCI_M) ? '<b>'+kmText_(d)+'</b>先の'
+                           : '<b>'+d.toFixed(1)+'</b>km先の';
+  }
+  /* ★ボタンを出してよいカードか。4つ全部そろったときだけ true です。 */
+  function ncGciOK_(s){
+    if(!USER_ID) return false;                                   // ④お客さまの番号が在ること
+    if(!s || !s.id || typeof s._d !== "number") return false;
+    /* ①距離の元が【いまいる場所】＝ GPS であること。
+     *  ★本番の discover.html には【距離の元】の nearMeKind が在ります。
+     *    このファイル（テスト環境）にはまだ在りません（本番の方が新しいため）。
+     *    どちらでも同じに動くように、在るときだけ見ています。 */
+    var k = (typeof nearMeKind !== "undefined") ? (nearMeKind || nearOriginKind) : nearOriginKind;
+    if(k !== "gps") return false;
+    if(s._d > NC_GCI_M) return false;                             // ②100m以内であること
+    if(/EV|_FS_/i.test(s.id||"")) return false;                   // ③イベントの場所ではないこと
+    if((s.name||"").indexOf("イベント")>=0) return false;
+    return true;
+  }
+  /* ★カードに入れるボタン。出さないカードでは1文字も足しません。 */
+  function ncGciHTML_(s){
+    if(!ncGciOK_(s)) return "";
+    return '<button type="button" class="nc-gci" data-id="'+esc(s.id)+'" data-nm="'+esc(s.name||"")+'"'
+      + ' data-pend="'+(s.pending===1?"1":"0")+'">このお店でチェックインする</button>'
+      + '<div class="nc-gcibox"></div>';
+  }
+  /* ★いまの場所を、押されたときに その場で取り直します（画面を開いたときの位置は使い回しません）。
+   *  ★お客さまは歩いて移動されているためです。本番のお店の画面の gciGeo と同じ決まりです。 */
+  function ncGciGeo_(){
+    return new Promise(function(res){
+      if(!navigator.geolocation){ res({geo:"unsupported"}); return; }
+      navigator.geolocation.getCurrentPosition(
+        function(p){ res({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)}); },
+        function(e){ res({geo:(e&&e.code===1)?"denied":((e&&e.code===3)?"timeout":"unavailable")}); },
+        { enableHighAccuracy:true, timeout:15000, maximumAge:0 }
+      );
+    });
+  }
+  /* ★断り画面のチェックインプレートの絵。ロゴはそのお店のものを規則のアドレスから。
+   *  読めなければ頭の1文字にします（壊れた枠は出しません）。 */
+  function ncGciPlate_(s){
+    var ini=(s.name||"?").trim().charAt(0);
+    return '<div class="ncgPlate"><div class="br">JAPAN COFFEE JOURNEY</div>'
+      + '<div class="lg"><img src="https://japancoffeejourney.com/jcj_passport_img/shop/'
+      + encodeURIComponent(s.id) + '/logo.png" alt="" '
+      + "onerror=\"this.parentNode.textContent='" + esc(ini).replace(/'/g,"&#39;") + "'\">"
+      + '</div>'
+      + '<div class="cp">来店を記録する</div><div class="qr"></div></div>'
+      + '<div class="ncgWhere">レジ横や展示物があるエリアなどに置かれています。</div>';
+  }
+  /* 🛑 ★まだ登録されていないお店には、チェックインプレートが在りません。
+   *     プレートの絵と「置いてあります」の案内を出すと、無い物を案内することになります。
+   *     ★本番のお店の画面の GCI_NG_PENDING と同じ中身です。 */
+  var NC_GCI_NG_PENDING = {
+    no_geo:        "いまいる場所が確認できませんでした。お店に着いてから、もう一度どうぞ。",
+    acc_too_large: "場所をうまく読み取れませんでした。お店の中は電波が弱いことがあります。少し場所を変えて、もう一度どうぞ。",
+    too_far:       "このお店の近くにいることが確認できませんでした。お店に着いてから、もう一度どうぞ。",
+    failed:        "うまくいきませんでした。少し時間をおいて、もう一度お試しください。"
+  };
+  function ncGciNg_(box,s,title,msg,reason){
+    if(!box) return;
+    var isPending = (s && s.pending === 1);
+    var body = msg;
+    if (isPending && reason && NC_GCI_NG_PENDING[reason]) body = NC_GCI_NG_PENDING[reason];
+    var plate = isPending ? "" : ncGciPlate_(s);
+    box.innerHTML = '<div class="ncgT">'+title+'</div><div class="ncgM">'+body+'</div>'+plate;
+  }
+  async function ncGciGo_(b){
+    if(b.disabled) return;
+    var s = { id:b.getAttribute("data-id"), name:b.getAttribute("data-nm")||"",
+              pending:(b.getAttribute("data-pend")==="1" ? 1 : 0) };
+    var box = b.parentNode ? b.parentNode.querySelector(".nc-gcibox") : null;
+    if(box) box.innerHTML="";
+    b.disabled=true; b.textContent="いまの場所を確認しています…";
+    var g=await ncGciGeo_();
+    b.textContent="記録しています…";
+    try{
+      var q=new URLSearchParams({action:"checkin_gps_do",userId:USER_ID,spot:s.id,_:Date.now()});
+      if(g.lat!==undefined){ q.set("lat",g.lat); q.set("lng",g.lng); q.set("acc",g.acc); }
+      else { q.set("geo",g.geo||"unavailable"); }
+      var r=await (await fetch(GAS_URL+"?"+q.toString())).json();
+      b.disabled=false; b.textContent="このお店でチェックインする";
+      if(r&&r.ok){
+        if(box) box.innerHTML='<div class="ncgT">お店に着いたことを、確認しました</div>'
+          + (r.alreadyToday ? '<div class="ncgM" style="text-align:center">今日はすでに記録ずみです。</div>' : '');
+        b.style.display="none";
+        return;
+      }
+      var e=(r&&r.error)||"failed";
+      if(e==="no_geo")             ncGciNg_(box,s,"いまの場所が確認できませんでした","お店に置いてある<b>このチェックインプレート</b>にスマホをかざすと、そのままチェックインできます。","no_geo");
+      else if(e==="acc_too_large") ncGciNg_(box,s,"場所をうまく読み取れませんでした","お店の中は電波が弱いことがあります。<b>このチェックインプレート</b>にスマホをかざしてください。","acc_too_large");
+      else if(e==="too_far")       ncGciNg_(box,s,"このお店の近くにいることが確認できませんでした","お店に着いてから、もう一度どうぞ。<b>このチェックインプレート</b>にスマホをかざしてもチェックインできます。","too_far");
+      else if(e==="not_registered")ncGciNg_(box,s,"はじめに登録が必要です","JOURNEY PASSPORTに登録すると、この記録が残せます。");
+      else if(e==="off")           { b.style.display="none"; }
+      else                         ncGciNg_(box,s,"うまくいきませんでした","少し時間をおいて、もう一度お試しください。<b>このチェックインプレート</b>にスマホをかざしてもチェックインできます。","failed");
+    }catch(err){
+      b.disabled=false; b.textContent="このお店でチェックインする";
+      ncGciNg_(box,s,"通信できませんでした","電波の良い場所で、もう一度お試しください。","failed");
+    }
   }
 
   function nearRenderList(){
@@ -1895,6 +2300,8 @@
     var anyPend=false; nearCards.forEach(function(s){ if(s.pending===1) anyPend=true; });
     if(anyPend) h+='<div class="nc-note">'+esc(HDR_PENDING)+'も混ざっています</div>';
     h+=nearCards.map(nearCardHTML).join("");
+    /* ☕ ★2026-12-07 地図が出ていないときも、ここで入れ替わりを拾います（まだ聞いていないお店が在れば1本）。 */
+    if(typeof rdLoad === "function") setTimeout(rdLoad, 0);
     if(nearAll.length>nearCards.length){
       h+='<div class="nc-more">近い順に'+nearCards.length+'軒まで出しています（この条件では全'+nearAll.length+'軒）</div>';
     }
@@ -1910,19 +2317,25 @@
   //   条件7 … 地図が出せないときは、いままでの縦並びのままにします
   function nearRailHTML(s, first){
     var dir="https://www.google.com/maps/dir/?api=1&destination="+s.lat+","+s.lng;
-    var img = (s.pending===1) ? (s.mapImg||"") : (s.photo||"");
-    var lb  = (s.pending===1 && img) ? '<span class="r-lb">地図</span>' : '';
+    // ★2026-10-28 本番は地図の絵を【画面側で組み立て】ています（PEND_MAP_BASE + <番号> + "/map.svg"）。
+    //   ★配られる中身に mapImg は来ないので、ここで同じやり方で作ります。
+    var img = (s.pending===1)
+      ? (PEND_MAP_BASE + encodeURIComponent(String(s.id||"").trim()) + "/map.svg")
+      : (s.photo||"");
+    var lb  = (s.pending===1 && img) ? '<span class="r-lb">場所</span>' : '';   // ★本番の言い方に合わせます（2026-10-01 決定）
     var im  = img ? ('<div class="r-im"><img src="'+esc(img)+'" alt="" loading="lazy" '
                    + 'onerror="this.parentNode.style.display=\'none\'">'+lb+'</div>') : '';
-    var from= (nearOriginKind==="gps") ? "いまの場所から" : (nearOriginKind==="home" ? "お住まいから" : "ここから");
     return '<div class="rcard" data-i="'+s.idx+'">'
       + im
       + '<div class="r-tx">'
       +   '<div class="r-pf">'+esc(s.pref)+(first?'<em>いちばん近い</em>':'')+'</div>'
       +   '<div class="r-nm">'+esc(s.name)+'</div>'
       +   (s.access?('<div class="r-ac">'+esc(s.access)+'</div>'):'')
-      +   '<div class="r-km">'+s._d.toFixed(1)+' km<small>'+from+'</small></div>'
+      +   '<div class="r-km">'+kmLineHTML_(s._d, false)+'</div>'
+      /* ☕ ★2026-12-07（オーナーさまご決定）小さな印（テイクアウト・焼き菓子・定休日）は
+           一杯の枠の【上】です。一覧のカードに小さな印は出ないので、食い違いにはなりません。 */
       +   nearFactsHTML(s)
+      +   rdShopHTML(s.id,"rail")
       +   '<div class="r-b">'
       +     '<a class="rb1">このお店を見る</a>'
       +     '<a class="rb2" href="'+esc(dir)+'" target="_blank" rel="noopener" data-id="'+esc(s.id)+'">経路</a>'
@@ -1953,6 +2366,10 @@
       return;
     }
     tog.classList.remove("hidden");
+    /* ☕ ★2026-12-07 お店のカードが出たときに、1回だけ読みに行きます（rdDone で1回だけ）。
+     *  ★地図を画面いっぱいに使っているあいだ（nearmode）は、読み込みの文も みんなの一杯の枠も
+     *    見た目の決まりで出ません（272行 body.nearmode .rdbox{display:none}）。 */
+    if(typeof rdLoad === "function") rdLoad();
     if(nearRailOn){
       rail.innerHTML=nearCards.map(function(s,i){ return nearRailHTML(s, i===0); }).join("");
       rail.classList.remove("hidden");
@@ -2047,9 +2464,26 @@
         styles: NEAR_MAP_STYLE   // 🗺 ★2026-10-28 地図の色（上の NEAR_MAP_STYLE にまとめてあります）
       });
       // ★動かし終わったときだけ描き直す＝指で動かしているあいだは描きません
-      gmap.addListener("idle",function(){ nearDrawPins(); });
-      gmap.addListener("dragend",function(){ $("nearAgain").classList.remove("hidden"); });
-      gmap.addListener("zoom_changed",function(){ $("nearAgain").classList.remove("hidden"); });
+      /* 🗺 ★【2026-12-07 オーナーさまご依頼】地図を動かしたら、ボタンを押さなくても
+           下のカードが入れ替わります。
+         🛑★止まらなくなるのを防ぐ作り＝
+            カードを送ると nearSelect／nearRailOnScroll が gmap.panTo で地図を動かします。
+            その動きでも idle は出ます。idle だけで入れ替えると
+            「カードを送る → 地図が動く → カードが入れ替わる → 左端へ戻る → 送られたことになる」
+            が ぐるぐる 続いて止まりません。
+            ⇒ dragend と zoom_changed は【お客さまが指で動かしたときだけ】出ます
+              （panTo では出ません）。そこで印を立て、idle のときに印が立っていれば入れ替えます。
+         ★なぜ idle まで待つか＝dragend は指を離した瞬間に出ますが、
+            地図はそのあとも滑って止まります。idle は本当に止まったときに出るので、
+            真ん中の場所が決まってから数えられます。 */
+      gmap.addListener("idle",function(){
+        nearDrawPins();
+        if(!nearUserMoved) return;        // ★自分で動かした分は、ここで止まります
+        nearUserMoved=false;
+        nearAgainApply_(true);
+      });
+      gmap.addListener("dragend",function(){ nearUserMoved=true; });
+      gmap.addListener("zoom_changed",function(){ nearUserMoved=true; });
       $("nearMapNote").classList.add("hidden");
       $("nearMap").classList.remove("hidden");
       $("nearHereBtn").classList.remove("hidden");
@@ -2077,8 +2511,11 @@
   }
   // 自分の青い点
   function nearSetMe(){
-    if(!gmap||!nearOrigin) return;
-    var p={lat:nearOrigin[0],lng:nearOrigin[1]};
+    /* ☕ ★2026-12-07（乙）青い丸は【いる場所】です。地図を動かしても動きません。
+     *  🛑 前は nearOrigin を見ていたので、地図を動かすと青い丸が地図の真ん中へ移っていました。 */
+    var mp = nearMeOrigin || nearOrigin;
+    if(!gmap||!mp) return;
+    var p={lat:mp[0],lng:mp[1]};
     if(!gmapMe){
       gmapMe=new google.maps.Marker({map:gmap,position:p,zIndex:999,
         icon:{path:google.maps.SymbolPath.CIRCLE,scale:7,fillColor:"#1a73e8",fillOpacity:1,
@@ -2086,7 +2523,7 @@
     } else { gmapMe.setPosition(p); }
   }
   // ★条件6＝いま見えている範囲のお店だけ描く。まとめる仕掛けは作っていません。
-  //   ★色は日本地図と同じ決まりです（参加しているお店＝赤い丸／まだ登録されていないお店＝白い丸・赤い枠線）。
+  //   ★色は日本地図と同じ決まりです（参加しているお店＝緑の丸／まだ登録されていないお店＝白い丸・緑の枠線）。
   // 🗺 ★2026-10-28 地図の印（審査会 条件10〜13）
   //   参加しているお店 … ロゴの印（読めたときだけ）
   //   未参加のお店     … いままでの印（白丸）
@@ -2095,6 +2532,12 @@
   //     これから参加するお店も、ロゴが後から届きます。
   //   ★丸く切り抜く加工はできません＝画像の置き場所が、加工の許可（CORS）を出していないためです
   //     （2026-10-28 に実物で確認）。ロゴは四角のまま、大きさと形で見分けます（条件12）。
+  // ★2026-11-18 印の色は【緑 #2B5D4F】です（2026-11-17 オーナーさまご判定）。
+  //   ★2026-10-28 までは --accent のオレンジ #c96f3f でした（2026-11-18 に --accent 自体も緑になりました）。
+  //   ★緑は太い大きな道 #8E8E8E の上では 2.30 しか無く、目安の 3.0 に届きません。
+  //     そのため【白いふち】で分けています（白 ↔ 太い道 = 3.28／白 ↔ 緑 = 7.55）。
+  //     ★白いふちを外さないでください。外すと太い道の上で丸が見えなくなります。
+  //   ★ボタンや文字の --accent（オレンジ）は、ここでは変えていません。
   function nearPinPending(sel){
     return {path:google.maps.SymbolPath.CIRCLE, scale: sel?9:6.5,
             fillColor:"#ffffff", fillOpacity:1,
@@ -2103,7 +2546,7 @@
   function nearPinJoined(sel){
     return {path:google.maps.SymbolPath.CIRCLE, scale: sel?9.5:7,
             fillColor:"#2B5D4F", fillOpacity:1,
-            strokeColor:"#ffffff", strokeWeight: sel?3.5:3};
+            strokeColor:"#ffffff", strokeWeight: sel?3:2};
   }
   // ★2026-10-28 選ばれたお店の下に敷く【色の輪】。
   //   ★大きさだけだと変化が分かりにくい、というオーナーさまのご指摘を受けて足しました。
@@ -2183,6 +2626,7 @@
       function(p){
         nearWaitHome=false;
         nearOrigin=[p.coords.latitude,p.coords.longitude]; nearOriginKind="gps";
+        nearMeOrigin=[p.coords.latitude,p.coords.longitude]; nearMeKind="gps";  // ★距離の元（ここから先 変わりません）
         nearMsgSet("");
         $("nearMapBox").classList.remove("hidden");
         nearRender();
@@ -2199,6 +2643,7 @@
     if(USER_CTX && USER_CTX.home){
       nearWaitHome=false;
       nearOrigin=[USER_CTX.home[0],USER_CTX.home[1]]; nearOriginKind="home";
+      nearMeOrigin=[USER_CTX.home[0],USER_CTX.home[1]]; nearMeKind="home";    // ★距離の元（ここから先 変わりません）
       nearMsgSet('<div class="nm-t">お住まいの近くを出しています</div>'
         +'<div class="nm-s">いまいる場所が分からなかったので、登録していただいたお住まいからの距離で出しています。'
         +'スマホの位置情報を許していただくと、いまいる場所から出せます。</div>');
@@ -2217,6 +2662,7 @@
     // いまいる場所もお住まいも無い＝日本地図へご案内する
     nearWaitHome=false;
     nearOrigin=null; nearOriginKind="";
+    nearMeOrigin=null; nearMeKind="";
     nearMsgSet('<div class="nm-t">いまいる場所が分かりませんでした</div>'
       +'<div class="nm-s">スマホの位置情報を許していただくと、近くのロースターを出せます。<br>'
       +'お住まいを登録していただいた方は、お住まいからの距離でも出せます。</div>'
@@ -2233,10 +2679,55 @@
     if(nearWaitHome) nearFallbackHome();
   }
 
+  /* 🗺 ★【2026-12-07】地図の「見えている所」の真ん中を返します。
+   *  🛑 gmap.getCenter() は【地図の四角】の真ん中です。下は横に送るカードが、
+   *     上はしぼり込みの印が覆っているので、お客さまが見ている真ん中とは ずれます
+   *     （2026-12-07 本番の地図で実測＝52px ＝ 約807m。いちばん前に出るお店が
+   *      5か所のうち4か所で変わっていました）。
+   *  ★決め打ちの数字は書きません。そのとき画面に出ているものの位置を、その場で測ります
+   *    ＝しぼり込みの印やカードが出ていないとき・一覧に切り替えたときも、そのまま正しく働きます。
+   *  ★測れないとき（地図の大きさが0・getProjection がまだ）は、いままでどおり getCenter() を返します。 */
+  function nearViewCenter_(){
+    var c = gmap.getCenter();
+    try{
+      var map=$("nearMap"); if(!map) return c;
+      var rm=map.getBoundingClientRect();
+      if(!rm.height || !rm.width) return c;
+      var top=rm.top, bottom=rm.bottom;
+      var fr=document.querySelector("#nearView .frow");
+      if(fr){ var rf=fr.getBoundingClientRect();
+        if(rf.height && rf.bottom>top && rf.bottom<bottom) top=rf.bottom; }
+      var rail=$("nearRail");
+      if(rail && !rail.classList.contains("hidden")){
+        var rr=rail.getBoundingClientRect();
+        if(rr.height && rr.top>top && rr.top<bottom) bottom=rr.top;
+      }
+      var dy = (top+bottom)/2 - (rm.top+rm.height/2);   // 画面の下へ ずれている量（px）
+      if(!dy) return c;
+      var proj=gmap.getProjection(); if(!proj) return c;
+      var sc=Math.pow(2, gmap.getZoom());
+      var p=proj.fromLatLngToPoint(c);
+      var q=proj.fromPointToLatLng(new google.maps.Point(p.x, p.y + dy/sc));
+      return q || c;
+    }catch(e){ return c; }
+  }
+
   // 「この場所で再検索」＝地図を動かした先から数え直す
-  function nearAgainClick(){
+  /* 🗺 ★【2026-12-07 直し】前は keepSel＝true のとき、前に選んでいたお店が
+   *    入れ替えたあとの並びにも残っていれば、そのお店の所までカードを送り戻していました。
+   *  🛑 それだと、地図を動かしても【前に見ていたお店のカードが前面に出たまま】になり、
+   *    さらに nearRailScrollTo → nearRailOnScroll → gmap.panTo と伝わって
+   *    【お客さまが地図を置いた場所から、地図まで前のお店の方へ戻って】いました。
+   *    ⇒ 送り戻すのをやめました。地図を動かしたら、いつも左端から出します
+   *      ＝動かした先にいちばん近いお店が前面に出ます。
+   *  ★keepCenter＝true（指で地図を動かしたとき）は、左端へ戻したことで
+   *    地図が動かないようにします。やり方＝先に nearSelIdx を左端のお店にしておくと、
+   *    150ms あとの nearRailOnScroll が「同じお店だ」と見て、そこで止まります
+   *    （gmap.panTo まで進みません）。お客さまが置いた場所のままになります。
+   *  ★keepCenter＝false（「この場所で再検索」のボタン）は、いままでと1文字も変えていません。 */
+  function nearAgainApply_(keepCenter){
     if(!gmap) return;
-    var c=gmap.getCenter();
+    var c=nearViewCenter_();   // ★2026-12-07 地図の四角の真ん中ではなく、見えている所の真ん中
     nearOrigin=[c.lat(),c.lng()]; nearOriginKind="center";
     $("nearAgain").classList.add("hidden");
     nearMsgSet('<div class="nm-t">この場所のまわりを出しています</div>');
@@ -2247,8 +2738,11 @@
     nearSelIdx=null;
     nearRender();
     var rail=$("nearRail");
-    if(rail && !rail.classList.contains("hidden")) rail.scrollLeft=0;
+    if(!rail || rail.classList.contains("hidden")) return;
+    rail.scrollLeft=0;
+    if(keepCenter && nearCards.length){ nearSelIdx=nearCards[0].idx; nearDrawPins(); }
   }
+  function nearAgainClick(){ nearAgainApply_(false); }
 
   function nearChipSync(){
     $("nearAll").classList.toggle("on",!nearOnlyJoined);
@@ -2283,16 +2777,324 @@
       nearRailOn=!nearRailOn;
       // ★縦並びのときは地図をいつもの高さに戻します（地図の上にカードが無くなるため）
       document.body.classList.toggle("listmode", !nearRailOn);
+      // ☕ ★2026-12-03 みんなの一杯：お店のカードが縦並びになったときだけ読みに行きます
+      if(!nearRailOn){ rdBindOnce(); rdLoad(); }
       nearRenderRail();
       if(gmap&&window.google&&google.maps&&google.maps.event) google.maps.event.trigger(gmap,"resize");
       nearDrawPins();
     };
     $("nearList").addEventListener("click",function(e){
+      /* ☕ ★2026-12-15 その場でチェックインする。カードは innerHTML で作り直されるので、
+       *  1つ1つに onclick を付けず、ここで受けています。 */
+      var gb=e.target.closest(".nc-gci");
+      if(gb){ e.stopPropagation(); ncGciGo_(gb); return; }
       var a=e.target.closest(".nb2");
       if(a){ var id=a.getAttribute("data-id"); if(id) logOutbound(id,"google_map"); return; }   // 「ここへの経路」はそのまま開く
       var c=e.target.closest(".ncard"); if(!c) return;
       var i=+c.getAttribute("data-i");
       if(i>=0 && SHOPS[i]) openSheet(i);   // ★いまの画面のお店のカードを開く
+    });
+  }
+
+  /* ☕ ★★【2026-12-03 みんなの一杯（第1弾・B）】
+   *  ★受け口＝GASの shop_recent_diaries（★2026-12-07 に recent_diary から替えました）。
+   *  ★1回のお返事に、お店ごとの1件（byShop）と、新しい順12件（recent）の両方が入っています。
+   *  ★返ってくるのは 日付・お名前（ニックネーム）・お店の番号・お店の名前・
+   *    飲みもの・生産国・精製方法・メモ・写真 だけです。
+   *    ★ユーザーIDを送っていませんし、受け取っていません。
+   *  ★「自分だけが見る」と「消された」記録を外すのは GAS 側です
+   *    （drink_log.js handleRecentDiary_ の diaryIsPublic_）。★画面側では決めていません。
+   *  ★並びも GAS 側で新しい順にしてから返しています。
+   *  ★読みに行くのは、お客さまが「一覧で見る」に切り替えたときだけ、1回だけです。
+   *    ★なぜ＝この画面を開いた全部の方が読みに行くと、スプレッドシートを
+   *      1分間に読める回数を使ってしまいます。 */
+  var rdDone = false;
+  /* ☕ ★【2026-12-05 ご決定】読みに行って失敗したら、自動で1回だけやり直します。
+   *  ★形は ご登録の画面（register/index.html の jcjRetryOnce・377行）と同じ考え方です
+   *    ＝お返事が無い／ok でないときと、通信が切れたときに、すぐ1回だけ 行き直す。
+   *  ★やり直しているあいだ、文は「みんなの一杯を読み込んでいます…」のまま出し続けます。
+   *  ★2回目も だめなときは、文も枠も出しません（2026-12-04 までと同じ、何も出ない形）。
+   *  ★お客さまの画面に出る文は、1文字も足していません。
+   *  ★3回目には行きません。 */
+  /* ★やり直しは【1本につき1回だけ】です（rdFetch の tried でおぼえています）。
+   *  ★2026-12-07 に、お店が入れ替わったとき もう1本 聞く形にしたので、
+   *    画面ぜんぶで1回ではなく、1本ごとに1回 やり直す形に替えました。 */
+  /* ☕ ★2026-12-07 CONFIG recent_diary_on ＝ 出す／出さない の切り替えです。
+   *  ★off だとお返事に off:true が入って返ります。そのときは枠も文字も出さず、
+   *    ★そのあと RD_OFF_SEC 秒のあいだ、この端末からは もう聞きに行きません
+   *    （聞きに行かないので、スプレッドシートの日記の表も読みに行きません）。
+   *  ★おぼえる場所は sessionStorage（この端末のこの画面ぶんだけ）。
+   *    使えない端末では try の中で黙って見送り＝いままでと同じ動きになります。
+   *  ★おぼえる名前は guide.html と同じ「jcj_rd_off_until」です＝どちらの画面で
+   *    off と分かっても、もう一方も聞きに行かなくなります。 */
+  var RD_OFF_KEY = "jcj_rd_off_until";
+  var RD_OFF_SEC = 300;
+  function rdOffRemember_(){
+    try{ sessionStorage.setItem(RD_OFF_KEY, String(Date.now() + RD_OFF_SEC*1000)); }catch(eO){ }
+  }
+  function rdOffRecently_(){
+    try{ return Number(sessionStorage.getItem(RD_OFF_KEY)||0) > Date.now(); }catch(eO){ return false; }
+  }
+  function rdThumb(u){
+    if(!u) return u;
+    var m = u.match(/lh3\.googleusercontent\.com\/d\/([^=?/]+)/) || u.match(/[?&]id=([^&]+)/) || u.match(/\/d\/([^/?]+)/);
+    if(m && m[1]) return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
+    return u;
+  }
+  /* ☕ ★【2026-12-07 お店のカードに出す「最近の一杯」】
+   *  ★受け口＝shop_recent_diaries。★読みに行くのは この画面で1回だけ（rdDone）で、
+   *    お店のカードの分（byShop）と みんなの一杯の12件（recent）を同じお返事から出します。
+   *  ★出すのは 公開・消していない日記だけ＝GAS側が決めています。画面側では決めていません。
+   *  ★おうちの一杯（店舗IDが空）は byShop に入りません＝お店のカードには出ません。
+   *  ★ランキング・人気順は作っていません（新しい順と、写真つきを前に、の2つだけ）。 */
+  var rdByShop = null;      // 店舗ID → そのお店で出す1件。まだ読んでいないあいだは null
+  /* ☕ ★2026-12-07（本部ご判断）お店のカードが入れ替わったときだけ、もう1回 聞きに行きます。
+   *  ★一度 聞いたお店の番号は【二度 聞きません】＝お返事をおぼえておいて、入れ替わった先でも使います。
+   *  ★だから、同じ絞り込みを行き来されても 本数は増えません。
+   *  ★お返事が空だったお店も「聞いた」ことにします（毎回 聞き直さないため）。 */
+  var rdAsked      = {};      // 聞いたお店の番号
+  var rdBoxPainted = false;   // みんなの一杯の枠を組み立てたか（枠は1回だけ組み立てます）
+  var rdTimer      = null;    // 入れ替わりが落ち着くのを待つあいだ
+  var RD_WAIT_MS   = 500;     // ★文字を打っている途中で何度も聞きに行かないための待ち時間
+  /* ☕ ★2026-12-07（本部ご判断）1回の呼びかけで、受け口はスプレッドシートを4回 読みます。
+   *  ★2回目から先は みんなの一杯の12件が要らないので `&recent=0` を付けます
+   *    ⇒ 受け口はお名前の表を1行も読まず、読みに行く回数が 4回 ⇒ 2回 になります。
+   *  ★そのうえで、1回 画面を開くあいだに聞きに行くのは【8回まで】にします
+   *    ⇒ いちばん多く絞り込まれても 4＋2×7＝18回 で止まります。
+   *  ★8回を使い切ったあとは、新しく出てきたお店に一杯の1行を出しません
+   *    （カードはふだんどおり出ます。「もう聞けません」のような文字は1文字も出しません）。
+   *  ★画面を閉じて開き直したら、また8回からです。
+   *  ★やり直しも1回に数えます（やり直しもスプレッドシートを読むためです）。 */
+  var RD_BOX_N     = 12;      // みんなの一杯の枠に出す件数
+  var RD_MAX_CALLS = 8;       // 1回 画面を開くあいだに聞きに行く回数の上限
+  var rdCalls      = 0;       // 聞きに行った回数（やり直しも数えます）
+  var rdGotRecent  = false;   // みんなの一杯の12件を もう受け取ったか
+  /* ☕ ★2026-12-07 受け口 shop_recent_diaries へ送るお店の番号は【いま画面に並んでいるカードの分だけ】。
+   *  ★受け口の上限は40です（お店のカードも40枚までなので、ふだんは全部 入ります）。
+   *  ★655軒ぜんぶは送りません。 */
+  var RD_IDS_MAX = 40;
+  /* ★いま画面に並んでいるカードのうち、【まだ聞いていない】お店の番号だけを集めます（最大40）。
+   *  ★すでに持っている分は混ぜません。0軒のときは空で返す＝1本も聞きに行きません。 */
+  function rdNewShopIds_(){
+    var out = [];
+    try{
+      if(typeof nearCards === "undefined" || !nearCards.length) return out;
+      for(var i=0; i<nearCards.length && out.length<RD_IDS_MAX; i++){
+        var id = String(nearCards[i].id||"").trim();
+        if(id && !rdAsked[id]) out.push(id);
+      }
+    }catch(eI){ }
+    return out;
+  }
+  /* ★何日前か。★ms（日時の数字）が在ればそれで数えます。無い・読めないときは "" を返します。 */
+  function rdDaysFromMs_(ms){
+    var n = Number(ms);
+    if(!(n > 0)) return "";
+    var a = new Date(n), b = new Date();
+    var d = Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate()).getTime()
+                      - new Date(a.getFullYear(),a.getMonth(),a.getDate()).getTime())/86400000);
+    if(!(d>0)) return "今日";
+    if(d===1)  return "昨日";
+    return d + "日前";
+  }
+  /* ★ms が無いときの数え方。★受け口が返す日付（2026/12/06 の形）から数えます。
+   *  ★きょうの0時を基準に数えます（時刻のずれで「1日前」と出ないようにするため）。
+   *  ★日付が読めないときは "" を返す＝「○日前」を出しません。 */
+  function rdDaysFromDate_(ds){
+    var m = String(ds||"").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if(!m) return "";
+    var a = new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
+    var b = new Date();
+    var d = Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate()).getTime() - a.getTime())/86400000);
+    if(!(d>0)) return "今日";
+    if(d===1)  return "昨日";
+    return d + "日前";
+  }
+  /* ★お店のカードに出す1行。★size＝"rail"（横に送るカード）／"list"（一覧のカード）。
+   *  ★日記が無いお店は "" を返す＝行ごと出しません。 */
+  function rdShopHTML(shopId, size){
+    if(!rdByShop) return "";                 // ★まだ読んでいない＝何も出しません
+    var x = rdByShop[String(shopId||"").trim()];
+    if(!x) return "";                        // ★このお店の日記は無い＝何も出しません
+    var what = String(x.drink||"").trim();
+    var ph   = String(x.photo||"").trim();
+    /* ★ms が在ればそれで数え、無いときは date から数えます（受け口が先に上がらないこともあるため）。 */
+    var day  = rdDaysFromMs_(x.ms) || rdDaysFromDate_(x.date);
+    if(!what && !ph) return "";              // ★出す中身が無いときも 出しません
+    var cls  = (size==="rail") ? "r-dy" : "nc-dy";
+    var im   = ph ? ('<img src="'+esc(rdThumb(ph))+'" alt="" loading="lazy" onerror="this.remove()">') : "";
+    var tx   = "";
+    if(what && day)      tx = esc(what)+'<em>・'+esc(day)+'</em>';
+    else if(what)        tx = esc(what);
+    else if(day)         tx = '<em>'+esc(day)+'</em>';
+    else return "";                          // ★飲みものも日付も無いときは出しません
+    /* ☕ ★2026-12-07（オーナーさま決定＝案C）うすい色の枠で囲んで、上に見出しを出します。
+     *  ★見出しの文字は、画面の下に もう在る「みんなの一杯」と同じ言葉です（新しい文字は作っていません）。 */
+    var row = '<div class="'+cls+'">'+im+'<span>'+tx+'</span></div>';
+    if(size==="rail") return '<div class="r-dybox"><div class="r-dyh">みんなの一杯</div>'+row+'</div>';
+    return '<div class="nc-dybox"><div class="nc-dyh">みんなの一杯</div>'+row+'</div>';
+  }
+  /* ★お返事が返ったら、お店のカードを もう一度 組み立て直します（カードは先に出ているため）。
+   *  ★横に送るカードは、見ていた所へ戻します。 */
+  function rdPaintCards_(){
+    try{
+      if(typeof nearCards === "undefined" || !nearCards.length) return;
+      if(typeof nearRenderRail === "function") nearRenderRail();
+      if(typeof nearRenderList === "function") nearRenderList();
+      if(nearSelIdx != null && typeof nearRailScrollTo === "function") nearRailScrollTo(nearSelIdx);
+    }catch(eP){ /* ★組み立て直せなくても、カードは先に出ている分がそのまま残ります */ }
+  }
+  /* ☕ ★2026-12-07（本部ご判断）お店のカードが出たとき・入れ替わったときに、ここへ来ます。
+   *  ★まだ聞いていないお店が0軒なら、1本も聞きに行きません。
+   *  ★止めてある（on:false）と分かっているあいだも、1本も聞きに行きません。
+   *  ★2回目から先は、入れ替わりが落ち着くのを 0.5秒 待ってから1回だけ聞きます
+   *    （文字を打っている途中で何度も聞きに行かないため）。
+   *  ★1回目（画面を開いたとき）は待ちません＝いままでと同じ速さで出します。 */
+  function rdLoad(){
+    if(rdOffRecently_()) return;
+    if(rdCalls >= RD_MAX_CALLS) return;      // ★8回 使い切りました＝もう聞きに行きません
+    if(!rdNewShopIds_().length) return;
+    if(!rdDone){ rdGo_(); return; }
+    if(rdTimer) clearTimeout(rdTimer);
+    rdTimer = setTimeout(function(){ rdTimer = null; rdGo_(); }, RD_WAIT_MS);
+  }
+  function rdGo_(){
+    if(rdOffRecently_()) return;
+    if(rdCalls >= RD_MAX_CALLS) return;      // ★8回 使い切りました
+    var ids = rdNewShopIds_();
+    if(!ids.length) return;
+    var box=$("rdBox"), list=$("rdList"), wait=$("rdWait");
+    if(!box || !list) return;
+    /* ★送る前に「聞いた」ことにします。★こうしないと、同じお店を何度も聞きに行きます。
+     *  ★読めなかったお店は聞き直しません（そのカードには何も出ません）。 */
+    for(var i=0;i<ids.length;i++){ rdAsked[ids[i]] = 1; }
+    if(!rdDone){
+      rdDone = true;
+      // ☕ ★2026-12-04 読みに行っているあいだ、回る印と文を出します（1回目だけ）
+      if(wait) wait.classList.remove("hidden");
+    }
+    rdFetch(box, list, wait, ids, false);
+  }
+  /* ☕ ★2026-12-05 読みに行く所だけを分けました（やり直しで もう一度 ここへ来ます）。
+   *  ★中でしていることは 2026-12-04 までと1つも変えていません。 */
+  function rdFetch(box, list, wait, ids, tried){
+    /* ★2026-12-07 受け口を shop_recent_diaries 1本にしました。
+     *  ★1回のお返事に、お店ごとの1件（byShop）と、新しい順12件（recent）の両方が入っています。
+     *  ★送るのは、いま画面に並んでいるカードのお店の番号だけ（最大40）です。
+     *  ★みんなの一杯の12件を もう受け取っていれば `&recent=0` を付けます
+     *    ⇒ 受け口がお名前の表を読まなくなり、読みに行く回数が 4回 ⇒ 2回 になります。 */
+    if(rdCalls >= RD_MAX_CALLS){ if(wait) wait.classList.add("hidden"); return; }
+    rdCalls++;
+    var rdQ = rdGotRecent ? "&recent=0" : ("&limit=" + RD_BOX_N);
+    /* ☕ ★2026-12-25 &uid= を足しました＝「この方が すでに押したか」を出すためです。
+     *  🛑 返事には利用者IDは1文字も入りません（誰が書いたかは出さない決まりのままです）。
+     *  ★この画面は すでにLINEのご本人を知っています（882行目の USER_ID に、
+     *    3226行目で入れています） ⇒ 新しく外へ出る所は1つも増えません。
+     *  ★空のとき（LINEの外のブラウザで開かれたとき）は、&uid= を1文字も付けません
+     *    ⇒ 件数だけ出て、押せません。 */
+    var rdUid = "";                                                      // ★足した行
+    try { rdUid = String(USER_ID || ""); } catch (eU) { rdUid = ""; }    // ★足した行
+    fetch(GAS_URL+"?action=shop_recent_diaries&shopIds="+encodeURIComponent(ids.join(","))+rdQ
+          +(rdUid ? "&uid="+encodeURIComponent(rdUid) : "")+"&_="+Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      /* ★失敗＝お返事が無い／ok でない。このときだけ、自動で1回だけ やり直します。
+       *  ★文はそのまま出し続けます（消しません）。 */
+      if(!j || !j.ok){
+        if(!tried){ return rdFetch(box, list, wait, ids, true); }
+        if(wait) wait.classList.add("hidden");   // ★2回目も だめ＝何も出しません
+        return;
+      }
+      /* ☕ ★2026-12-07 止めてある（CONFIG recent_diary_on ＝ off）ときです。
+       *  ★受け口が on:false を返します。枠も文字も出しません。
+       *  ★やり直しもしません（失敗ではありません）。 */
+      if(j.on === false){
+        rdOffRemember_();
+        if(wait) wait.classList.add("hidden");
+        return;
+      }
+      if(wait) wait.classList.add("hidden");   // ★お返事が返ったので、読み込みの文は消します
+      /* ★ちゃんと返った＝みんなの一杯の12件は もらいました。
+       *  ★2回目から先は `&recent=0` を付けて、お名前の表を読まずに済ませます。 */
+      rdGotRecent = true;
+      /* ☕ ★2026-12-07 お店のカードに出す分は、受け口が お店ごとに1件だけ選んで返してくれます。
+       *  ★選び方＝写真が在る分の中でいちばん新しい／1件も無ければ いちばん新しい分。
+       *  ★公開の日記が1件も無いお店は byShop に入っていません＝そのカードには何も出しません。 */
+      /* ★入れ替わった先でも使えるように、お返事を【足し込みます】（前の分は消しません）。 */
+      if(!rdByShop) rdByShop = {};
+      var bs = j.byShop || {};
+      for(var bk in bs){ if(Object.prototype.hasOwnProperty.call(bs,bk)) rdByShop[bk] = bs[bk]; }
+      rdPaintCards_();
+      /* ★みんなの一杯の枠は【1回だけ】組み立てます（2回目から先は、見ていた所が動かないように触りません）。
+       *  ★2回目から先は recent が空で返ってきますが、**枠には1文字も触りません**
+       *    ＝1回目にもらった12件がそのまま残ります。 */
+      if(rdBoxPainted) return;
+      var rdEnt = j.recent || [];
+      if(!rdEnt.length) return;                     // ★１件もなければ 枠ごと出しません（0件は失敗ではありません）
+      /* ★★【2026-12-03】押せるのは【いまの画面に在るお店】だけにします。
+       *  ★なぜ＝いまの画面に無いお店の番号を押すと、webのお店のページ自体が無くて
+       *    「ページがありません」に突き当たる恐れがあるためです。
+       *  ★いまの画面に無いお店の一杯は、出しますが押せません（「このお店を見る」も出しません）。*/
+      var inShops = {};
+      for (var k=0; k<SHOPS.length; k++){ inShops[String(SHOPS[k].id||"")] = k; }
+      /* ★みんなの一杯の枠に出すのは、いままでどおり先頭12件だけです。
+       *  ★受け口が返す recent は、いままでの recent_diary&limit=12 と同じ形です。 */
+      /* ☕ ★★2026-12-25 足しました＝いいねの件数と、押した印。
+       *  ★読みに行く先は1本も増やしていません（shop_recent_diaries のお返事の中に在ります）。 */
+      try {                                                              // ★足した行
+        if (window.JCJLike) { JCJLike.setState(j); JCJLike.setUser(rdUid); }  // ★足した行
+      } catch (eLk1) {}                                                  // ★足した行
+      var html = rdEnt.slice(0,12).map(function(x){
+        var sid  = String(x.shopId||"").trim();
+        if (sid && !(sid in inShops)) sid = "";          // ★行き先が無い分は押せなくします
+        var shop = String(x.shopName||"").trim();
+        var tg = "";
+        if(x.drink)   tg += '<span>'+esc(x.drink)+'</span>';
+        if(x.country) tg += '<span>'+esc(x.country)+'</span>';
+        if(x.process) tg += '<span>'+esc(x.process)+'</span>';
+        return '<div class="rditem'+(sid?'':' rd-flat')+'" data-shop="'+esc(sid)+'">'
+          + '<div class="rd-top"><span class="rd-d">'+esc(x.date||"")+'</span>'
+          +   (x.name ? '<span class="rd-who">'+esc(x.name)+'</span>' : '')
+          + '</div>'
+          + '<div class="rd-sh">'+(sid ? esc(shop) : (String(x.shopId||"").trim() ? esc(shop) : "おうちの一杯"))+'</div>'
+          + (tg ? '<div class="rd-tg">'+tg+'</div>' : '')
+          + (x.memo ? '<div class="rd-m">'+esc(x.memo)+'</div>' : '')
+          + (x.photo ? '<img class="rd-ph" loading="lazy" alt="" src="'+esc(rdThumb(x.photo))+'" onerror="this.remove()">' : '')
+          /* ☕ ★2026-12-25 足しました＝この一杯の いいね。
+           *  ★0件のときは1文字も出しません（オーナーさまご決定）。 */
+          + (window.JCJLike ? JCJLike.html(x) : "")                      // ★足した行
+          + (sid ? '<div class="rd-go">このお店を見る ›</div>' : '')
+          + '</div>';
+      }).join("");
+      list.innerHTML = html;
+      /* ☕ ★2026-12-25 足しました＝置いたあとに、押したときの動きを付けます。
+       *  🛑 この画面の日記の札は【押すとお店のページが開きます】。
+       *    ⇒ いいねを押したときに お店のページが開かないよう、
+       *      jcj_like.js の中で止めてあります（画面の側で足すことは在りません）。 */
+      try { if (window.JCJLike) JCJLike.bind(list); } catch (eLk2) {}     // ★足した行
+      rdBoxPainted = true;                          // ★枠は組み立てました（2回目から先は触りません）
+      box.classList.remove("hidden");
+    })
+    .catch(function(){
+      /* ★通信が切れたときも、自動で1回だけ やり直します（ご登録の画面と同じ考え方）。 */
+      if(!tried){ return rdFetch(box, list, wait, ids, true); }
+      if(wait) wait.classList.add("hidden");   // ★読めなかったときも、読み込みの文は消します
+      /* ★読めなくても、この画面の他の所は普通に出ます */
+    });
+  }
+  /* ★押したときの行き先＝そのお店のページ。
+   *  ★お店のカードを押したときと【同じ openSheet】を開きます。
+   *  ★押せるのは、いまの画面にあるお店だけです（上の rdLoad で決めています）。
+   *  ★おうちの一杯と、いまの画面に無いお店の一杯は、行き先が無いので動きません。 */
+  function rdBindOnce(){
+    var list=$("rdList");
+    if(!list || list._rdBound) return;
+    list._rdBound = true;
+    list.addEventListener("click", function(e){
+      var c=e.target.closest(".rditem"); if(!c) return;
+      var sid=String(c.getAttribute("data-shop")||"").trim();
+      if(!sid) return;
+      for(var k=0;k<SHOPS.length;k++){ if(String(SHOPS[k].id||"")===sid){ openSheet(k); return; } }
     });
   }
 
@@ -2307,14 +3109,40 @@
   /* ===== ここまで「近くを探す」 ===== */
 
   function refresh(){
-    // 🆕 2026-09-24（⑧）★お店の数は【お店】を数える。点を数えない。
-    //   ★座標が無い11軒は点を出さなくなったので、点を数えると「全331店」と出て、
-    //     一覧の342枚と食い違います（2026-09-24 気づいて直した）。
-    var n=SHOPS.filter(shopOK).length;
-    pinEls.forEach(function(c){var s=SHOPS[+c.dataset.i];c.classList.toggle("dim",!shopOK(s));c.setAttribute("r",pinR(c));});
-    [].forEach.call(svg.querySelectorAll(".prefecture"),function(g){var code=+g.getAttribute("data-code");g.classList.toggle("dim",curArea!=="全国"&&CODE2AREA[code]!==curArea);});
+    var n=0;
+    pinEls.forEach(function(c){var s=SHOPS[+c.dataset.i];var ok=shopOK(s);c.classList.toggle("dim",!ok);c.setAttribute("r",pinR(c));if(ok)n++;});
+    [].forEach.call(svg.querySelectorAll(".prefecture,.lake"),function(g){var code=+g.getAttribute("data-code");g.classList.toggle("dim",curArea!=="全国"&&CODE2AREA[code]!==curArea);});
     var pc={};SHOPS.filter(shopOK).forEach(function(s){if(s.code)pc[s.code]=1;});
-    $("count").textContent="全"+n+"店・"+Object.keys(pc).length+"県";
+    // ☕ ★2026-12-04 絞っているときは「全」を外します（「全58店」は本当のことではないため）。
+    var on=anyFilterOn();
+    $("count").textContent=(on?"":"全")+n+"店・"+Object.keys(pc).length+"県";
+    /* ☕ ★2026-12-04 押した指のすぐ下に、いま何店になったかを出します。
+       🛑★ここに出る文は、2026-12-04 にオーナーさまが確定されたものです。1文字も変えないこと。 */
+    var hl=$("hitLine");
+    if(hl){
+      if(!on){ hl.innerHTML=""; hl.classList.remove("show"); }
+      else {
+        var h="";
+        if(n===0){
+          h='<b>0店</b>';
+          /* 🛑★文字でもボタンでも0店のときは【文字の方】を出します。
+             理由＝お客さまが最後に触ったのは打ち込む枠だからです。 */
+          h += QWORDS.length
+            ? '<span class="z">この言葉では、まだ見つかりません。お店の名前・駅の名前・住所で探せます。</span>'
+            : '<span class="z">この絞り込みでは、まだ見つかりません。ひとつ外すか、エリアを広げてみてください。</span>';
+        } else {
+          h='<b>'+n+'店</b> が見つかりました';
+        }
+        /* ☕ ★テイクアウトか焼き菓子が押されているときだけ、出ていないお店の理由を添えます。
+           ★エリアだけ・市区町村だけ・文字だけのときは出しません（573軒が消える理由がないため）。
+           ★理由＝まだ参加していないお店573軒は、この2つの欄が台帳に1マスも入っていません。
+           ★0店のときも出しません。この文は「58店 が見つかりました」の数字の下に添えるもので、
+             0店のときはその数字そのものが出ないためです。 */
+        if(n>0 && (curTakeout||curSweets)) h+='<span class="z">まだ伺えていないお店は出ていません</span>';
+        hl.innerHTML=h;
+        hl.classList.add("show");
+      }
+    }
     $("callout").classList.remove("show");
     if($("listView").classList.contains("show"))renderList();
   }
@@ -2326,26 +3154,69 @@
     photoInto($("nPhoto"),t.photo);
     $("nPhoto").parentElement.style.display = t.photo ? "" : "none";  // 画像が無い時は左の四角ごと消す
     $("nName").textContent=t.name;
-    var _i=SHOPS.findIndex(function(s){return s.id===t.shopId||s.id===t.id;});
-    var _mi=(_i>=0)?mileInfo(SHOPS[_i]):null;
-    var _km=(t.distanceKm!=null)?t.distanceKm:(_mi?_mi.km:null);
-    $("nMeta").textContent=(t.pref||"")+(_km!=null?" ／ 約 "+_km+"km":"");
-    // 選んだ理由を出す（サーバがreasonを返せばそれを、無ければ既定。将来：一番近い/しばらく行っていない保存店/おすすめ 等を出し分け）
-    $("nSay").textContent=isDemo?"おすすめのお店":(t.reason||"保存したまま、まだ行けていないお店");
-    // 「見る」＝お店のカード（店詳細）を開く。SHOPSに無い時だけ地図にフォールバック。
-    $("nGo").onclick=function(){ if(_i>=0){ openSheet(_i); } else if(t.mapUrl){ logOutbound(t.shopId||t.id,"google_map"); window.open(t.mapUrl,"_blank"); } };
+    $("nMeta").textContent=(t.pref||"")+(t.distanceKm!=null?" ／ 約 "+t.distanceKm+"km":"");
+    $("nSay").textContent=isDemo?"（LINEで開くと、あなたの保存店が入ります）":"保存したお店、次はここが近いです";
+    $("nGo").onclick=function(){ if(t.mapUrl){ logOutbound(t.shopId||t.id,"google_map"); window.open(t.mapUrl,"_blank");} else {var i=SHOPS.findIndex(function(s){return s.id===t.shopId||s.id===t.id;});if(i>=0)openSheet(i);} };
     $("nudge").classList.remove("hidden");
+  }
+
+  // 🔵 2026-10-12：URLの後ろを読んで、その県・そのエリアを最初から開く。
+  //   ?pref=<1〜47>（都道府県の番号。北海道1〜沖縄47）／ ?area=<英字の合言葉>
+  //   LINEのリンク経由では ?liff.state=%3Fpref%3D25 の形で届くので、そこからも探す。
+  //   当てはまる値が無いとき・知らない値のときは何もしない＝全国のまま開く。
+  const AREA_SLUG={
+    hokkaido_tohoku:"北海道・東北", kanto:"関東", koshinetsu:"甲信越", hokuriku:"北陸",
+    tokai:"東海", kinki:"近畿", chugoku_shikoku:"中国・四国", kyushu_okinawa:"九州・沖縄"
+  };
+  function urlParam(name){
+    try{
+      var sp=new URLSearchParams(location.search||"");
+      var v=sp.get(name);
+      if(v) return v;
+      var st=sp.get("liff.state")||"";                 // LINE経由はこの形で届く
+      if(!st && location.hash) st=location.hash.replace(/^#/,"");
+      if(st){
+        if(st.charAt(0)==="?") st=st.slice(1);
+        var v2=new URLSearchParams(st).get(name);
+        if(v2) return v2;
+      }
+    }catch(e){}
+    return "";
+  }
+  function openFromUrl(){
+    try{
+      var raw=urlParam("area")||"", key=String(raw).toLowerCase();
+      var areaName=Object.prototype.hasOwnProperty.call(AREA_SLUG,key) ? AREA_SLUG[key]
+                 : (AREAS.indexOf(raw)>=0 ? raw : "");
+      if(areaName){
+        var chip=null;
+        [].forEach.call(document.querySelectorAll("#areaRow .chip"),function(c){ if(c.dataset.area===areaName) chip=c; });
+        if(chip){
+          setView("map");                                // 🔵 2026-11-01 刷ってあるQRから来たときは、地図の画面を出す
+          //   ★理由＝2026-10-28 に最初の画面を「近くを探す」にしたため、
+          //     県・エリアが裏で選ばれても、見えている画面が変わりませんでした。
+          //   ★当てはまらないときは、いままでどおり「近くを探す」のままです。
+          setArea(chip); return; }              // エリアのボタンを押したときと同じ
+      }
+      var p=urlParam("pref");
+      var code=/^\d{1,2}$/.test(p)?parseInt(p,10):0;
+      if(code>=1 && code<=47 && prefEls[code]){
+        setView("map");                                  // 🔵 2026-11-01 同上（刷ってあるQRの ?pref= から来たとき）
+        onPref(code); onPref(code);                     // 地図でその県を2回押したときと同じ（1回目＝エリア／2回目＝県）
+      }
+    }catch(e){}
   }
 
   function renderAll(){
     buildAreaChips();
     $("status").classList.add("hidden");$("main").classList.remove("hidden");
     buildMap();setGauge();refresh();
-    // ★2026-10-27 最初に開くのは「近くを探す」にしました（審査会 決定）。
+    // ★2026-10-28 最初に開くのは「近くを探す」にしました（審査会 決定）。
     //   ★buildMap() の【あと】で切り替えます。
     //     理由＝日本地図を隠した状態で組み立てると、沖縄の丸の位置の計算（snapToLand_）が
     //     成り立ちません。出ている状態で組み立ててから隠すので、日本地図は前と1つも変わりません。
     setView("near");
+    openFromUrl();                                      // ★URLの後ろで指定された県・エリアを開く
   }
 
   async function loadShops(){
@@ -2386,95 +3257,14 @@
       if(!USER_ID) return;   // LINE外＝本人不明＝マイル非表示
       var res=await fetch(GAS_URL+"?action=user_context&userId="+encodeURIComponent(USER_ID)+"&_="+Date.now());
       var d=await res.json();
-      if(d&&d.ok){ USER_CTX={home:d.home||null,homePrecise:!!d.homePrecise,visited:d.visited||{},now:d.now||Date.now(),pref:d.pref||""}; }
+      if(d&&d.ok){ USER_CTX={home:d.home||null,homePrecise:!!d.homePrecise,visited:d.visited||{},now:d.now||Date.now()}; }
     }catch(e){}
   }
-
-  /* ===== FIELDSTYLE 先行パックのお知らせ（2026-10-15 追加） =====
-     ・会場に近い6県（愛知・三重・岐阜・静岡・滋賀・長野）の方にだけ出す
-     ・1人2回まで。押して買う画面へ行った方には、もう出さない
-     ・2026-11-14 08:00（先行パックの終わり）を過ぎたら、ひとりでに出なくなる
-     ・値段と中身は、買う画面と設定の値をそのまま書いている（2026-10-16 時点）
-     ・この囲みを消せば、元どおりになる（ほかの所を1行も変えていない）        */
-  var FSPOP_END   = Date.UTC(2026,10,13,23,0,0);            // 2026-11-14 08:00（日本時間）
-  var FSPOP_PREFS = ["愛知県","三重県","岐阜県","静岡県","滋賀県","長野県"];
-  var FSPOP_BUY   = "https://liff.line.me/2010671952-7skS1QBT";
-  var FSPOP_KEY   = "jcj_fs_popup_v1";
-  var FSPOP_MAX   = 2;                                       // 閉じた方に出す回数の上限
-
-  function fsPopRead(){
-    try{ var o=JSON.parse(localStorage.getItem(FSPOP_KEY)||"{}"); return (o&&typeof o==="object")?o:{}; }
-    catch(e){ return {}; }
-  }
-  function fsPopWrite(o){ try{ localStorage.setItem(FSPOP_KEY, JSON.stringify(o)); }catch(e){} }
-
-  function fsPopShouldShow(){
-    if(Date.now() >= FSPOP_END) return false;                          // 先行の期間が終わった
-    if(!USER_ID) return false;                                         // LINEの外＝どなたか分からない
-    if(FSPOP_PREFS.indexOf(String((USER_CTX&&USER_CTX.pref)||"").trim()) < 0) return false;  // 6県以外
-    var s = fsPopRead();
-    if(s.tapped) return false;                                         // 押した方には もう出さない
-    return (Number(s.closed)||0) < FSPOP_MAX;
-  }
-
-  function fsPopStyle(){
-    if(document.getElementById("fspopCss")) return;
-    var st=document.createElement("style"); st.id="fspopCss";
-    st.textContent=
-      ".fspop-ov{position:fixed;inset:0;background:rgba(58,47,37,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}"+
-      ".fspop{background:var(--paper);border-radius:18px;max-width:330px;width:100%;padding:22px 20px 14px;box-shadow:0 10px 30px rgba(80,60,35,.28);position:relative;text-align:left}"+
-      ".fspop .kick{position:absolute;top:-9px;left:18px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.03em}"+
-      ".fspop h3{margin:4px 0 10px;font-size:17px;font-weight:800;line-height:1.35;color:var(--ink)}"+
-      ".fspop p{margin:0 0 10px;font-size:12.5px;line-height:1.7;color:var(--ink)}"+
-      ".fspop p.deal{background:#fbf3ea;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-weight:700}"+
-      ".fspop p.cond{margin-bottom:14px;color:var(--accent-d);font-weight:800}"+
-      ".fspop .go{display:block;background:var(--accent);color:#fff;font-size:14px;font-weight:800;text-align:center;padding:13px;border-radius:12px;text-decoration:none;box-shadow:0 3px 9px rgba(180,92,46,.32)}"+
-      ".fspop .cls{display:block;width:100%;margin-top:4px;background:none;border:0;color:var(--sub);font-size:12.5px;padding:11px;cursor:pointer;font-family:inherit}";
-    document.head.appendChild(st);
-  }
-
-  function fsPopMaybeShow(){
-    try{
-      if(!fsPopShouldShow()) return;
-      fsPopStyle();
-      var ov=document.createElement("div"); ov.className="fspop-ov"; ov.id="fspopOv";
-      var bx=document.createElement("div"); bx.className="fspop";
-      var kk=document.createElement("div"); kk.className="kick"; kk.textContent="JCJから";
-      var h =document.createElement("h3");  h.textContent="FIELDSTYLEで使える試飲チケットを、先行販売しています。";
-      var p =document.createElement("p");
-      p.textContent="11月14日・15日、FIELDSTYLE 愛知。全国10のロースターのブースで、"
-        +"コーヒー1杯と引き換えられる試飲チケットです。";
-      var p2=document.createElement("p"); p2.className="deal";
-      p2.textContent="先行パックだけ、くり返し使えるJCJカップ（単品600円）が付きます。"
-        +"先行パック 1,500円＝試飲チケット3枚＋地図＋カップ1つ。";
-      var p3=document.createElement("p"); p3.className="cond";
-      p3.textContent="100セット限り。11月14日の朝8時までです。";
-      var a =document.createElement("a"); a.className="go"; a.href=FSPOP_BUY; a.textContent="先行パックを見る";
-      var b =document.createElement("button"); b.className="cls"; b.type="button"; b.textContent="閉じる";
-
-      a.addEventListener("click", function(){
-        var s=fsPopRead(); s.tapped=1; fsPopWrite(s);
-        logAction("fs_popup_tap");
-      });
-      b.addEventListener("click", function(){
-        var s=fsPopRead(); s.closed=(Number(s.closed)||0)+1; fsPopWrite(s);
-        logAction("fs_popup_close");
-        if(ov.parentNode) ov.parentNode.removeChild(ov);
-      });
-
-      bx.appendChild(kk); bx.appendChild(h); bx.appendChild(p); bx.appendChild(p2); bx.appendChild(p3); bx.appendChild(a); bx.appendChild(b);
-      ov.appendChild(bx); document.body.appendChild(ov);
-      logAction("fs_popup_view");
-    }catch(e){}
-  }
-  /* ===== ここまで FIELDSTYLE 先行パックのお知らせ ===== */
 
   async function main(){
     var liffP = initLiff();        // LIFF起動は店取得と並列（待ち時間を重ねる）
     await loadShops();
     renderAll();                   // 地図・一覧（マイルはまだ無し＝速く出す）
-    // 🔗 ?shop=<店ID> 付きで開かれたら、その店の詳細カードを自動で開く（ロゴ帳などからの「お店を見る」導線）
-    try{ var _fs=new URLSearchParams(location.search).get("shop"); if(_fs){ var _fi=SHOPS.findIndex(function(s){return s.id===_fs;}); if(_fi>=0) openSheet(_fi); } }catch(e){}
     try{ await liffP; }catch(e){}
     if(!USER_ID) $("lineNote").classList.remove("hidden"); // LINE外＝マイル非表示なので一言案内
     logAction("view_map");         // ファネル入口＝発見地図を開いた（USER_ID確定後・1回）
@@ -2482,7 +3272,6 @@
     await loadUserContext();       // 居住地＋来店履歴
     nearOnUserContext();           // ★2026-10-27 位置情報を断られて、お住まいの到着を待っていたら、ここで出す
     if(USER_CTX.home && $("listView").classList.contains("show")) renderList(); // 表示中の一覧をマイル付きで再描画
-    fsPopMaybeShow();              // FIELDSTYLE 先行パックのお知らせ（6県・期間内・2回まで）
   }
   main().catch(function(err){ $("statusText").textContent="読み込みに失敗しました。時間をおいてお試しください。"; $("spin").classList.add("hidden"); });
 </script>

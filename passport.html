@@ -1,8 +1,26 @@
 <!DOCTYPE html>
+<!-- ☕ ★★2026-12-25 この中身は【本番の現物】を土台にしています。
+     ★なぜ＝ここに在った中身が本番より古く、いいね／ポイントを足す相手の仕組みが
+       1か所も在りませんでした（オーナーさまご決定「本番を土台にする」2026-12-25）。
+     ★入れ替える前の中身は JCJ事業部/_もどす用_webの4枚_20261225/ に控えてあります。
+     🛑 受け口（GAS_URL）と LINE公式アカウントは【テスト環境のもの】に替えてあります。
+        ★説明の行（<!-- --> や // で始まる行）には本番の文字が残っていますが、
+          動く所からは1か所も読まれません（機械で数えました）。 -->
 <html lang="ja">
 <head>
+<!-- REL passport/index.html prod v3 (v2 + ①行きたいリスト=「まだ行っていない軒数」を表示・色を緑→ピンク(この1ブロックのみ) ②パスポートを開いた記録 page_view を1本追加) | 2026-09-15 | 本番live /passport/index.html (md5 3bdb8cd80265a3ff9ab7c20074132d9e) を土台に上記3か所だけ追記・既存の描画/お知らせ/遷移先IDは1文字も変えていない | 件数の出どころ=本番GASの既存 saved_list + user_context（新設なし） | ★page_view は本番GASに窓口が入ってから上げること -->
+<!-- REL passport/index.html prod +試飲チケット v1 | 2026-10-17 | 土台＝本番live /passport/ (md5 acacba61306e32cac3802b2e70c45167・50,709バイト・595行) | ①行き先の一覧に tickets: 2010671952-OIHdFiAl を足す ②「さがす・見る」の3つの下に、横幅いっぱいで「試飲チケット／持っている券を見る」を1段 足す ③押したら開くようにする の3点だけ。★消した行は0行（ほかのタイルの行き先・言葉・見た目は1文字も変えていない） -->
+<!-- REL passport.html prod +コーヒー日記 v1 | 2026-10-14 | コーヒー日記の部屋 | 本番live（その日に取り直した実物）を土台に ①PASSPORT No.の下に番号(2行) ②番号帯の右を縦2行にして「ニックネーム ›」を追加 ③地域とニックネームを太字 ④受け口から nickname を受け取って表示 の4点だけ追記 | 🔴★nickname.html を同じ /passport/ に置くこと（別フォルダだと相対で開けず404） -->
+<!-- REL passport/index.html prod v5 (★2026-10-06 の本番live を土台に、マイページの10か所を当て直し: ①お住まいの行を押せるようにし「都道府県 市区町村 ›」を表示（未設定は「お住まいを入れる ›」）②お住まいの画面へ ?v=4 を付けて飛ぶ ③最新が取れなかったときに小さく知らせる staleNote ④画面が表に戻ったら裏で取り直す) | 2026-10-06 | 土台＝本番live /passport/index.html (md5 02dd86ea760a442834a4c44efff853e9・41,762バイト・509行) ★2026-10-06 に他の部屋が入れた【緑への色替え／旅の記録の横長配置／SHOPボタン(2010671952-7skS1QBT)】は1つも消していない（名指しで数えた） | ★前の版の REL (v3 2026-09-15) は、のべ来店回数・つながりが書かれておらず実物と合っていなかった。v4 として一度 作ったが、土台が1日で動いたため破棄し、この v5 が有効 -->
+<!-- REL passport/index.html prod v7 (v6 + ★2026-10-08 ①番号とお住まいのあきを 5px→16px に広げた（私がすき間を 10px→4px に詰めすぎたのが原因。番号の字間 2.5px は変えていない）②🔴 端末が覚え続けないようにする指示3行を足した＝これが無かったため、直したあともオーナーの端末に古い画面が出続けた) | 旧 v6 ＝  (v5 + ★2026-10-08 オーナー決定「案C」＋長い住所のときだけお住まいが次の行に回る守り：てっぺんの帯のお住まいの行で、市区町村が在るときは都道府県を重ねて出さない。★v5 を本番で描かせて測ったところ、帯が 50.5→67 に増え、パスポート番号もお住まいも2行に折り返していた＝v5 で入れた不具合を v6 で直す) | 2026-10-08 | 土台＝本番live /passport/index.html (md5 6e75328082120d37804d6e1fd02f7654・45,651バイト) を取り直し、render() の1行だけ書き替え（＋説明4行） | ★消えた語0件を 語/id/class/お客さまに見える日本語 の4通りで確認 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<!-- ★2026-10-08 足した3行：端末がこの画面を覚え続けないようにする。
+     この指示が無かったため、直したあともオーナーの端末に古い画面が出続けました
+     （お住まいの画面には最初から入っていました）。 -->
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <title>パスポート</title>
 <!--
   🪪 JOURNEY PASSPORT（LIFFページ版）
@@ -19,26 +37,30 @@
   @font-face{font-family:"JCJ-HWY";src:url("fonts/highwaygothic.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
   /* @font-face{font-family:"JCJ-OCRB";src:url("fonts/ocrb.woff2") format("woff2");font-display:swap} */
   *{box-sizing:border-box}
-  :root{--kinari:#EFECE6;--green:#2B5D4F;--green2:#2F7A57;--terra:#2B5D4F;--pinklt:#EAD0D2;--sub:#7A6E5E;--line:#DAD0BE;--empty:#E7DCC7;--bg:#EFECE6}
+  :root{--kinari:#EFECE6;--green:#2B5D4F;--green2:#2B5D4F;--terra:#2B5D4F /* ★2026-10-06 オーナー決定：ピンクをやめ緑に。元は #2B5D4F */;--pinklt:#EAD0D2;--sub:#7A6E5E;--line:#DAD0BE;--empty:#E7DCC7;--bg:#EFECE6}
   html,body{margin:0;background:#ECE7DF;color:#1A1A1A;
     font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
   .ocrb{font-family:"JCJ-OCRB","OCR B Std","OCR B","OCRB","OCR-B",Consolas,"Courier New",monospace}
   .hwy{font-family:"JCJ-HWY","Highway Gothic","HighwayGothic","Overpass","Interstate","Arial Narrow",Arial,sans-serif}
   #status{text-align:center;padding:90px 20px;color:var(--sub);font-size:14px}
-  .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:#2B5D4F;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 14px}
+  .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--green2);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 14px}
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
   .wrap{max-width:480px;margin:0 auto;padding:12px 12px 30px}
   .card{background:var(--kinari);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   /* 番号帯（深緑・白文字） */
-  .topline{display:flex;justify-content:space-between;align-items:center;padding:17px 16px;background:var(--green)}
-  /* ★2026-10-11 オーナー指示：PASSPORT No. の下に番号を置く（2行） */
+  /* ★2026-10-08：長い住所（例「札幌市 中央区 北五条西」）のときは、お住まいだけが次の行に回る。
+     番号は途中で折り返さない。短い住所のときは、いままでどおり1行に並ぶ。 */
+  .topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;padding:17px 16px;background:var(--green)}
+  .pno{white-space:nowrap}
+  /* ★2026-10-14 オーナー指示：PASSPORT No. の下に番号を置く（2行）。
+     ★上の .pno{white-space:nowrap} は折り返しを止めるだけで、<br> の改行は効きます。 */
   .pno{font-size:13px;font-weight:600;color:#fff;letter-spacing:2.5px;line-height:1.55}
-  .resi{font-size:11px;color:rgba(255,255,255,.9)}
-  /* ★2026-10-11 オーナー指示：地域とニックネームは太字。まだ決めていないときの誘い文は細いまま。 */
-  .resi.val{font-weight:800;color:#fff}
-  /* ★2026-10-11 番号帯の右側＝お住まいと お名前（ニックネーム）を縦に2行。 */
+  /* ★2026-10-14 番号帯の右側＝お住まいと ニックネーム を縦に2行。 */
   .rightcol{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;max-width:60%}
+  /* ★2026-10-14 オーナー指示：地域とニックネームは太字。まだ決めていないときの誘い文は細いまま。 */
+  .resi.val{font-weight:800;color:#fff}
+  .resi{font-size:11px;color:rgba(255,255,255,.9)}
   /* ★2026-10-05 お住まいの行は押せる（お住まいの郵便番号の画面へ） */
   .resi.tap{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   /* 最下部の帯（緑・白文字・ブランド名＋右にフラミンゴ） */
@@ -51,19 +73,74 @@
   .logohd .t{font-size:13px;font-weight:800;color:var(--green)}
   .logohd .c{font-size:15px;font-weight:900;color:var(--green)}
   .logohd .c small{font-size:12px;color:var(--sub);font-weight:700}
+  /* ★★2026-12-07 ここから足しました（日記の見せ方 第2弾②）＝3つです。
+       ①今月の一杯（写真と件数）／②集めたロゴスタンプを大きく／③節目までの1行。
+       ★出す・出さないは本番のCONFIGの passport_top_on（on／off）で決まります。 */
+  /* ① 今月の一杯 */
+  .pmBox{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:6px 0 0;cursor:pointer}
+  .pmBox .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .pmBox .hd .t{font-size:13px;font-weight:800;color:var(--green)}
+  .pmBox .hd .c{font-size:15px;font-weight:900;color:var(--green)}
+  .pmBox .hd .c small{font-size:12px;color:var(--sub);font-weight:700;margin-left:1px}
+  .pmBox .ph{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .pmBox .ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--kinari);display:block}
+  /* ② 集めたロゴスタンプ（大きく・お店の名前つき・1行に4つ）
+     ★集めた分だけを並べます。点線の空き丸は1つも並べません。
+     🛑ここに並ぶのは【そのお店へ行って集めた分】だけです。会場でお会いした分は
+       受け口（本番 passport_api.js の logos）に入っていないので、ここには1つも並びません。
+       会場の分は、すぐ上の「会場でお会いしたロースター ◯」の1行が受け持っています（消していません）。 */
+  .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:2px 0 0;cursor:pointer}
+  .stamp .ph{aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid var(--green2);
+             display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+  .stamp .ph img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+  .stamp .ph .ini{font-size:15px;font-weight:900;color:var(--green2)}
+  /* お店の名前＝読める大きさにします（12px・行の高さ1.5・2行まで） */
+  .stamp .nm{font-size:12px;line-height:1.5;letter-spacing:.02em;color:#1A1A1A;margin-top:5px;
+             text-align:center;word-break:break-word;overflow:hidden;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  /* ③ 節目までの1行（★小さく・うすくしません） */
+  .pmMile{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;
+          background:#fff;border:1px solid var(--line);border-radius:11px;
+          padding:7px 12px;margin:10px 0 0;text-align:center}
+  .pmMile b{color:var(--green);font-weight:900}
+  /* ★★2026-12-07 ここまで足しました */
+  /* ☕ ★★2026-12-25 ここから足しました＝ポイントの数字と、読まれたのお返し。
+     ★オーナーさまご決定1＝「いまの .pmMile とまったく同じ決まりを写す」。
+       ⇒ 下の2つは、.pmMile と1文字も違いません（名前だけ替えています）。
+     ★数字は緑 #2B5D4F（var(--green)）で太く。ピンクは1色も使いません。 */
+  .pmPt{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;
+        background:#fff;border:1px solid var(--line);border-radius:11px;
+        padding:7px 12px;margin:10px 0 0;text-align:center}
+  .pmPt b{color:var(--green);font-weight:900}
+  /* ★囲みの中に置く「春から抽選に使えます」の一言（ご決定2）。
+     ★数字より小さくしません＝15px のままです（読ませたい文を小さくしない・2026-11-19）。 */
+  .pmPt .pmPtNote{display:block;color:#1A1A1A}
+  /* ★最近 付いた分を開く所。★押せるものにします（説明文のままにしません・2026-11-19）。 */
+  .pmPt .pmPtMore{display:inline-block;margin-top:2px;color:var(--green);
+                  font-weight:800;text-decoration:underline;text-underline-offset:2px;
+                  cursor:pointer}
+  .pmPt .pmPtList{display:none;margin-top:4px;text-align:left}
+  .pmPt .pmPtList.on{display:block}
+  .pmPt .pmPtList div{color:#1A1A1A}
+  .pmFb{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;
+        background:#fff;border:1px solid var(--line);border-radius:11px;
+        padding:7px 12px;margin:10px 0 0;text-align:center}
+  .pmFb b{color:var(--green);font-weight:900}
+  /* ★★2026-12-25 ここまで足しました */
   .circles{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;cursor:pointer}
   .cir{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;overflow:hidden}
-  .cir.got{background:#fff;color:#2B5D4F;border:1px solid #2B5D4F;padding:4px}
+  .cir.got{background:#fff;color:var(--green2);border:1px solid var(--green2);padding:4px}
   .cir.got img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:50%}
   .cir.emp{background:var(--empty);border:1.5px dashed #cbbba0}
   .tapnote{text-align:right;font-size:10px;color:var(--sub);margin-top:7px;cursor:pointer}
-  /* ★2026-10-05 最新が取れなかったときの小さな知らせ */
-  .stalenote{text-align:center;font-size:10.5px;color:var(--sub);margin-top:8px;line-height:1.5}
+  /* ★2026-12-05 足しました＝会場でお会いしたロースターの数（0のときは出しません）。
+     文字も数え方も、ロゴ帳の画面に出ているものと同じです。 */
+  .metlab{font-size:11px;color:var(--sub);margin:-4px 0 9px}
+  .metlab b{color:#1A1A1A;font-size:13px}
   /* 行きたいリスト入口（保存したお店へ再訪＝送客）
      ★2026-09-15 変更2点（この1ブロックだけ。他の画面・他のブロックには広げない）
-       ①★2026-11-17 訂正：ここに書いてあった「ピンク＝これから起こすこと／グリーン＝終わったこと」は
-         2026-08-30 の古い決まりです。いまの決まり（2026-09-28 緑1色）に、ピンクは1色も入っていません。
-         ★押せるものは ぜんぶ 決まりの緑 #2B5D4F です。--terra も #2B5D4F になりました。
+       ①緑→ピンク：トンマナは「ピンク＝これから起こすこと／グリーン＝終わったこと」。
+         ここは"まだ行っていないお店"＝これから＝ピンク(--terra #2B5D4F)が正しい。今までは逆だった。
        ②件数バッジ(.cnt)を追加：他のブロックは全部その人の数字が入るのに、ここだけ固定の文字で
          「3軒保存している人にも0軒の人にも同じ」に見えていた＝空かもしれない箱は押されない。 */
   .wish{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:12px 0 0;cursor:pointer}
@@ -83,6 +160,7 @@
   .stats .s.tap:active{background:var(--kinari);border-color:var(--green)}
   .stats .s b{display:block;font-size:19px;color:var(--green);font-weight:900}
   .stats .s span{font-size:10px;color:var(--sub)}
+  .stats .s .sub{display:block;font-style:normal;font-size:9px;color:var(--sub);opacity:.85;margin-top:1px}
   /* みんなの距離＋地球2周目 */
   .alldist{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer}
   .alldist .top{display:flex;justify-content:space-between;align-items:baseline}
@@ -92,11 +170,14 @@
   .alldist .big b{color:var(--green);font-size:22px;font-weight:900;letter-spacing:.5px}
   .alldist .big .u{font-size:13px;color:var(--green);font-weight:800}
   .alldist .big .ppl{font-size:12px;color:var(--sub);margin-left:8px}
+  /* 🌏 2026-12-01：世界からのコーヒー旅の1行。★小さく・うすくしません（読めない字にしないため） */
+  .alldist #overseasRow{font-size:13px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;margin-top:6px;text-align:center}
   .earth .lab{display:flex;justify-content:space-between;font-size:10px;color:var(--sub);margin-bottom:4px}
-  .earth .lab b{color:#2B5D4F;font-weight:800}
+  .earth .lab b{color:var(--green2);font-weight:800}
   .earth .track{height:9px;border-radius:6px;background:var(--empty);overflow:hidden}
-  .earth .track .fill{height:100%;background:#2B5D4F;border-radius:6px;transition:width .5s ease}
+  .earth .track .fill{height:100%;background:var(--green2);border-radius:6px;transition:width .5s ease}
   .earth .cap{font-size:9.5px;color:var(--sub);margin-top:5px;text-align:center}
+  .stalenote{text-align:center;font-size:10.5px;color:var(--sub);margin-top:8px;line-height:1.5}
   .beans{text-align:center;font-size:11px;color:var(--sub);margin:11px 0 0;text-decoration:underline;cursor:pointer}
   /* お知らせの入口（パスポート内に残る） */
   #noticeEntry{padding:0 16px 16px}   /* 横は.moveと同じ16pxで揃える／下は緑帯(footline)とのすき間 */
@@ -115,7 +196,7 @@
   /* ★2026-09-17（オーナー指示）帯は白・文字は緑。理由＝深緑だと後ろの暗い画面と被って沈む。
      帯が白／写真の下も白＝上から下まで1枚のカードに見える。 */
   .np-band{flex:0 0 auto;background:#fff;color:var(--green);padding:14px 14px 12px;text-align:center}
-  .np-band .bl{font-size:10.5px;font-weight:800;color:#2B5D4F;letter-spacing:1.2px;margin-bottom:4px}
+  .np-band .bl{font-size:10.5px;font-weight:800;color:var(--green2);letter-spacing:1.2px;margin-bottom:4px}
   .np-band .bn{font-size:15px;font-weight:900;line-height:1.4;color:var(--green)}
   .np-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .np-foot{flex:0 0 auto;background:#fff;padding:0 18px 18px}
@@ -136,7 +217,7 @@
   .np-body{font-size:12.5px;color:var(--sub);margin:9px 4px 4px;line-height:1.65;white-space:pre-line}  /* ★2026-09-16 pre-line＝GASが改行で渡した行を、行のまま出す（行きたいリストのお知らせ用） */
   .np-push{font-size:12.5px;font-weight:800;color:var(--green);margin:8px 4px 16px}
   .np-go{display:block;background:var(--terra);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:14px;text-decoration:none}
-  .np-close{display:block;width:100%;background:#fff;color:#2B5D4F;font-weight:800;font-size:15px;border-radius:12px;padding:14px;border:1.5px solid #2B5D4F;margin-top:10px;cursor:pointer}
+  .np-close{display:block;width:100%;background:var(--kinari);color:var(--sub);font-weight:800;font-size:15px;border-radius:12px;padding:14px;border:1.5px solid var(--line);margin-top:10px;cursor:pointer}
   /* 移動領域 */
   .move{border-top:1px solid var(--line);padding:13px 16px 16px}
   .move .h{font-size:10px;color:var(--sub);text-align:center;margin-bottom:10px;letter-spacing:1px}
@@ -147,51 +228,6 @@
   .nav .lb{font-size:12px;font-weight:800;line-height:1.2}
   .nav .lb small{font-size:9px;font-weight:600;opacity:.9}
   .nav svg{width:23px;height:23px}
-  /* ☕ 2026-09-26：発見地図を横いっぱいの1本に（★消した2行の跡地へ移す。いまより大きくなる） */
-  /* ★2026-09-26（オーナー決定C）：上下の余白を 15px → 10px に。 */
-  .navwide{display:flex;align-items:center;justify-content:center;gap:0;background:var(--terra);
-           color:#fff;border-radius:12px;padding:10px 10px;margin-bottom:9px;text-decoration:none;cursor:pointer}
-  /* ★「発見地図」の文字が【ボタンの中央】に来るようにします。
-     ★虫眼鏡は、その文字の【すぐ左の外側】に置きます。
-     🔴★虫眼鏡は【文字の箱の中】に入れます。★外に置くと、位置の基準がこの箱にならず、
-        ★ボタンの外へ飛んで見えなくなります（★2026-09-26 実際に起きました）。
-     ★位置を数字で決めていないので、★文字が変わってもずれません。 */
-  .navwide .lb{font-size:14.5px;font-weight:800;text-align:center;position:relative;display:inline-block}
-  .navwide .lb svg{position:absolute;right:100%;margin-right:9px;top:50%;transform:translateY(-50%)}
-  .navwide .lb small{display:block;font-size:9.5px;font-weight:600;opacity:.92;margin-top:2px}
-  /* 🔴★絵の大きさを必ず決める。★決めないと横いっぱいに伸びます（2026-09-26 実際に起きました）。
-     ★もとの .nav svg の指定は .nav の中だけに効くので、この枠には届きません。 */
-  .navwide svg{width:22px;height:22px;flex:0 0 auto}
-  /* ☕ ★★2026-10-25 「コーヒー日記」の入口に、飲んだ一杯の数を出す。（★2026-10-29 言葉を「残した一杯」から変えました）
-     ★なぜ＝パスポートに「杯」の字が1つも在りませんでした（2026-10-25 に本番の実物で確認）。
-       一杯を書いても、パスポートの何も増えない状態でした。
-     🛑★本部の注文＝小さくし過ぎないこと。⇒ 12px＝.nav .lb（ほかの入口の文字）と同じ大きさ。
-       ★9px の small は使いません（見えなければ意味がないため）。
-     ★3つ並びは崩れません（横幅は flex:1 で等分・高さは3つとも同じに伸びる）。
-       ★128杯（3けた）でも折り返さないことを、実物の見た目で確かめました（2026-10-25）。 */
-  .nav .lb .cup{display:block;font-style:normal;font-size:12px;font-weight:800;margin-top:4px}
-  /* ★「買ったもの」＝中に文字を足さない（★足すとボタンの大きさがズレて3つ並びが崩れる）。
-     ★まだ使っていない券か、受け取っていないカップがあるとき【だけ】枠に色を付ける。
-     ★2026-11-17 その色は 決まりの緑 #2B5D4F です（ピンクは いまの決まりに入っていません）。
-     ★クラス名は .pink のままですが、色は緑です。名前だけ古く残っています。 */
-  .nav .second.pink{border-color:var(--terra);color:var(--terra)}
-  /* 「買ったもの」の中身（★同じページの中で切り替える。★新しいLIFFの番号は作らない） */
-  .subhd{display:flex;align-items:center;gap:9px;padding:14px 16px 4px}
-  .subhd .bk{font-size:13px;font-weight:800;color:var(--green);cursor:pointer}
-  .subhd .ti{font-size:15px;font-weight:900;color:var(--green)}
-  .mrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
-        border-radius:11px;padding:11px 12px;margin-top:8px}
-  .mrow .tx{flex:1}
-  .mrow .tx b{display:block;font-size:12.5px;font-weight:800}
-  .mrow .tx span{font-size:10px;color:var(--sub)}
-  .mrow .cnt{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;
-             white-space:nowrap;color:#fff}
-  .mrow.yet .tx b{color:var(--terra)}  .mrow.yet .cnt{background:var(--terra)}
-  .mrow.done .tx b{color:var(--sub)}   .mrow.done .cnt{background:#B6AEA3}
-  .emptybox{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 13px;
-            text-align:center;margin-top:8px}
-  .emptybox .b{font-size:12.5px;font-weight:800;color:var(--sub)}
-  .emptybox .s{font-size:11px;color:var(--sub);margin-top:6px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -201,11 +237,12 @@
   <div class="card">
     <div class="topline">
       <span class="pno ocrb" id="pno">PASSPORT No.<br>JC-000000</span>
-      <!-- ★2026-10-11 右側を縦2行にして、お住まいの下に お名前（ニックネーム）を置いた。
+      <!-- ★2026-10-14 右側を縦2行にして、お住まいの下に ニックネーム を置いた。
            ★オーナー指示：お店のページに出すお名前を、ご自分で決められるようにする。
            ★LINEのお名前は使わない。決めなければ お名前は出ない。
            ★専用のLINEの番号は作っていない＝saved.html と同じく相対で開く。
-           ★本番注意（リリース番へ）：passport.html と nickname.html を必ず"同じ階層"に置くこと。 -->
+           🔴★nickname.html は この passport.html と【同じ階層】(/passport/) に置くこと。
+             別フォルダに置くと相対で開けず404になります。 -->
       <span class="rightcol">
         <span class="resi" id="resi"></span>
         <span class="resi tap" id="nickLine">ニックネーム ›</span>
@@ -213,12 +250,57 @@
     </div>
 
     <div class="see">
+
+      <!-- ★★2026-12-07 足しました（第2弾②(a)）＝今月の一杯。
+           ★今月0杯の方には、この囲みごと出しません（空の囲みを出さない）。
+           ★写真は4枚まで。押すとコーヒー日記が開きます（新しい入口の文字は作っていません）。
+           ★杯数の数え方は コーヒー日記の画面（log_drink）と同じ式にそろえています
+             ＝今月に書かれた記録の件数。だから2つの画面で数が違いません。 -->
+      <div class="pmBox hidden" id="pmBox">
+        <div class="hd"><span class="t">今月の一杯</span>
+          <span class="c"><b class="hwy" id="pmCup">0</b><small>杯</small></span></div>
+        <div class="ph" id="pmPh"></div>
+      </div>
+
+      <!-- ☕ ★★2026-12-25 足しました＝ポイントの数字（オーナーさまご決定1・2）。
+           ★出す数字は【1つだけ】です。「いま」「ためた分」「利用可能ポイント」は使いません。
+           ★ためた合計は数字で出しません（春の抽選のために数えているだけです）。
+           ★中身は下の pmPtPaint() が置きます。
+           ★0ポイントの方・止めてあるときは、この囲みごと出しません。 -->
+      <div class="pmPt hidden" id="pmPt"></div>
+
+      <!-- ★★2026-12-07 「1年前の今日の一杯」の置き場所です。
+           🛑いまは出しません。記録が2026年からしか無いためです（マルの指示）。
+           ★出すときは、この囲みの中に書き足してください。ここ以外は触らなくて済みます。 -->
+      <div class="hidden" id="pmYearAgo"></div>
+
+      <!-- ★★2026-12-07 足しました（第2弾②(c)）＝次の節目までの1行。
+           ★3つ（杯数／ご自身の距離／訪れた都道府県の数）のうち、
+             次の節目にいちばん近い1つだけを出します。並べません。
+           🛑ぜんぶ集める形（コンプリート）は使いません＝お店が増え続けて終われないためです。
+           ★近い節目が無いときは「今月 ◯店・◯杯」に切り替わります。 -->
+      <div class="pmMile hidden" id="pmMile"></div>
+
+      <!-- ☕ ★★2026-12-25 足しました＝「読まれた」のお返し（オーナーさまご決定3）。
+           ★パスポートと コーヒー日記（history.html）の【両方】に出します。
+           🛑 ご決定4＝日記1件ごとに数えられるようになるまで、
+             【読まれた回数は1文字も出しません】。0のときは その行を出しません。
+           ★中身は下の pmFbPaint() が置きます。 -->
+      <div class="pmFb hidden" id="pmFb"></div>
+
       <!-- ロゴ帳（主役） -->
       <div class="logohd"><span class="t">集めたロースター</span>
         <span class="c"><b class="hwy" id="logoGot">0</b> <small>/ <span class="hwy" id="logoTotal">0</span></small></span></div>
-      <div class="circles" id="circles"></div>
+      <!-- ★2026-12-05 足しました＝会場でお会いしたロースターの数（0のときは1行も出しません） -->
+      <div class="metlab hidden" id="metLab">会場でお会いしたロースター <b class="hwy" id="nMet">0</b></div>
+      <!-- ★★2026-12-07 書き替えました（第2弾②(b)）。
+           前＝横8列×2行＝小さい丸16個（集めていない分は点線の空き丸）。
+           後＝集めた分だけを、お店の名前が読める大きさで1行に4つ。空き丸は1つも並べません。
+           ★押すと開く先は変えていません（ロゴ帳）。入れ物の名前 id="circles" も変えていません。 -->
+      <div class="stamps" id="circles"></div>
+      <div class="tapnote" id="logoTap">ロゴ帳をひらく ›</div>
 
-      <!-- 行きたいリスト入口（保存したお店の一覧 saved.html へ）※旧コメントの「案A カルーセル」は廃案＝実際はsaved.htmlへ遷移する -->
+      <!-- 行きたいリスト入口（保存したお店の一覧 saved.html へ） -->
       <div class="wish" id="wishList">
         <svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
         <span class="tx"><b>行きたいリスト</b><span id="wishSub">保存したお店へ、次の一歩を</span></span>
@@ -228,8 +310,9 @@
 
       <!-- 個人の数字 -->
       <div class="stats">
-        <div class="s tap" id="statKm"><span class="go">›</span><b class="hwy" id="yourKm">0</b><span>あなたの距離(km)</span></div>
-        <div class="s tap" id="statShop"><span class="go">›</span><b class="hwy" id="shopCount">0</b><span>訪れた店</span></div>
+        <div class="s tap" id="statKm"><span class="go">›</span><b class="hwy" id="yourKm">0</b><span>旅の距離(km)</span></div>
+        <div class="s tap" id="statShop"><span class="go">›</span><b class="hwy" id="shopCount">0</b><span>訪れた店<i class="sub" id="visitsSub"></i></span></div>
+        <div class="s hidden" id="statConn"><b class="hwy" id="connCount">0</b><span>つながり<i class="sub">人</i></span></div>
       </div>
 
       <!-- みんなの距離＋地球2周目メーター -->
@@ -241,17 +324,36 @@
           <div class="track"><div class="fill" id="earthFill" style="width:0%"></div></div>
           <div class="cap" id="earthCap"></div>
         </div>
+        <!-- 🌏 2026-12-01 オーナーさまご決定3＝海外にお住まいの方について出すのは この1行だけです。
+             国の名前は出しません／距離は出しません／目標は置きません／0人のあいだは行を出しません。 -->
+        <div class="hidden" id="overseasRow">世界からのコーヒー旅 <b class="hwy" id="overseasPeople">0</b>人</div>
       </div>
 
     </div>
 
     <!-- 移動先3つ -->
     <div class="move">
-      <a class="navwide" id="navDiscover"><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="10.5" cy="10.5" r="1.6"/></svg>発見地図<small>次の1軒をさがす</small></span></a>
+      <div class="h">— さがす・見る —</div>
+      <!-- ★2026-10-06：上に横長で「旅の記録」／その下に 発見地図｜ロゴ帳｜SHOP
+           🔴★nav の囲みの【中】に入れること。外に出すと絵の大きさの指定が効かず巨大になります -->
+      <div class="nav" style="margin-bottom:9px">
+        <a class="second" id="navHistory" style="flex-direction:row;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M14.5 5l3.5 3.5-8.5 8.5-4.5 1 1-4.5z"/></svg><span class="lb">コーヒー日記</span></a>
+      </div>
       <div class="nav">
-        <a class="second" id="navHistory"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M14.5 5l3.5 3.5-8.5 8.5-4.5 1 1-4.5z"/></svg><span class="lb">コーヒー日記<em class="cup hidden" id="navCup"></em></span></a>
-        <a class="second" id="navLogo"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4a2 2 0 0 1 4 0v1.4c0 .8.35 1.1 1 1.45.75.4 1.2.6 1.2 1.65V12H7.8v-1.05c0-1.05.45-1.25 1.2-1.65.65-.35 1-.65 1-1.45z"/><rect x="4.5" y="12.5" width="15" height="5.2" rx="1.2"/></svg><span class="lb">ロゴスタンプ</span></a>
-        <a class="second" id="navBought"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 11H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lb">買ったもの</span></a>
+        <a class="second" id="navDiscover"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="10.5" cy="10.5" r="1.6"/></svg><span class="lb">発見地図<br><small>次の1軒をさがす</small></span></a>
+        <a class="second" id="navLogo"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4a2 2 0 0 1 4 0v1.4c0 .8.35 1.1 1 1.45.75.4 1.2.6 1.2 1.65V12H7.8v-1.05c0-1.05.45-1.25 1.2-1.65.65-.35 1-.65 1-1.45z"/><rect x="4.5" y="12.5" width="15" height="5.2" rx="1.2"/></svg><span class="lb">ロゴ帳</span></a>
+        <a class="primary" id="navShop"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.15 11.1a1.5 1.5 0 0 1-1.5 1.35H7.65a1.5 1.5 0 0 1-1.5-1.35z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg><span class="lb">SHOP</span></a>
+      </div>
+      <!-- ★2026-10-17 追加：試飲チケット。
+           ★3つの並びには足さず、下に【横幅いっぱいで1段】置きます
+             （4つ横に並べると、スマートフォンの幅で文字がつぶれるためです）。
+           ★上の「コーヒー日記」と同じ形（横向き）にそろえています。
+           🔴★nav の囲みの【中】に入れること。外に出すと絵の大きさの指定が効かず巨大になります
+           ★★2026-12-08 囲みの div に id="navTicketsRow" を付けました。
+             使える券が0枚の方には、この囲みごと出しません（render の中で出し入れします）。
+             🛑 中の1段だけを消すと、空いた余白（margin-top:9px）が残るため、囲みごとにしています。 -->
+      <div class="nav" style="margin-top:9px" id="navTicketsRow">
+        <a class="second" id="navTickets" style="flex-direction:row;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5V7.5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2.5 2.5 0 0 0 0 5v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 8.2v7.6"/></svg><span class="lb">試飲チケット<br><small>持っている券を見る</small></span></a>
       </div>
     </div>
 
@@ -261,66 +363,79 @@
     <!-- お知らせの入口（ポップアップを閉じても残る。CONFIGのonの間だけ表示） -->
     <div id="noticeEntry" class="hidden"></div>
 
+    <!-- ★2026-12-12 追加＝言葉を選ぶ所（日本語／繁體中文／English）。
+         中身は jcj_liff.js が置きます。押すと、その言葉で画面を読み直します。 -->
+    <div id="jcjLangPick" data-jcj-center="1"></div>
     <div class="footline">JAPAN COFFEE JOURNEY<img class="flam" alt="" aria-hidden="true" src="data:image/png;base64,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"></div>
   </div>
 </div>
 
-<!-- ☕ 2026-09-26「買ったもの」。★同じページの中で切り替えます（★新しいLIFFの番号は作りません）。 -->
-<div id="boughtView" class="wrap hidden">
-  <div class="card">
-    <div class="topline"><span class="pno ocrb" id="bvPno">PASSPORT No.<br>JC-000000</span><span class="resi" id="bvResi"></span></div>
-    <div class="subhd"><span class="bk" id="bvBack">‹ もどる</span><span class="ti">買ったもの</span></div>
-    <div class="see" style="padding-top:2px"><div id="bvBody"></div></div>
-    <div class="footline">JAPAN COFFEE JOURNEY</div>
-  </div>
-</div>
-
-<script src="jcj_liff.js"></script>
+<script src="/jcj_liff.js"></script>
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
-  const PASSPORT_LIFF_ID = "2008851980-bTunuJ5a"; // テスト用パスポート専用LIFF（2026-09-01発行・endpoint=github.io/jcj-liff/passport.html）
-  // 遷移先（テスト環境LIFF）
+  const PASSPORT_LIFF_ID = "2010671952-7hVO8cUQ"; // ★本番のパスポート専用LIFF（2026-09-01発行・endpoint=github.io/jcj-liff/passport.html）
+  // 遷移先（★本番のLIFF）
   const LIFF = {
-    discover: "2008851980-9MKW9F8W",
-    history:  "2008851980-6s0zFwwl",
-    logobook: "2008851980-9f9JHRZM",
-    distance: "2008851980-esv1Ko37",
-    homecity: "2008851980-Hi0Atdxp",   // ★お住まいの郵便番号（テスト・2008851980配下）
-    beans:    "2008851980-trJY7IX9",
-    saved:    "2008851980-XXXXXXXX"   // ★行きたいリスト(案B saved.html)専用LIFF＝本番アップ時に発行→差替。未発行中は案A(カルーセル)にフォールバック
+    discover: "2010671952-guui9dT5",
+    history:  "2010671952-GxiVPeeW",
+    logobook: "2010671952-GGyoZVJl",
+    shop:     "2010671952-7skS1QBT",   /* ★2026-10-06 追加：SHOP（試飲チケットを買う画面） */
+    tickets:  "2010671952-OIHdFiAl",   /* ★2026-10-17 追加：試飲チケット（持っている券を見る画面 ticket_history.html）
+                                          ★設定 ticket_history_url と同じ番号です */
+    distance: "2010671952-6qnAd2YW",
+    homecity: "2010671952-zlvEIv28",   // ★お住まいの郵便番号（本番・2010671952配下）
+    beans:    "2010671952-b5dbPe8l",
+    saved:    "2008851980-XXXXXXXX"   // ★行きたいリスト専用LIFFは発行しない方針(本部v39)＝プレースホルダのまま。SAVED_READY=false→同一階層の saved.html へ相対遷移
   };
   const SAVED_READY = /^\d+-[A-Za-z0-9]+$/.test(LIFF.saved) && LIFF.saved.indexOf("XXXX") < 0;
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   // ★2026-10-05 お住まいの画面だけ、住所の末尾に版を付けて開く。
   //   理由＝端末が古い画面を覚えていると、直したことが届きません（実際に起きました）。
-  //         末尾の数字が変わると「見たことのない住所」になるので、必ず新しいものを取りに行きます。
   //   ★お住まいの画面（home_city.html）を直したら、ここの数字を1つ上げる。
-  //     上げ忘れても、間違った動きにはなりません（新しいものが届くのが遅れるだけです）。
   const HOMECITY_V = "4";
+  /* ★★2026-12-07 ここから足しました（日記の見せ方 第2弾②）＝決める値を1か所にまとめています。
+     🛑 出す・出さないは【本番のCONFIGの passport_top_on】で決めます（on／off）。
+        off のとき、受け口が cups・prefCount・thisMonth を null で返すので、
+        「今月の一杯」と節目の1行は出ません。大きいロゴスタンプはそのまま出ます。
+     ★この画面が読みに行く先は action=passport の【1本だけ】です（増やしていません）。 */
+  /* 節目の数字（★梅津さまのご判定でこの3行を書き替えてください） */
+  const PM_CUPS  = [10, 25, 50, 100, 200, 300, 500, 1000];   // 杯数
+  /* ★2026-12-07 梅津さまご決定＝先頭に 100 と 500 を足しました。
+     理由＝ふだんお店へ行かれる1回は中央値35kmです。最初が1,000kmだと数回 行かないと
+     1行も出ませんが、100と500が在れば1〜2回 行かれた方にもすぐ出ます。 */
+  const PM_KM    = [100, 500, 1000, 3000, 5000, 10000, 20000, 50000];  // ご自身の距離(km)
+  const PM_PREFS = [3, 5, 10, 20, 30, 47];                   // 訪れた都道府県の数
+  /* 「近い」の決め＝いまの節目から次の節目までの、この割合を越えたら1行を出します。
+     ★2026-12-07 梅津さまご決定＝0.5 から 0.3 へ下げました。
+       理由＝ふだんお店へ1回 行かれると35km。0.5のままだと100kmまでの進み具合が0.35で
+       届かず、1回目の方に1行も出ませんでした。0.3なら1回目から「あと65kmで100km」が出ます。
+     🛑この数は、杯数・都道府県・ご自身の距離の3つに同じように効きます。
+       3つとも近くなっても、下の pmMileLine が進み具合のいちばん大きい1つだけを返すので、
+       画面に出るのは必ず1行です。 */
+  const PM_NEAR  = 0.3;
+  /* 今月の一杯に出す写真の枚数（1行に4枚） */
+  const PM_PHOTOS = 4;
+
   const open = key => {
     const q = (key === "homecity" && HOMECITY_V) ? ("?v=" + HOMECITY_V) : "";
     location.href = "https://liff.line.me/" + LIFF[key] + q;
   };
-  let _resiRaw = "";   // ★お住まいの文字（› を付けない素のまま。「買ったもの」の見出しで使う）
 
-  // 行きたいリスト（案B・専用ページ saved.html）。
-  // 本番＝専用LIFF(LIFF.saved)へ。テスト（saved LIFF未発行）＝同一オリジンへ相対遷移＝
-  // このページが入れた jcj_uid を saved.html が引き継いで表示（入口ID発行なしで実機確認できる）。
+  // 行きたいリスト（保存したお店の一覧 saved.html）へ。
+  // 専用LIFFは発行しない方針＝同一オリジンへ相対遷移。このページが入れた jcj_uid を saved.html が引き継ぐ。
   function openWish(){
-    if (SAVED_READY){ open("saved"); return; }   // 専用LIFF発行時のみ：そのLIFFへ
-    // 相対遷移＝同一オリジンの行きたいリストへ（このページが入れた jcj_uid を saved.html が引き継ぐ）。
-    // ★本番注意（リリース番へ）：passport.html と saved.html を必ず"同じ階層"に置くこと。
-    //   本番はフォルダ運用(例 /passport/)ゆえ /saved/ 等 別フォルダに置くと相対 saved.html が404になる
-    //   （パスポート本番化で shop.html 未同梱404の前例あり）。アップ前に配置と相対パスを実機確認。
+    if (SAVED_READY){ open("saved"); return; }   // 将来 専用LIFFを発行した時だけ そちらへ
+    // ★本番配置の絶対条件：index.html(=passport) と saved.html と shop.html を必ず"同じ階層"に置くこと。
+    //   本番はフォルダ運用(/passport/)ゆえ別フォルダに置くと相対 saved.html が404＝タップで開かない＝送客が死ぬ。
     location.href = "saved.html";
   }
 
   // ── 行きたいリストの件数（「まだ行っていない」軒数）────────────────────────
-  //   出どころは既にある2つの入口だけ（新しい入口は作っていない）：
-  //     action=saved_list   … その人が保存したお店の一覧
+  //   出どころは本番GASに既にある2つの入口だけ（新しい入口は作っていない）：
+  //     action=saved_list   … その人が保存したお店の一覧（id しか使わない＝写真の有無に依存しない）
   //     action=user_context … その人が行ったお店の一覧（visited）
-  //   この2本は本体(action=passport)と並行で投げ、返事を待たずに画面は出す。
+  //   この2本はパスポート本体(action=passport)と並行で投げ、返事を待たずに画面は出す。
   //   落ちた/遅い時は数字を出さないだけ＝今までと同じ見た目に留まる（表示は絶対に止めない）。
   function renderWish(n){          // n＝まだ行っていない軒数（null＝まだ分からない）
     const cnt = $("wishCnt"), sub = $("wishSub");
@@ -339,6 +454,7 @@
   }
   let _wishSaved = 0;              // 保存した総数（0軒の人と「全部行った人」を言い分けるために持つ）
   async function loadWish(userId){
+    // 前回の数字があれば先に出す（2回目以降は開いた瞬間に数字が入っている）
     try{
       const c = JSON.parse(localStorage.getItem("jcj_wish_"+userId)||"null");
       if(c && typeof c.n === "number"){ _wishSaved = c.saved||0; renderWish(c.n); }
@@ -360,76 +476,348 @@
     }catch(e){}
   }
 
-  // 地球何周目メーター（totalKm / goalKm から算出）
+  /* ★★★ 2026-12-07 ここから、足した仕組み一式です（日記の見せ方 第2弾②）。
+     ① 今月の一杯（写真と件数）
+     ② 大きいロゴスタンプの絵が出なかったときの付け直し
+     ③ 次の節目までの1行
+     🛑★新しい受け口は作っていません。読みに行く先も増やしていません＝
+       いままでどおり action=passport の【1本】だけです。
+       ★2026-12-07 本部の見極め＝「1つの画面で2本 読みに行くと、通せる画面の数が半分になる。
+         パスポートはいちばん開かれる画面なので2本にはできない」。
+         ⇒ 足りない3つ（cups・prefCount・thisMonth）は、受け口が同じお返事に入れて返します
+           （本番の新しいファイル passport_extra.gs）。この画面は受け取って出すだけです。 */
+
+  let _pmPhKey = "";   // いま画面に出ている写真の並び（同じなら作り直しません）
+  let _pmSum   = null; // 受け口から届いた数（cups / prefCount / thisMonth）
+  let _pmKm    = null; // 受け口から届く ご自身の距離(km)
+
+  /* 保存された写真の住所を、LINEの中のブラウザで映りやすい形に直します。
+     ★コーヒー日記の画面（history）と同じ直し方です。Drive以外の住所はそのままです。 */
+  function pmThumb(u){
+    if(!u) return u;
+    var m = String(u).match(/lh3\.googleusercontent\.com\/d\/([^=?\/]+)/)
+         || String(u).match(/[?&]id=([^&]+)/)
+         || String(u).match(/\/d\/([^/?]+)/);
+    if(m && m[1]) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w400";
+    return u;
+  }
+
+  /* 大きいロゴスタンプの絵が出なかったときに、お店の名前の頭2文字へ差し替えます。 */
+  function pmFixLogoImages(){
+    const box = $("circles"); if(!box) return;
+    const imgs = box.querySelectorAll(".stamp .ph img");
+    for (let i=0;i<imgs.length;i++){
+      const im = imgs[i];
+      const swap = function(){
+        const p = im.parentNode; if(!p) return;
+        const sp = document.createElement("span");
+        sp.className = "ini";
+        sp.textContent = String(im.getAttribute("alt") || "?").slice(0,2) || "?";
+        p.innerHTML = "";
+        p.appendChild(sp);
+      };
+      im.addEventListener("error", swap);
+      if (im.complete && im.naturalWidth === 0) swap();   // 付ける前に失敗していた分
+    }
+  }
+
+  /* 受け口のお返事から、画面に出す数を取り出します。
+     ★CONFIG の passport_top_on が off のときは、3つとも null で届きます ⇒ null を返す＝出しません。
+     ★古い端末に残っている前回の中身には、この3つが入っていないことがあります。そのときも null です。 */
+  function pmTake(d){
+    if (!d) return null;
+    const cups = Number(d.cups);
+    const pref = Number(d.prefCount);
+    const tm   = d.thisMonth;
+    if (!isFinite(cups) || d.cups === null || d.cups === undefined) return null;
+    return {
+      cupAll:    cups,
+      prefCount: (isFinite(pref) && pref !== null) ? pref : 0,
+      cupThis:   (tm && Number(tm.count)) || 0,
+      shopThis:  (tm && Number(tm.shops)) || 0,
+      photos:    (tm && Array.isArray(tm.photos) ? tm.photos : [])
+                   .slice(0, PM_PHOTOS).map(pmThumb)
+    };
+  }
+
+  /* 次の節目を探します。いちばん上の節目まで行かれた方には null を返します（1行を出しません）。
+     ★「進み具合」＝いまの節目から次の節目までの、どこまで来たかの割合です。 */
+  function pmNext(v, steps){
+    let prev = 0;
+    for (let i=0;i<steps.length;i++){
+      if (v < steps[i]){
+        const span = steps[i] - prev;
+        return { next: steps[i], rate: span > 0 ? (v - prev) / span : 0 };
+      }
+      prev = steps[i];
+    }
+    return null;
+  }
+
+  /* 節目の1行の文を作ります。3つのうち、次の節目にいちばん近い1つだけを返します。
+     ★近い節目が無いときは「今月 ◯店・◯杯」に切り替えます。
+     ★どちらも0のときは空の文字を返します＝1行も出しません。 */
+  function pmMileLine(s, km){
+    if (!s) return "";
+    const cands = [];
+    const r1 = pmNext(s.cupAll, PM_CUPS);
+    if (r1) cands.push({ rate: r1.rate,
+      html: "あと<b>" + (r1.next - s.cupAll).toLocaleString() + "</b>杯で" + r1.next.toLocaleString() + "杯" });
+    const r3 = pmNext(s.prefCount, PM_PREFS);
+    if (r3) cands.push({ rate: r3.rate,
+      html: "あと<b>" + (r3.next - s.prefCount).toLocaleString() + "</b>県で" + r3.next.toLocaleString() + "県" });
+    if (typeof km === "number"){
+      const r2 = pmNext(km, PM_KM);
+      if (r2) cands.push({ rate: r2.rate,
+        html: "あと<b>" + (r2.next - km).toLocaleString() + "</b>kmで" + r2.next.toLocaleString() + "km" });
+    }
+    cands.sort(function(a,b){ return b.rate - a.rate; });
+    if (cands.length && cands[0].rate > PM_NEAR) return cands[0].html;
+    if (s.shopThis > 0 || s.cupThis > 0)
+      return "今月 <b>" + s.shopThis + "</b>店・<b>" + s.cupThis + "</b>杯";
+    return "";
+  }
+
+  /* 今月の一杯と、節目の1行を画面に出します。 */
+  function pmPaint(){
+    const box = $("pmBox"), lineEl = $("pmMile");
+    if (!box || !lineEl) return;
+    const s = _pmSum;
+
+    // ① 今月の一杯（今月0杯の方には、囲みごと出しません）
+    if (s && s.cupThis > 0){
+      $("pmCup").textContent = s.cupThis.toLocaleString();
+      /* ★写真が前と同じときは作り直しません（作り直すと同じ写真をもう一度 読みに行くためです） */
+      const key = (s.photos||[]).join("|");
+      if (key !== _pmPhKey){
+        _pmPhKey = key;
+        $("pmPh").innerHTML = (s.photos||[]).map(function(u){
+          return '<img src="' + esc(u) + '" loading="lazy" alt="">';
+        }).join("");
+        // 出なかった写真は、その1枚だけ取り除きます（壊れた絵は出しません）
+        const ims = $("pmPh").querySelectorAll("img");
+        for (let i=0;i<ims.length;i++){
+          (function(im){
+            const drop = function(){ if (im.parentNode) im.parentNode.removeChild(im); };
+            im.addEventListener("error", drop);
+            if (im.complete && im.naturalWidth === 0) drop();
+          })(ims[i]);
+        }
+      }
+      box.classList.remove("hidden");
+    } else {
+      box.classList.add("hidden");
+    }
+
+    // ③ 節目の1行
+    const line = pmMileLine(s, _pmKm);
+    if (line){ lineEl.innerHTML = line; lineEl.classList.remove("hidden"); }
+    else { lineEl.innerHTML = ""; lineEl.classList.add("hidden"); }
+  }
+
+  /* ☕ ★★2026-12-25 足しました＝ポイントの数字を置きます。
+   *  ★受け口 action=passport のお返事の中の point を見るだけです。
+   *    ⇒ サーバーへ投げる回数は いままでと同じです。1本も増えません。
+   *  ★出す数字は【1つだけ】です（オーナーさまご決定2）。
+   *  ★0ポイントの方には、囲みごと出しません（空の囲みを出さない・いままでと同じ考え方）。
+   *  ★止めてあるとき（CONFIG point_show_on が off）は p.on が false で届きます。 */
+  let _ptBlock = null;
+  function pmPtPaint(){
+    const el = $("pmPt");
+    if (!el) return;
+    const p = _ptBlock;
+    if (!p || p.on !== true || !(Number(p.balance) > 0)){
+      el.innerHTML = ""; el.classList.add("hidden"); return;
+    }
+    const n = Number(p.balance) || 0;
+    /* ★「1,240 ポイント」。★3桁ごとの区切りは、ほかの数字と同じ toLocaleString です。 */
+    let h = '<b>' + esc(n.toLocaleString()) + '</b> ポイント';
+    /* ★春から抽選に使えます（ご決定2＝この囲みの中に置く。文言は仮）。
+     *  ★文はサーバー（CONFIG point_note_line）から届きます ⇒ 画面を上げ直さずに替えられます。 */
+    if (p.note) h += '<span class="pmPtNote">' + esc(p.note) + '</span>';
+    /* ★最近 付いた分。★押すまでは出しません（長い列にすると読まれないため）。 */
+    const rec = (p.recent || []);
+    if (rec.length){
+      h += '<span class="pmPtMore" id="pmPtMore">最近ついた分を見る</span>' +
+           '<div class="pmPtList" id="pmPtList">' +
+           rec.map(function(r){
+             return '<div>' + esc(r.date || "") + '\u3000' + esc(r.kind || "") +
+                    '\u3000<b>＋' + (Number(r.pt) || 0) + '</b></div>';
+           }).join("") + '</div>';
+    }
+    el.innerHTML = h;
+    el.classList.remove("hidden");
+    const more = $("pmPtMore"), list = $("pmPtList");
+    if (more && list){
+      more.onclick = function(){
+        const open = list.classList.toggle("on");
+        more.textContent = open ? "とじる" : "最近ついた分を見る";
+      };
+    }
+  }
+
+  /* ☕ ★★2026-12-25 足しました＝「読まれた」のお返しを置きます。
+   *  ★出すのは多くても3行です。0のものは その行を出しません。
+   *  🛑 ご決定4＝読まれた回数は【日記1件ごとに数えられるようになってから】出します。
+   *    ⇒ diary_view の表に1行も無いうちは views が0で届き、その行は出ません。
+   *  ★受け口 action=passport のお返事の中の feedback を見るだけです（本数は増えません）。 */
+  let _fbBlock = null;
+  function pmFbPaint(){
+    const el = $("pmFb");
+    if (!el) return;
+    const f = _fbBlock;
+    if (!f || f.on !== true){ el.innerHTML = ""; el.classList.add("hidden"); return; }
+    const views  = Number(f.views)  || 0;
+    const people = Number(f.people) || 0;
+    const likes  = Number(f.likes)  || 0;
+    if (!views && !people && !likes){ el.innerHTML = ""; el.classList.add("hidden"); return; }
+    const lines = [];
+    if (views)  lines.push('あなたの一杯は、今月 <b>' + views.toLocaleString() + '</b> 回 読まれました。');
+    if (people) lines.push('あなたの一杯を読んで、<b>' + people.toLocaleString() + '</b> 人がそのお店へ行かれました。');
+    if (likes)  lines.push('今月 <b>' + likes.toLocaleString() + '</b> 件の いいね をいただきました。');
+    el.innerHTML = lines.join("<br>");
+    el.classList.remove("hidden");
+  }
+  /* ★★★ 2026-12-07 ここまでが、足した仕組み一式です。 */
+
+
+  // 地球何周目メーター（地球一周=40,075km を1周単位に＝距離メーターページ準拠。goalKmは目標総距離で1周単位ではない）
   function renderEarth(totalKm, goalKm){
-    goalKm = goalKm || 40075;
-    const laps = Math.floor(totalKm / goalKm);          // 完走した周回数
-    const into = totalKm - laps * goalKm;               // 今の周の到達km
-    const lap  = laps + 1;                              // 「今なん周目」
-    const pct  = Math.max(0, Math.min(100, Math.round(into / goalKm * 100)));
-    $("goalKm").textContent = Math.round(goalKm).toLocaleString();
+    const EARTH = 40075;                                 // 地球一周(km)＝「1周」の単位
+    const laps = Math.floor(totalKm / EARTH);            // 完走した周回数
+    const into = totalKm - laps * EARTH;                 // 今の周の到達km
+    const lap  = laps + 1;                               // 「今なん周目」
+    const pct  = Math.max(0, Math.min(100, Math.round(into / EARTH * 100)));
+    $("goalKm").textContent = EARTH.toLocaleString();    // ラベル「1周 = 40,075km」
     $("earthFill").style.width = pct + "%";
     if (laps >= 1){
       $("lapLabel").innerHTML = "地球<b>" + lap + "周目</b>へ";
       $("earthCap").textContent = "地球" + laps + "周を達成、いま" + lap + "周目 " + Math.round(into).toLocaleString() + "km（" + pct + "%）";
     } else {
-      const remain = Math.max(0, goalKm - totalKm);
+      const remain = Math.max(0, EARTH - totalKm);
       $("lapLabel").innerHTML = "地球<b>1周目</b>";
       $("earthCap").textContent = "地球1周まで あと約 " + Math.round(remain).toLocaleString() + "km（" + pct + "%）";
     }
   }
 
+  /* ★★2026-12-08 「試飲チケット」の段を出すか出さないかを決めます。
+     ★決めているのは受け口（passport_ticket_row.gs）です。この画面は受け取って出し入れするだけです。
+     ★出さないのは、受け口が ticketRowHide に【true そのもの】を返したときだけです。
+     ★それ以外は ぜんぶ出します＝
+         ・false が届いた
+         ・null が届いた（分かっていない）
+         ・欄ごと無い（端末に残っている前回の中身）
+         ・true 以外の値（文字の "true" も出す側に入れます）
+         ・囲みが見つからない
+     🛑 隠す側に倒さない形にしてあります。券をお持ちの方が券の画面へ行けなくなるためです。 */
+  function ptkApply(d){
+    const box = $("navTicketsRow");
+    if (!box) return;
+    const hide = (d && d.ticketRowHide === true);
+    box.classList.toggle("hidden", hide);
+  }
+
   function render(d){
-    // ★2026-10-11 オーナー指示：PASSPORT No. の下の行に番号を出す
+    // ★2026-10-14 オーナー指示：PASSPORT No. の下の行に番号を出す
     $("pno").innerHTML    = "PASSPORT No.<br>" + esc(d.no || "JC-000000");
     // ★2026-10-05 お住まいの行（審査会 A-3 条件1：すでに設定済みの方にも、ここから入れる）
     //   設定済み＝「東京都 目黒区 上目黒」／未設定＝「東京都」。どちらでも押せる。
-    _resiRaw = [d.residence || "", d.homeCity || ""].filter(Boolean).join(" ");
-    $("resi").textContent = _resiRaw ? (_resiRaw + " ›") : "お住まいを入れる ›";
+    // ★2026-10-08 直し（オーナー決定・案C）：市区町村が入っている方は、都道府県を重ねて出さない。
+    //   理由＝重ねると てっぺんの帯が2行に折り返し、パスポート番号まで2行に押し出されました
+    //        （帯の高さ 50.5 → 67。実際に描かせて測りました）。
+    //   ★まだ市区町村を入れていない方には、いままでどおり都道府県が出ます。
+    const resiRaw = String(d.homeCity || "").trim() || String(d.residence || "").trim();
+    $("resi").textContent = resiRaw ? (resiRaw + " ›") : "お住まいを入れる ›";
     $("resi").classList.add("tap");
-    $("resi").classList.toggle("val", !!_resiRaw);   // ★決まっているときだけ太字
-    // ★2026-10-11 オーナー指示：決めたお名前（ニックネーム）をパスポートにも出す。
+    $("resi").classList.toggle("val", !!resiRaw);   // ★2026-10-14 決まっているときだけ太字
+    // ★2026-10-14 オーナー指示：決めたニックネームをパスポートにも出す。
     //   決めていなければ「ニックネーム ›」のまま（押すと決める画面へ）。
     const _nick = String(d.nickname || "").trim();
     if ($("nickLine")){
       $("nickLine").textContent = _nick ? (_nick + " ›") : "ニックネーム ›";
       $("nickLine").classList.toggle("val", !!_nick);
     }
-    // ☕ ★★2026-10-25 「コーヒー日記」の入口に、飲んだ一杯の数を出す。（★2026-10-29 言葉を「残した一杯」から変えました）
-    //   ★0杯のときは出しません（「0杯」は、書いていないことを責める形に読めるため）。
-    //   ★前回分（localStorage）には cupCount が入っていないことがあります。
-    //     ★そのときも出しません（0杯と嘘をつかない）。最新が届いたら出ます。
-    const _cup = Number(d.cupCount);
-    if ($("navCup")){
-      if (Number.isFinite(_cup) && _cup > 0){
-        $("navCup").textContent = _cup + "杯";
-        $("navCup").classList.remove("hidden");
-      } else {
-        $("navCup").classList.add("hidden");
-      }
-    }
     // ロゴ帳の丸（取得ロゴ＋空丸。合計は最低16マスまで空丸で満たす＝並びが崩れない）
     const got = Number(d.logoGot)||0, total = Number(d.logoTotal)||0;
     $("logoGot").textContent   = got;
     $("logoTotal").textContent = total;
+    // ★2026-12-05 足しました＝会場でお会いしたロースターの数。0のときは1行も出しません。
+    const metOnly = Number(d.metOnly)||0;
+    if(metOnly>0){ $("nMet").textContent = metOnly; $("metLab").classList.remove("hidden"); }
+    else { $("metLab").classList.add("hidden"); }
+    /* ★★2026-12-07 書き替えました（第2弾②(b)）。
+       前＝横8列×2行＝小さい丸16マス。集めていない分は点線の空き丸で埋めていました。
+       後＝集めた分だけを、お店の名前が読める大きさで1行に4つ。空き丸は1つも作りません。
+       🛑本番の受け口（passport_api.js の logos）が返すのは【先頭8件】です。
+         9軒以上 集めた方は、ここに8軒まで並びます。全部はロゴ帳でご覧いただきます。
+         すぐ上の「集めたロースター ◯ / ◯」には本当の数が出ます（この書き替えで変えていません）。
+       🛑ここに並ぶのは【そのお店へ行って集めた分】だけです。会場でお会いした分は
+         受け口の logos に入っていないので、1つも並びません（色の区別は消していません）。
+         会場の分は、すぐ上の「会場でお会いしたロースター ◯」の1行が受け持っています。 */
     const logos = Array.isArray(d.logos) ? d.logos : [];
-    const slots = Math.max(16, Math.ceil((logos.length)/8)*8);
     let html = "";
-    for (let i=0;i<slots;i++){
-      if (i < logos.length){
-        const g = logos[i];
-        html += '<div class="cir got"><img src="'+esc(g.logo)+'" alt="'+esc(g.name)+'" onerror="this.parentNode.textContent=\''+esc((g.name||"?").slice(0,2))+'\'"></div>';
-      } else {
-        html += '<div class="cir emp"></div>';
-      }
+    for (let i=0;i<logos.length;i++){
+      const g = logos[i] || {};
+      const nm = String(g.name || "");
+      html += '<div class="stamp"><div class="ph">'
+            +   '<img src="' + esc(g.logo) + '" alt="' + esc(nm) + '">'
+            + '</div><div class="nm">' + esc(nm) + '</div></div>';
     }
     $("circles").innerHTML = html;
+    /* 絵が出なかったときは、お店の名前の頭2文字を出します（壊れた絵は出しません）。
+       ★前のやり方（img の onerror の中に文字を書く）は、お店の名前に ' や " が入ると
+         壊れるので、ここで付け直す形にしました。 */
+    pmFixLogoImages();
     // 個人の数字
     $("shopCount").textContent = (Number(d.shopCount)||0).toLocaleString();
     $("yourKm").textContent    = (Number(d.yourKm)||0).toLocaleString();
+    /* ★2026-12-07 受け口の1本のお返事から、足した3つを取り出します（読みに行く先は増やしていません）。
+       ★CONFIG の passport_top_on が off のときは3つとも null で届き、2つとも出ません。 */
+    _pmKm  = Number(d.yourKm) || 0;
+    _pmSum = pmTake(d);
+    pmPaint();
+    /* ☕ ★★2026-12-25 足しました＝ポイントと、読まれたのお返し。
+     *  ★読みに行く先は1本も増やしていません（action=passport のお返事の中に在ります）。
+     *  ★Apps Script がまだ古くて point / feedback が返ってこないときは、
+     *    どちらの囲みも出ません（画面は いままでどおり出ます）。 */
+    _ptBlock = d.point    || null;                                       // ★足した行
+    _fbBlock = d.feedback || null;                                       // ★足した行
+    pmPtPaint();                                                         // ★足した行
+    pmFbPaint();                                                         // ★足した行
+    /* ★★2026-12-08 足しました＝「試飲チケット」の段を出すか出さないか。
+       🛑 出す側に倒します。受け口が true そのものを返したときだけ出しません。
+          理由＝隠す側に倒すと、券をお持ちの方が券の画面へ行けなくなります。
+       ★端末に残っている前回の中身には ticketRowHide が入っていません ⇒ そのときも段は出ます。
+       ★囲みの div ごと出し入れします（中の1段だけを消すと空いた余白が残ります）。 */
+    ptkApply(d);
+    // 🔴 2026-10-01 のべ来店回数（審査会の条件7）＝軒数が主・のべは下に小さく。
+    //   ★軒数と回数が同じ方には出しません（くどくなるため）。
+    const visits = Number(d.visits) || 0;
+    const shops  = Number(d.shopCount) || 0;
+    $("visitsSub").textContent = (visits > shops) ? ("のべ" + visits.toLocaleString() + "回") : "";
+    // 🔴 2026-10-01 つながり＝人数（決定10）。
+    //   ★0人のときは【枠ごと出しません】（オーナー決定「0の時は、数字を見せない」）。
+    //   ★旅の距離・訪れた店は 0でも出します（★一度も行っていない方が1,223人＝65.7%。
+    //     その方の画面から数字が全部 消えてしまうため）。
+    const conn = Number(d.connections) || 0;
+    if (conn > 0) {
+      $("connCount").textContent = conn.toLocaleString();
+      $("statConn").classList.remove("hidden");
+    } else {
+      $("statConn").classList.add("hidden");
+    }
     // みんなの距離＋地球周回
     $("totalKm").textContent = (Number(d.totalKm)||0).toLocaleString();
     $("members").textContent = (Number(d.members)||0).toLocaleString();
+
+    /* 🌏 世界からのコーヒー旅（ご決定3・4）＝人数だけ。0人のあいだは行を出しません。 */
+    const ovs = Number(d.overseasPeople) || 0;
+    if (ovs > 0){
+      $("overseasPeople").textContent = ovs.toLocaleString();
+      $("overseasRow").classList.remove("hidden");
+    } else {
+      $("overseasRow").classList.add("hidden");
+    }
     renderEarth(Number(d.totalKm)||0, Number(d.goalKm)||40075);
 
     $("status").classList.add("hidden");
@@ -438,93 +826,21 @@
 
   function wireNav(){
     $("circles").onclick = () => open("logobook");
+    // ★2026-12-07 今月の一杯を押したら、コーヒー日記を開きます（新しい入口の文字は作っていません）
+    if ($("pmBox")) $("pmBox").onclick = () => open("history");
+    $("logoTap").onclick = () => open("logobook");
     $("wishList").onclick = openWish;
     $("navLogo").onclick = () => open("logobook");
+  $("navShop").onclick = () => open("shop");
+    $("navTickets").onclick = () => open("tickets");   // ★2026-10-17 追加
     $("navHistory").onclick = () => open("history");
     $("navDiscover").onclick = () => open("discover");
     $("distBox").onclick = () => open("distance");
     $("statKm").onclick    = () => open("distance");   // あなたの距離 → 旅メーター
     $("statShop").onclick   = () => open("logobook");    // 訪れた店 → ロゴ帳
-
-    // ☕ 2026-09-26：「買ったもの」。★この画面を出しきってから、あとで中身を読みに行きます。
-    //   ★理由＝パスポートは今でも数秒かかります。★これ以上 遅くしません。
-    $("resi").onclick     = () => open("homecity");  // ★お住まいの行 → お住まいの郵便番号の画面
-    // ★2026-10-11 お名前の行 → お名前を決める画面（同じ置き場の相対遷移）
+    $("resi").onclick       = () => open("homecity");    // ★お住まいの行 → お住まいの郵便番号の画面
+    // ★2026-10-14 ニックネームの行 → お名前を決める画面（同じ階層への相対遷移）
     if ($("nickLine")) $("nickLine").onclick = () => { location.href = "nickname.html"; };
-    $("navBought").onclick = showBought_;
-    $("bvBack").onclick    = hideBought_;
-  }
-
-  /* ========================================================================
-     ☕ 買ったもの（2026-09-26）
-     ・★並べるのは【券】と【カップ】の2つだけ（★2026-09-26 オーナー決定）。
-       ★増やすときは BOUGHT_ROWS_ に1行 足すだけで並びます。
-     ・★ボタンの中には数を書きません（★書くとボタンの大きさがズレて3つ並びが崩れます）。
-       ★まだ使っていない券か、受け取っていないカップがあるとき【だけ】枠をピンクにします。
-     ・★「買ったもの」は同じページの中で切り替えます。★新しいLIFFの番号は作りません
-       （★この事業は番号の取り違えで一度 転んでいます）。
-     ======================================================================== */
-  let BOUGHT_ = null;   // ★cup_state の返事をそのまま置く場所
-
-  async function loadBought_(userId){
-    if (!userId) return;
-    let s = null;
-    try {
-      const r = await fetch(GAS_URL + "?action=cup_state&userId=" + encodeURIComponent(userId) + "&_=" + Date.now());
-      s = await r.json();
-    } catch (e) {
-      return;   // ★取れなければ、何も変えません（★パスポートを壊さない）
-    }
-    if (!s || s.ok !== true) return;
-    if (_started && userId !== _started) return;   // ★別の人に切り替わった後の古い返事は捨てる（loadWish と同じ作法）
-    BOUGHT_ = s;
-    // ★枠の色だけを変えます（★中の文字は増やしません）。
-    const b = $("navBought");
-    if (b) b.classList.toggle("pink", s.hasPending === true);
-  }
-
-  function boughtRowsHtml_(s){
-    const rows = [];
-    const t = Number(s.tickets) || 0;
-    const cup = s.cup || {};
-    const bought = Number(cup.bought) || 0;
-    const remain = Number(cup.remaining) || 0;
-    if (t > 0) {
-      rows.push('<div class="mrow yet"><span class="tx"><b>試飲チケット</b>' +
-        '<span>会場のブースで一杯と交換できます</span></span>' +
-        '<span class="cnt">' + t + '枚</span></div>');
-    }
-    if (remain > 0) {
-      rows.push('<div class="mrow yet"><span class="tx"><b>カップ</b>' +
-        '<span>会場の受付でお受け取りください</span></span>' +
-        '<span class="cnt">' + remain + 'つ まだ</span></div>');
-    } else if (bought > 0) {
-      const when = String(cup.lastHandedAt || "");
-      rows.push('<div class="mrow done"><span class="tx"><b>カップ</b>' +
-        '<span>' + (when ? esc(when) + 'に受け取りました' : '受け取り済みです') + '</span></span>' +
-        '<span class="cnt">受け取り済み</span></div>');
-    }
-    return rows;
-  }
-
-  function showBought_(){
-    const body = $("bvBody");
-    $("bvPno").innerHTML  = $("pno").innerHTML;   // ★2行のまま写す
-    $("bvResi").textContent = _resiRaw;
-    const rows = BOUGHT_ ? boughtRowsHtml_(BOUGHT_) : [];
-    body.innerHTML = rows.length
-      ? rows.join("")
-      : '<div class="emptybox"><div class="b">まだありません</div>' +
-        '<div class="s">試飲チケットとカップは、<br>会場と「チケットを買う」から買えます</div></div>';
-    $("main").classList.add("hidden");
-    $("boughtView").classList.remove("hidden");
-    window.scrollTo(0, 0);
-  }
-
-  function hideBought_(){
-    $("boughtView").classList.add("hidden");
-    $("main").classList.remove("hidden");
-    window.scrollTo(0, 0);
   }
 
   // ── お知らせ（アプリを開いた時のポップアップ・CONFIG駆動・「お知らせ1本につき1回」）──
@@ -635,13 +951,11 @@
   }
 
   // ★2026-10-05（イ）画面が表に戻ってきたら、裏で取り直す。
-  //   ★「前回分を先に出す」作り（本部v36・2026-09-01 オーナー承認）は そのままです。
-  //     そのうえで最新を取り直すだけなので、速く見える良さは落ちません。
   //   理由＝お住まいを直してパスポートへ戻っても読み直さないので、古い県が出たままだった。
   function reloadIfVisible_(){
     if (document.visibilityState !== "visible") return;
-    if (!_started) return;                       // まだ始まっていない
-    if (Date.now() - _lastLoadAt < 2000) return; // 立て続けに呼ばれても1回だけ
+    if (!_started) return;
+    if (Date.now() - _lastLoadAt < 2000) return;
     loadData(_started);
   }
   document.addEventListener("visibilitychange", reloadIfVisible_);
@@ -660,7 +974,6 @@
     }catch(e){}
     loadData(userId);
     loadWish(userId);      // 行きたいリストの件数（本体と並行・遅れて入る）
-    loadBought_(userId);   // ☕ 買ったもの（本体と並行・遅れて入る）★パスポートを遅くしない
     sendPageView(userId);  // このパスポートを開いた記録
   }
 

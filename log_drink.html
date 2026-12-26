@@ -140,6 +140,14 @@
   #done .refBtn{display:inline-block;background:var(--brand-deep);color:#fff;text-decoration:none;font-weight:800;
     border-radius:12px;padding:13px 26px;font-size:15px;box-shadow:0 4px 10px rgba(192,74,85,.25)}
   #done .refTiny{font-size:11px;color:var(--ink-sub,#6E6E6E);margin-top:9px}
+  /* ☕ ★★2026-12-25 足しました＝日記を書いたあとに出す「＋◯pt」。
+     ★色は緑1色 #2B5D4F。ピンクは1色も使いません。 */
+  .ldPt{background:#fff;border:1px solid #DAD0BE;border-radius:11px;
+        padding:9px 12px;margin:10px auto 0;max-width:420px;text-align:center}
+  .ldPt .ldPtBig{font-size:22px;font-weight:900;color:#2B5D4F;letter-spacing:.04em;
+                 line-height:1.6}
+  .ldPt .ldPtRow{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A}
+  .ldPt .ldPtRow b{color:#2B5D4F;font-weight:900}
 </style>
 </head>
 <body>
@@ -627,6 +635,35 @@
       if (!curShopId){
         $("doneMsg").innerHTML = "この一杯が、あなたのコーヒー日記になりました。<br>次の一杯も、ぜひ残してください。";
       }
+      /* ☕ ★★2026-12-25 足しました＝日記を書いて付いたポイントと、その内わけ。
+       *  ★内わけの例＝「日記（文字） 10pt」「日記（写真） 20pt」
+       *  ★ポイントが付かなかったとき（止めてあるとき・その日の3杯目から・
+       *    お店へ行かれてから7日より後・おうちの一杯）は1文字も出しません。
+       *  ★読みに行く先は1本も増やしていません
+       *    （いま送った drink_log_submit のお返事の中の points を見るだけです）。
+       *  ★Apps Script がまだ古くて points が返ってこないときも、画面は普通に出ます。
+       *  🛑 alert は使いません（Apps Scriptが配る画面では1文字も出ないためです）。
+       *  ★この画面での名前＝お返事は d です（書類の例の j では在りません）。
+       *    出す所は #done です（doneBox は この画面に在りません・機械で数えて0か所でした）。 */
+      try {                                                              // ★足した行
+        var _ptEsc = function (v) {                                      // ★足した行
+          return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) {  // ★足した行
+            return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]; });  // ★足した行
+        };                                                               // ★足した行
+        var _pt = d && d.points;                                         // ★足した行
+        if (_pt && Number(_pt.total) > 0) {                              // ★足した行
+          var _parts = (_pt.parts || []).map(function (q) {              // ★足した行
+            return '<div class="ldPtRow">' + _ptEsc(q.kind || "") +      // ★足した行
+                   ' <b>' + (Number(q.pt) || 0) + 'pt</b></div>';        // ★足した行
+          }).join("");                                                   // ★足した行
+          var _box = document.createElement("div");                      // ★足した行
+          _box.className = "ldPt";                                       // ★足した行
+          _box.innerHTML = '<div class="ldPtBig">＋' +                   // ★足した行
+            (Number(_pt.total) || 0) + ' pt</div>' + _parts;             // ★足した行
+          var _after = document.getElementById("done") || document.body;  // ★足した行
+          _after.appendChild(_box);                                      // ★足した行
+        }                                                                // ★足した行
+      } catch (ePt) { /* ★出なくても、日記は残っています */ }              // ★足した行
       $("main").classList.add("hidden");
       $("done").classList.remove("hidden");
       nkMaybeAsk();   // 🏷️ ★2026-10-16 ニックネームを1回だけ聞く（返事を待たない・出ないこともある）

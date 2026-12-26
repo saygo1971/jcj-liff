@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>コーヒー日記</title>
 <script src="jcj_liff.js"></script>
+<!-- ☕ ★2026-12-25 足しました＝日記の「いいね」を出す決まり（6つの画面で同じものを使います）。
+     ★新しく外へ出る所（LINEへ聞きに行く回数）は1回も増えません。
+     ★このファイル1つ（約12キロバイト）を読むだけです。 -->
+<script src="jcj_like.js"></script>
 <style>
   /* JCJ 新トンマナ8色（2026-08-31・全社トークン。ピンク=これから起こす／グリーン=終わったこと） */
   *{box-sizing:border-box}
@@ -155,6 +159,14 @@
   .todoN{font-size:13.5px;font-weight:700;color:#2A2A2A;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .todoGo{font-size:12px;font-weight:800;color:#1F3A2E;border:1.5px solid #1F3A2E;border-radius:8px;padding:5px 12px;flex:0 0 auto}
   .todoMore{font-size:11.5px;color:#8A8A8A;padding-top:9px;border-top:1px solid #F1ECE6;margin-top:2px}
+  /* ☕ ★★2026-12-25 足しました＝「読まれた」のお返し（オーナーさまご決定3）。
+     ★パスポートの .pmFb とまったく同じ決まりです（2つの画面で見た目がそろいます）。
+     ★15px・行の高さ2.0・字の間0.04em・黒 #1A1A1A。数字だけ緑 #2B5D4F。 */
+  .hFb{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;
+       background:#fff;border:1px solid #DAD0BE;border-radius:11px;
+       padding:7px 12px;margin:0 0 12px;text-align:center}
+  .hFb b{color:#2B5D4F;font-weight:900}
+  .hFb.hidden{display:none}
 </style>
 </head>
 <body>
@@ -191,6 +203,11 @@
        ★飛び先は同じ階層の others.html（専用のLINEの番号は作っていません）。
        🔴★本番では /history/others.html に置くこと。 -->
   <a class="othersLink" id="othersLink" href="others.html">みんなの一杯 ›</a>
+  <!-- ☕ ★★2026-12-25 足しました＝「読まれた」のお返し。
+       ★中身は下の hFbPaint() が置きます。
+       🛑 ご決定4＝読まれた回数は、日記1件ごとに数えられるようになってから出します。
+         ⇒ diary_view の表に1行も無いうちは、この囲みごと出ません。 -->
+  <div class="hFb hidden" id="hFb"></div>
   <div id="list"></div>
   <!-- ロースター紹介の入口（旅の記録の最後）＝推薦フォーム(テスト)へ -->
   <div class="jointo" id="jointo">
@@ -242,9 +259,34 @@
   let TODO_HTML = "";  // 「まだ書いていない一杯」のかたまり
   let KIND = "all";    // いま選ばれている切り替え
 
+  /* ☕ ★★2026-12-25 足しました＝「読まれた」のお返しを置きます。
+   *  ★パスポートの pmFbPaint とまったく同じ出し方です（2つの画面で文がそろいます）。
+   *  ★0のものは その行を出しません。3つとも0なら、囲みごと出しません。 */
+  function hFbPaint(f){
+    const el = $("hFb");
+    if (!el) return;
+    if (!f || f.on !== true){ el.innerHTML = ""; el.classList.add("hidden"); return; }
+    const views  = Number(f.views)  || 0;
+    const people = Number(f.people) || 0;
+    const likes  = Number(f.likes)  || 0;
+    if (!views && !people && !likes){ el.innerHTML = ""; el.classList.add("hidden"); return; }
+    const lines = [];
+    if (views)  lines.push('あなたの一杯は、今月 <b>' + views.toLocaleString() + '</b> 回 読まれました。');
+    if (people) lines.push('あなたの一杯を読んで、<b>' + people.toLocaleString() + '</b> 人がそのお店へ行かれました。');
+    if (likes)  lines.push('今月 <b>' + likes.toLocaleString() + '</b> 件の いいね をいただきました。');
+    el.innerHTML = lines.join("<br>");
+    el.classList.remove("hidden");
+  }
+
   function render(d){
     const checkins = (d.checkins||[]);
     const drinks = (d.drinks||[]);
+    /* ☕ ★★2026-12-25 足しました＝いいねの件数と、読まれたのお返し。
+     *  ★読みに行く先は1本も増やしていません（action=my_history のお返事の中に在ります）。
+     *  ★Apps Script がまだ古くて likeOn / feedback が返ってこないときは、
+     *    どちらも出ません（画面は いままでどおり出ます）。 */
+    try { if (window.JCJLike) JCJLike.setState(d); } catch (eLk1) {}      // ★足した行
+    hFbPaint(d.feedback || null);                                        // ★足した行
     // 記録も来店も無い時だけ「まだありません」。記録だけでも表示する（案A・2026-09-03）。
     if (!checkins.length && !drinks.length){
       $("status").classList.add("hidden");
@@ -465,6 +507,11 @@
         ? '<img class="hphoto" src="'+esc(toThumbUrl(rawPhoto))+'" loading="lazy" alt="" data-full="'+esc(rawPhoto)+'" '+
           'onerror="this.onerror=null;var b=document.createElement(\'div\');b.className=\'hphoto phbad\';b.textContent=\'写真を表示できません\';this.replaceWith(b);">'
         : '';
+      /* ☕ ★★2026-12-25 足しました＝この一杯に付いた いいねの件数。
+       *  ★ここは【ご自分の日記だけ】の画面なので、押せる形にはしません（件数だけ）。
+       *  ★0件のときは1文字も出しません（オーナーさまご決定）。
+       *  ★jcj_like.js がまだ置かれていないときも、画面は いままでどおり出ます。 */
+      const likeHtml = (window.JCJLike && dr) ? JCJLike.html(dr) : "";     // ★足した行
       return '<div class="hrow'+(recorded?' recorded':'')+'" data-shop="'+esc(r.shopId||"")+'">'+
         band+
         '<div class="htop"><div class="hdate"><span class="d">'+esc(r.date)+'</span>'+logo+'</div>'+
@@ -473,6 +520,7 @@
         '<div class="htags">'+tags+'</div></div></div>'+
         memoHtml+
         photoHtml+
+        likeHtml+                                                        // ★足した行
         privMark+
       '</div>';
     }).join("");

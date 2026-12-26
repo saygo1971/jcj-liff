@@ -81,9 +81,20 @@
   <div id="list"></div>
 </div>
 
+<!-- ☕ ★2026-12-25 足しました（オーナーさまご決定＝案A「押せるようにする」）
+     ＝LINEのご本人を知るための決まり。
+     ★読み込みが1本 増えます（jcj_liff.js を読みに行きます）。
+     ★LINEの外のブラウザで開かれたときは、利用者IDが空のままになり、
+       いいねは件数だけ出ます（画面は普通に出ます）。 -->
+<script src="jcj_liff.js"></script>
+<!-- ☕ ★2026-12-25 足しました＝日記の「いいね」を出す決まり（6つの画面で同じものを使います） -->
+<script src="jcj_like.js"></script>
 <script>
   // ★件数は ここ1か所だけ。変えるときは この数字を変える。
   const SHOW_COUNT = 20;
+  /* ☕ ★2026-12-25 足しました＝この画面のLIFFの番号。
+   *  ★コーヒー日記と同じ番号です（この画面は コーヒー日記の中から開かれます）。 */
+  const LIKE_LIFF_ID = "2010671952-GxiVPeeW";                            // ★足した行
   const GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -128,9 +139,13 @@
       // ★2026-10-15 お店の一杯だけ、押すとそのお店のページへ。
       //   ★飛び先は同じ置き場の shop.html（本番 /history/shop.html ／ テストは同じ並び）。
       var sid = String(x.shopId || "");
+      /* ☕ ★2026-12-25 足しました＝この一杯の いいね。
+       *  ★0件のときは1文字も出しません（オーナーさまご決定）。 */
+      var like = window.JCJLike ? JCJLike.html(x) : "";                  // ★足した行
       return '<div class="row'+(sid?' tap':'')+'"'+(sid?' data-shop="'+esc(sid)+'"':'')+'>'+
              '<div class="top"><span class="dt">'+esc(x.date||"")+'</span>'+who+shop+'</div>'+
-             (tags ? '<div class="tags">'+tags+'</div>' : '')+memo+photo+'</div>';
+             (tags ? '<div class="tags">'+tags+'</div>' : '')+memo+photo+like+'</div>';
+             //                                                     ↑★足した分
     }).join("");
     // ★2026-10-15 押したら そのお店のページへ。写真を押したときも同じ（拡大は作っていません）。
     $("list").querySelectorAll(".row.tap").forEach(function(r){
@@ -168,11 +183,29 @@
 
   async function main(){
     setupInvite();   // ☕ ★返事を待ちません（一覧の読み込みと同時に走ります）
+    /* ☕ ★2026-12-25 足しました＝LINEのご本人を知ります。
+     *  ★知れなくても（LINEの外で開かれたときも）止まりません。空のまま先へ進みます。
+     *  ★ここで待つ時間は、LINEのアプリの中では ほぼ0秒です。 */
+    let LIKE_UID = "";                                                   // ★足した行
+    try {                                                                // ★足した行
+      await JCJ.init(LIKE_LIFF_ID);                                      // ★足した行
+      const pf = await JCJ.profile();                                    // ★足した行
+      LIKE_UID = (pf && pf.userId) || "";                                // ★足した行
+    } catch (eU) { LIKE_UID = ""; }                                      // ★足した行
     try{
-      const res = await fetch(GAS_URL+"?action=recent_diary&limit="+SHOW_COUNT+"&_="+Date.now());
+      /* ☕ ★2026-12-25 &uid= を足しました＝「この方が すでに押したか」を出すためです。
+       *  🛑 返事には利用者IDは1文字も入りません（誰が書いたかは出さない決まりのままです）。
+       *  ★空のときは、&uid= を1文字も付けません。 */
+      const res = await fetch(GAS_URL+"?action=recent_diary&limit="+SHOW_COUNT
+            +(LIKE_UID ? "&uid="+encodeURIComponent(LIKE_UID) : "")+"&_="+Date.now());
       const d = await res.json();
       if (!d || !d.ok) throw new Error("ng");
+      /* ☕ ★2026-12-25 足しました＝いいねの件数と、押した印。 */
+      try {                                                              // ★足した行
+        if (window.JCJLike) { JCJLike.setState(d); JCJLike.setUser(LIKE_UID); }  // ★足した行
+      } catch (eLk1) {}                                                  // ★足した行
       render(d.entries || []);
+      try { if (window.JCJLike) JCJLike.bind("list"); } catch (eLk2) {}   // ★足した行
     }catch(e){
       $("list").innerHTML = '<div class="none">読み込めませんでした。<br>電波の良い場所でお試しください。</div>';
     }

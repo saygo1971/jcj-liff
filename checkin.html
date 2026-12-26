@@ -1,5 +1,15 @@
 <!doctype html>
+<!-- ☕ ★★2026-12-25 この中身は【本番の現物】を土台にしています。
+     ★なぜ＝ここに在った中身が本番より古く、いいね／ポイントを足す相手の仕組みが
+       1か所も在りませんでした（オーナーさまご決定「本番を土台にする」2026-12-25）。
+     ★入れ替える前の中身は JCJ事業部/_もどす用_webの4枚_20261225/ に控えてあります。
+     🛑 受け口（GAS_URL）と LINE公式アカウントは【テスト環境のもの】に替えてあります。
+        ★説明の行（<!-- --> や // で始まる行）には本番の文字が残っていますが、
+          動く所からは1か所も読まれません（機械で数えました）。 -->
 <html lang="ja">
+<!-- REL checkin/index.html prod v1 (この一杯を残す＝記録への入口新設 / 紹介ボタンを枠線へ格下げ / マイル特典を1行リンクへ) | 2026-09-06 | v0(live現物・RELコメント無し)を土台に差分のみ | 定数=本番(GAS AKfycbwvdgDo… / CHECKIN 2010671952-JEJp6R4e / LOG_DRINK 2010671952-GHkNcjqs / SHARE 2010671952-tIFYHtLE / OA @740rorcl) -->
+<!-- ★2026-10-01（朝）：マイルの使い道（豆の割引）が終わったので、「あと◯マイルで マイル特典」の案内と、交換ページへのリンクを外しました。 -->
+<!-- ★2026-10-01（昼）：単位を km にする日。(1)「マイル」の文字を画面から外した (2)「合計 ◯マイル」の行ごと削除（A-1＝使えるマイルは無くなる） (3) 紹介の +100 も画面から外した（★2026-10-01 オーナー決定で付与そのものを止めるため）。★祝福のお知らせは残る。 ★2026-10-22 オーナー指示で「＋◯km」と単位を出すようにした。 -->
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -8,75 +18,107 @@
   <meta http-equiv="Expires" content="0" />
   <title>JCJ チェックイン</title>
   <style>
-    :root{ --brand:#2B5D4F; --coral:#2B5D4F; --green:#2F7A57; --ink:#1A1A1A; --paper:#EFECE6; --brand2:#DCE7D8; --amber:#BA7517; --line:#DDD6CE; --muted:#6E6E6E; --hint:#999;
-      /* ★2026-10-07 緑1色トンマナ（docs/2026-09-28_確定_緑1色トンマナ仕様.md）。★色はここだけで決めます。 */
+    :root{ --brand:#2B5D4F; --brand2:#DCE7D8; --amber:#2B5D4F; --line:#e6e6e6; --muted:#666; --hint:#999;
+      /*★★2026-10-11 追加：受付の帯・無料の1杯・カップで使う色。
+       *  ★2026-10-08 オーナー決定の値です（緑 #2B5D4F／板 #EFECE6／枠線 #DDD6CE／文字 #1A1A1A／補助 #6E6E6E）。
+       *  ★新しい色は作っていません。★決まっている色を持ち込んだだけです。
+       *  ★既にある --brand などは1文字も変えていません。*/
       --green2:#2B5D4F; --panel2:#EFECE6; --line2:#DDD6CE; --ink2:#1A1A1A; --sub2:#6E6E6E; }
     *{box-sizing:border-box}
     body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;margin:0;background:#f4f4f2;color:#222}
     .wrap{max-width:480px;margin:0 auto;padding:14px}
     .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-    .hero{width:100%;height:170px;object-fit:cover;display:block;background:#C9D6DC}
+    .hero{width:100%;height:auto;display:block;background:#C9D6DC}
     .body{padding:16px}
-    .brand{font-size:12px;color:var(--muted);font-weight:700}
+    .brand{font-size:12px;color:var(--brand);font-weight:700}
     .shop{font-size:19px;font-weight:800;margin:3px 0}
     .pref{font-size:13px;color:var(--muted)}
-    .go{width:100%;margin-top:16px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:var(--coral)}
+    .go{width:100%;margin-top:16px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:var(--brand)}
     .go:disabled{opacity:.5}
+    /* 記録（今日の一杯）＝この画面の主役。塗りの主役ボタンは画面に1つだけ。 */
+    .recsec{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+    .rectitle{text-align:center;font-size:15px;font-weight:700;color:#222}
+    /* ☕ ★【2026-12-18 日記の使い方を教える（マルさんの依頼 項目39）】
+     *  ★「この一杯を残す」の すぐ下に出す1文の形です。
+     *  ★形＝15px／行の高さ2.0／字の間0.04em／黒(--ink2 #1A1A1A)。★ピンクは1色も使っていません。
+     *  ★この1文は .recsec の中に置きます＝受付では .recsec ごと消えるので、
+     *    受付の画面にも出ません（renderReceptionBand_ が .recsec を消しています）。 */
+    .dhw{text-align:center;font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--ink2);margin-top:10px}
+    /*★★2026-10-11 追加：受付の帯・持っている券・無料の1杯・カップ。
+     *  🔴★テスト環境では受付の帯を .recsec と呼んでいますが、
+     *    ★本番では .recsec が【記録（今日の一杯）の枠】に使われています。
+     *    ⇒ ★そのまま持ち込むと、記録の枠が緑の帯に化けます。
+     *    ⇒ ★だから受付の帯だけ .recpband という名前にしました（★中の .lbl .nm .no は空いていました）。
+     *  ★他の18個（cup* / free* / tk* / big / sub / when）は本番で未使用＝そのままの名前です。*/
+    .recpband{margin-top:16px;background:var(--green2);border-radius:12px;padding:12px 13px;color:#fff;text-align:center}
+    .recpband .lbl{font-size:12px;letter-spacing:.08em;opacity:.85}
+    .recpband .nm{font-size:19px;font-weight:800;margin-top:3px}
+    .recpband .no{font-size:12.5px;margin-top:4px;opacity:.9;font-variant-numeric:tabular-nums}
+    .tksec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+    .tkbox{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
+    .tkbox .big{font-size:20px;font-weight:800;color:var(--ink2)}
+    .tkbox .sub{font-size:12.5px;color:var(--sub2);margin-top:6px;line-height:1.75}
+    .freesec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+    .freebox{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
+    .freebox .big{font-size:20px;font-weight:800;color:var(--ink2)}
+    .freebox .sub{font-size:12.5px;color:var(--sub2);margin-top:6px;line-height:1.75}
+    .freebtn{width:100%;margin-top:12px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:var(--green2)}
+    .freebtn:disabled{opacity:.5}
+    .freedone{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
+    .freedone .big{font-size:18px;font-weight:800;color:var(--ink2)}
+    .freedone .sub{font-size:12px;color:var(--sub2);margin-top:6px;line-height:1.75}
+    .freenote{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.75}
+    .cupsec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+    .cupbox{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
+    .cupbox .big{font-size:20px;font-weight:800;color:var(--ink2)}
+    .cupbox .sub{font-size:12.5px;color:var(--sub2);margin-top:6px;line-height:1.75}
+    .cupbtn{width:100%;margin-top:12px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:var(--green2)}
+    .cupbtn:disabled{opacity:.5}
+    .cupdone{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
+    .cupdone .big{font-size:18px;font-weight:800;color:var(--ink2)}
+    .cupdone .when{font-size:13px;color:var(--sub2);margin-top:4px;font-variant-numeric:tabular-nums}
+    .cupdone .sub{font-size:12px;color:var(--sub2);margin-top:6px;line-height:1.75}
+    .cupnote{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.75}
+    .rec{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:#2B5D4F;text-decoration:none}
     .fine{font-size:11px;color:var(--hint);margin-top:8px;text-align:center}
-    .ask{margin-top:14px;background:#eef6f2;border:1px solid #cfe4da;border-radius:12px;padding:12px 13px;font-size:13.5px;line-height:1.75;color:#215}
-    .ask b{color:var(--brand)}
-    .asknote{color:#777;font-size:12px}
-    /* ★2026-11-17 決まりの11色にそろえました。
-       ★この枠の文＝「マイルは確認中です。位置情報が確認できなかったため…もう一度チェックインすると受け取れます」
-         ＝うまくいかなかったことを伝え、やり直していただくお願いです。
-       ★決まり＝赤 #C0392B は『注意と失敗。文字とアイコンだけ。面のベタ塗りにしない』。
-         ⇒ 太字だけ赤、面は板 #EFECE6、枠は #DDD6CE、本文は墨 #1A1A1A にしました。
-       ★前は 面 #fff7ea・枠 #f0d9a8・本文 #6b4c12・太字 #BA7517 で、4つとも決まりの外でした。 */
-    .holdmsg{margin:14px 12px 4px;background:#EFECE6;border:1px solid #DDD6CE;border-radius:12px;padding:12px 13px;font-size:13px;line-height:1.75;color:#1A1A1A}
-    .holdmsg b{color:#C0392B}
-    /* ★2026-11-17 オーナーさまご判定＝終わったことの帯は、ぜんぶ同じ形にします。
-       ★決まり（2026-09-28 決定#3）＝終わったことは色で塗らない。
-         白い地 ＋ 墨の文字 ＋ うすい枠 #DDD6CE ＋ 緑の ✓ を1つ。
-       ★画面に出る文字は1つも変えていません。✓ を1つ足しただけです。
-       ★.done.ci は もともと絵の枠が「✓」なので、そこを緑にしています（✓が2つにならないように）。 */
-    .done{padding:18px;text-align:center;color:#1A1A1A;background:#fff;border:1.5px solid #DDD6CE;border-radius:12px}
+    .done{padding:18px;text-align:center;color:#fff}
+    .done.ci{background:var(--brand)}
+    .done.today{background:var(--amber)}
     .done .ic{font-size:30px;line-height:1}
-    .done.ci .ic{color:#2B5D4F}
-    .done.today .t::before,
-    .done.hold .t::before,
-    .done.ticket .t::before{content:"✓ ";color:#2B5D4F;font-weight:900}
     .done .t{font-size:16px;font-weight:800;margin-top:4px}
     .donecard{width:100%;height:auto;display:block;background:#C9D6DC}
     .refcard{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
-    .refbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-    .reftitle{font-size:14px;font-weight:800;color:var(--ink);text-align:center}
-    .refdesc{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.7}
-    .refbtn{width:100%;margin-top:12px;height:48px;border-radius:12px;border:1px solid var(--coral);font-size:15px;font-weight:700;color:var(--coral);background:#fff}
-    .mile{font-size:24px;font-weight:800;color:var(--ink);text-align:center;margin:8px 0}
+    /* ☕ ★【2026-12-03 この店のみんなの一杯（第1弾・D）】
+         ★受け口は shop_diary（すでに在るもの。新しく作っていません）。
+         ★１件もないお店では、この枠ごと出しません。 */
+    .cdsec{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+    .cdsec .cd-h{text-align:center;font-size:15px;font-weight:800;color:#222}
+    .cdsec .cd-s{text-align:center;font-size:12px;color:#6b5c4c;font-weight:600;margin-top:3px}
+    .cdsec .cd-i{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+    .cdsec .cd-d{font-size:11px;color:#8a7a68;font-weight:700}
+    .cdsec .cd-tg{margin-top:4px}
+    .cdsec .cd-tg span{display:inline-block;font-size:11px;font-weight:700;color:#6f5b44;
+      background:#f6efe4;border-radius:999px;padding:3px 9px;margin:0 5px 4px 0}
+    .cdsec .cd-m{font-size:13px;color:#332822;line-height:1.7;margin-top:4px;
+      display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .cdsec .cd-ph{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px;display:block}
+    .refbox{background:#f2f8f5;border:1px solid #d6e7de;border-radius:12px;padding:14px}
+    .reftitle{font-size:14px;font-weight:800;color:var(--brand);text-align:center}
+    .refdesc{font-size:12px;color:#555;text-align:center;margin-top:6px;line-height:1.7}
+    .refbtn{width:100%;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--brand);font-size:15px;font-weight:700;color:var(--brand);background:#fff}
+    .mile{font-size:24px;font-weight:800;color:var(--brand);text-align:center;margin:8px 0}
     .total{font-size:13px;color:var(--muted);text-align:center}
-    .bsec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-    .btrack{height:12px;background:var(--paper);border-radius:6px;overflow:hidden}
-    .bfill{height:100%;background:#2B5D4F;border-radius:6px}
-    .bnote{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
-    .bnote b{font-weight:800;color:var(--ink)}
-    .bready{font-size:14px;font-weight:800;color:var(--coral);margin-top:10px;text-align:center}
-    .bnext{font-size:11px;color:var(--muted);margin-top:6px;text-align:center}
-    .bbtn{display:block;text-align:center;text-decoration:none;margin-top:10px;height:48px;line-height:48px;border-radius:12px;color:#fff;background:var(--coral);font-weight:700;font-size:15px}
+    .buysec{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+    .buytitle{text-align:center;font-size:15px;font-weight:700;color:#222}
+    .buybtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;height:52px;border-radius:12px;font-size:16px;font-weight:700;color:#fff;background:#2B5D4F;text-decoration:none}
     .tsec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-    /*★2026-11-19：券を使う枠を1つにまとめたときの見た目。*/
-    .tsec .tkhead{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:13px 12px;text-align:center;font-size:19px;font-weight:800;letter-spacing:.02em}
-    .tsec .tkbreak{text-align:center;font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;font-weight:600;margin-top:6px}
-    .tsec .tkuse{text-align:center;font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;margin-top:12px}
     .thd{font-size:14px;color:#444;font-weight:700;display:flex;align-items:center;gap:6px}
     .stepper{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-    /*★★2026-11-20 オーナーさまご指示：− と ＋ の字を【緑】にします。
-     *  ★前は color を決めていなかったので、iPhone が自分で青を選んでいました。
-     *  ★アプリの色は緑1色（2026-09-28 確定）なので、そこだけ青が混ざっていました。*/
-    .stepper button{width:46px;height:46px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:22px;color:var(--brand);font-weight:700}
+    .stepper button{width:46px;height:46px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:22px}
     .stepper button:disabled{opacity:.35}
     .cnt{text-align:center}
     .cnt .n{font-size:26px;font-weight:800}
-    .use{width:100%;margin-top:14px;height:50px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:var(--brand)}
+    .use{width:100%;margin-top:14px;height:50px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:var(--amber)}
     .use:disabled{opacity:.5}
     .link{display:block;text-align:center;margin-top:16px;font-size:12px;color:var(--muted);text-decoration:underline}
     .msg{margin-top:12px;font-size:13px;border-radius:10px;padding:10px 12px}
@@ -85,74 +127,31 @@
     .status{color:var(--muted);font-size:13px;padding:34px 0;text-align:center}
     .spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;margin:0 auto 12px;animation:spin .9s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
-    /* 完了カードの頭：ロゴ左＋右に店名・マイル縦積み */
-    .cihead{display:flex;align-items:center;gap:12px;margin-top:4px}
-    .cilogo{width:60px;height:60px;border-radius:50%;flex-shrink:0;object-fit:cover;background:var(--paper);border:1px solid var(--line)}
-    .cilogo.fallback{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px;font-weight:800}
-    .cimeta{min-width:0}
-    .cishop{font-size:17px;font-weight:800;line-height:1.25}
-    .cimile{margin-top:2px}
-    .cimile .pl{font-size:14px;color:var(--muted)}
-    .cimile .n{font-size:24px;font-weight:800;color:var(--ink)}
-    .cimile .u{font-size:13px;color:var(--muted)}
-    .citotal{font-size:12px;color:var(--muted);margin-left:6px}
-    .areaprog{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;text-align:center;font-size:13px;color:var(--ink)}
-    .areaprog b{color:var(--ink);font-weight:800}
     .hidden{display:none}
-    /* ☕ カップのお渡し（2026-09-26）。★受付でカップを渡すのは、この枠だけを見ます。 */
-    .cupsec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-    .cuphd{font-size:14px;color:var(--ink2);font-weight:700}
-    .cupbox{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
-    .cupbox .big{font-size:20px;font-weight:800;color:var(--ink2)}
-    .cupbox .sub{font-size:12.5px;color:var(--sub2);margin-top:6px;line-height:1.75}
-    .cupbtn{width:100%;margin-top:12px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:#2B5D4F}
-    .cupbtn:disabled{opacity:.5}
-    /* ★色だけに頼らない＝「お渡し済み」の文字と時刻を必ず添える（会場が暗いことがあるため） */
-    .cupdone{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
-    .cupdone .big{font-size:18px;font-weight:800;color:var(--ink2)}
-    .cupdone .when{font-size:13px;color:var(--sub2);margin-top:4px;font-variant-numeric:tabular-nums}
-    .cupdone .sub{font-size:12px;color:var(--sub2);margin-top:6px;line-height:1.75}
-    .cupnote{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.75}
-    /* ★2026-10-06 受付の帯（★受付の紙のQRから開いたときだけ出ます）。
-       ★ここに お名前とパスポート番号を出します＝受付の人が「どなたに渡すか」を目で確かめるため。 */
-    /* ★2026-11-17 決まり＝押せるものでも上下の帯でもないので、緑で塗りません */
-    .recsec{margin-top:16px;background:#fff;border:1.5px solid #DDD6CE;border-radius:12px;padding:12px 13px;color:#1A1A1A;text-align:center}
-    .recsec .lbl{font-size:12px;letter-spacing:.08em;opacity:.85}
-    .recsec .nm{font-size:19px;font-weight:800;margin-top:3px}
-    .recsec .no{font-size:12.5px;margin-top:4px;opacity:.9;font-variant-numeric:tabular-nums}
-    /* ★2026-10-07 持っている券（買った券＋無料の1杯）。★見せるだけ・押す所はありません。 */
-    .tksec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-    .tkhd{font-size:14px;color:var(--ink2);font-weight:700}
-    .tkbox{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
-    .tkbox .big{font-size:20px;font-weight:800;color:var(--ink2)}
-    .tkbox .sub{font-size:12.5px;color:var(--sub2);margin-top:6px;line-height:1.75}
-    /* ★★ 2026-11-19 内わけの行。★読んでいただきたい数なので、
-       ★ 15px・行の高さ2.0・字の間 0.04em・黒（2026-11-19 の決まり）にします。 */
-    .tkbox .tkbreak{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;font-weight:600;margin-top:4px}
-    /* ★2026-10-06 無料の1杯（★押すのは お客さまご自身です。受付の人は触りません）。 */
-    .freesec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-    .freehd{font-size:14px;color:var(--ink2);font-weight:700}
-    .freebox{margin-top:10px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:14px 13px;text-align:center}
-    .freebox .big{font-size:20px;font-weight:800;color:var(--ink2)}
-    .freebox .sub{font-size:12.5px;color:var(--sub2);margin-top:6px;line-height:1.75}
-    .freebtn{width:100%;margin-top:12px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:#2B5D4F}
-    .freebtn:disabled{opacity:.5}
-    /*★2026-11-05：会場で「券を買う」をお出しする枠の見た目。
-      ★本番の index.html に在るものと同じ字・同じ数字です（★2つの画面で見た目を分けないため）。*/
-    .buysec{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
-    .buytitle{text-align:center;font-size:15px;font-weight:700;color:#222}
-    .buybtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;height:52px;border-radius:12px;font-size:16px;font-weight:700;color:#fff;background:#2B5D4F;text-decoration:none}
-    /* ★2026-11-16：.freedone（無料の1杯 受け取り済みの枠）は出すのをやめたので、見た目の指定も外しました。 */
-    .freenote{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.75}
-    /* ★★ 2026-11-19 ブースのQRを読むボタン。
-       ★説明の文は 15px・行の高さ2.0・字の間 0.04em・黒（2026-11-19 の決まり）。 */
-    .camsec{margin-top:18px}
-    .camlead{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A;text-align:center;font-weight:600}
-    .cambtn{width:100%;margin-top:10px;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;color:#fff;background:#2B5D4F;display:flex;align-items:center;justify-content:center;gap:8px}
-    .cambtn svg{width:20px;height:20px;flex:0 0 auto}
-    .camnote{font-size:13px;line-height:1.9;color:#6E6E6E;margin-top:8px;text-align:center}
-  </style>
-  <script src="jcj_liff.js"></script>
+    /*★★2026-11-30【実証審査2回目の指摘③】待っている間に出す文。
+     *  ★ご登録の画面（2026-11-30 本番）と同じ作りです。名前も同じにしてあります。
+     *  ★文字の見え方はオーナーさまご指摘（2026-11-19）のとおり
+     *    15px・行の高さ2.0・字の間0.04em・黒。★ピンクは使っていません。*/
+    .jcjWait{display:none;align-items:center;gap:10px;margin-top:12px}
+    .jcjWait.on{display:flex}
+    .jcjSpin{width:20px;height:20px;flex:0 0 20px;border:3px solid var(--line);
+             border-top-color:var(--brand);border-radius:50%;animation:jcjSpin 1s linear infinite}
+    @keyframes jcjSpin{to{transform:rotate(360deg)}}
+    .jcjWaitText{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#333333}
+    /* ☕ ★★2026-12-25 足しました＝チェックインのあとに出す「＋◯pt」。
+     ★色は緑1色 #2B5D4F。ピンクは1色も使いません。
+     ★内わけの文は 15px・行の高さ2.0・字の間0.04em・黒 #1A1A1A
+       （読ませたい文を小さくしない・2026-11-19）。 */
+  .ckPt{background:#fff;border:1px solid #DAD0BE;border-radius:11px;
+        padding:9px 12px;margin:10px auto 0;max-width:420px;text-align:center}
+  .ckPt .ckPtBig{font-size:22px;font-weight:900;color:#2B5D4F;letter-spacing:.04em;
+                 line-height:1.6}
+  .ckPt .ckPtRow{font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A}
+  .ckPt .ckPtRow b{color:#2B5D4F;font-weight:900}
+</style>
+  <script src="/jcj_liff.js"></script>
+  <!-- ☕ ★2026-12-25 足しました＝日記の「いいね」を出す決まり（6つの画面で同じものを使います） -->
+  <script src="/jcj_like.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -161,107 +160,73 @@
       <div id="spin" class="spin"></div>
       <div id="statusText">起動中…</div>
     </div>
-
     <img id="hero" class="hero hidden" alt="" />
     <div id="body" class="body hidden"></div>
   </div>
 </div>
 
 <script>
-  // ===== 設定（テスト環境）=====
-  // LIFF_ID：チェックイン用LIFF（テストのログインチャネル 2008851980 配下）
-  const LIFF_ID = "2008851980-Ky1Q5Lh9";
-  // GAS_URL：コード.js の doGet を配信しているテスト環境のデプロイURL（exchange/share と同じ）
+  // ===== 本番リリース時に2箇所を記入 =====
+  // LIFF_ID：本番チェックイン用LIFF（本番ログインチャネル 2010671952 配下）。手順書§4で発行後に記入。
+  const LIFF_ID = "2010671952-JEJp6R4e";
+  // GAS_URL：本番GAS（@740rorcl）で doGet を配信しているデプロイの /exec。②反映＋新バージョン再デプロイ後のURL。
   const GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
-  // 紹介の「送る側」LIFF＝share(テスト)（"送る相手を選ぶ"）。?shopId=<チェックインした店ID> を付けて開く。友だち初来店で紹介者に+100マイル。
-  // ※referralは"受け取る側"でshareId必須＝送る本人がそこへ飛ぶと「紹介情報が見つかりません」になるため share へ。
-  const SHARE_URL = "https://liff.line.me/2008851980-V8WaCaZw";
-
-  /*🛑★2026-11-21 直しました＝【買う所の行き先】を、この画面が居る所に合わせて選びます。
-   *  🛑 なぜ要るか＝1044行に【本番の番号】が直接 書いてありました。
-   *    ⇒ ★テストの画面から押すと、本番の買う画面が開き、
-   *      そこで買うと【本当のお金が動きます】（2026-11-21 に見つけました）。
-   *  ★番号を「テストの番号」に書き替えるだけにはしません。
-   *    ⇒ それだと、このファイルが本番へ上がったとき、
-   *      ★本番の画面からテストの買う所が開く、という逆のことが起きます。
-   *  ★この画面が自分で持っている LIFF_ID の頭を見て、どちらに居るかを決めます。
-   *     テストのログインチャネル ＝ 2008851980-
-   *     本番のログインチャネル   ＝ 2010671952-
-   *    （LIFF/dept_claim.html 87・89行と同じ見分け方です）
-   *  ★番号は、どちらも現物で確かめました（2026-11-21）
-   *     テストの買う画面 ＝ テスト環境の billing.js 1309行 BUY_LIFF_ID
-   *     本番の買う画面   ＝ いま1044行に書いてあったもの
-   *                        （LIFF/discover.html 2401行にも同じものが在ります）*/
-  const BUY_LIFF_TEST = "2008851980-trDQgLA1";
-  const BUY_LIFF_PROD = "2010671952-7skS1QBT";
-  function buyLiffId_(){
-    try {
-      return (String(LIFF_ID || "").indexOf("2010671952-") === 0) ? BUY_LIFF_PROD : BUY_LIFF_TEST;
-    } catch (eBuyId) { return BUY_LIFF_TEST; }   // ★分からないときは、テスト側へ（★お金が動かない方）
-  }
-
-  /*★★2026-11-21 足しました＝買う所へ【どのイベントか】を一緒に渡します。
-   *  🛑 なぜ要るか＝買う画面は、どのイベントの券かを設定の1行から読んでいました。
-   *    ⇒ 新しいイベントのたびに その1行を手で書き替える必要があり、
-   *      忘れると【前のイベントの券】として売られ、新しい会場で使えません。
-   *  ★ここはブースや受付でQRを読んだ直後なので、どのイベントかが手元に在ります。
-   *  ★無いときは何も付けません＝いままでどおり設定を読みます。*/
-  function buyUrl_(){
-    var u = "https://liff.line.me/" + buyLiffId_();
-    var q = [];
-    try {
-      if (EV)   q.push("ev="   + encodeURIComponent(EV));
-      if (SPOT) q.push("spot=" + encodeURIComponent(SPOT));
-    } catch (eBuyQ) { q = []; }
-    return q.length ? (u + "?" + q.join("&")) : u;
-  }
+  // 本番の公式アカウント（未登録者の遷移先）
+  const OA_URL = "https://line.me/R/ti/p/@957zdear";
+  // 紹介の「送る側」LIFF＝share_prod（"送る相手を選ぶ"）。?shopId=<チェックインした店ID> を付けて開く。友だち初来店で、紹介した方へ祝福のお知らせが届く（★2026-10-01 オーナー決定で +100 の付与は止める）。
+  // ※referral(2010671952-xTVp44uz)は"受け取る側"でshareId必須。送る本人がそこへ飛ぶと「紹介情報が見つかりません」になるため share_prod へ。
+  const SHARE_URL = "https://liff.line.me/2010671952-tIFYHtLE";
   // 完了カード画像の置き場（店ごと checkin.jpg。無い店は緑帯にフォールバック）
   const CHECKIN_CARD_BASE = "https://japancoffeejourney.com/jcj_passport_img/shop/";
-  // 記録（今日の一杯）への遷移用LIFF。空のあいだは枠だけ（遷移なし）。2026-09-06 テストIDを設定＝遷移が有効になった。
-  // ★橋渡しの宛先＝このLINE公式アカウント。★テスト=957zdear / 本番=740rorcl（本番化時に差し替え）
-  const LINE_OA_ID = "957zdear";
-  // ★橋渡しの入切。false にすると今までの画面（LIFFでその場チェックイン）に戻る＝1か所で切り戻せる
+  // 記録（今日の一杯）＝本番の記録ページ。飛び先は japancoffeejourney.com/log_drink/（curlで実測）。
+  const LOG_DRINK_LIFF_ID = "2010671952-GHkNcjqs";
+  // ★橋渡しの宛先＝このLINE公式アカウント。★本番の値（上の OA_URL と同じ）。テスト環境の値をここに書かないこと
+  const LINE_OA_ID = "957zdear";   // ★2026-12-25 テスト環境へ替えました（本番は 740rorcl）
+  // ★橋渡しの入切。false にすると今までの画面（この画面の中でチェックイン）に戻る＝★切り戻しはここ1か所だけ
   const BRIDGE_TO_MESSAGE = true;
-  const LOG_DRINK_LIFF_ID = "2008851980-DMVX7HZ0"; // 今日の一杯（テスト・エンドポイント= .../log_drink.html）。★テスト環境の値。本番IDは置かない（記録ページは書き込み画面のため）
-  // 店ロゴ画像＝自社サーバー shop/<店ID>/logo.png（2026-08-31 移設完了）。店IDで導出。
-  //   フォールバック順＝①logo.png → ②外観写真exterior.jpg → ③頭文字モノグラム。ロゴ無し店(404)は②③へ。
-  // ============================
+  // ======================================
 
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
-  const debugMode = (params.get("debug") || "") === "1";
 
   let USER_ID = "";
   let SPOT = "";
-  let WANT_SCAN = false;   // ★?scan=1 で開いたか（トーク画面からの入り口）
-  // ★2026-09-26：QRに「?ev=<イベントID>」が付いていたら、そのまま記録へ渡します。
+  // ★2026-09-29：プレートのQRに「?ev=<イベントID>」が付いていたら、そのまま記録へ渡します。
   //   ★無ければ空＝いままでどおり（ふつうのお店への来店として記録されます）。
   let EV = params.get("ev") || "";
-  /*★★ 2026-11-19：この場所がイベントの場所かを、サーバーが表で決めて渡してくれます。
-   *  ★checkin_state の返事（st.eventPlace）から入ります。"受付" か "ブース" か 空。
-   *  🛑 これまでは QRの ev= だけで決めていたため、ev= の無い道では
-   *    無料の一杯も、トークへの橋渡しの止め方も、効きませんでした。
-   *  ★evp_() は【ev= が付いているか、表がイベントの場所だと言ったとき】true です。
-   *  ★戻すときは、evp_() の中を return !!EV; の1行にするだけです。*/
-  let EV_PLACE = "";
-  function evp_(){ return !!EV || !!EV_PLACE; }
-  /*★★2026-11-03 追加：旅のほうのチェックインプレート（URLに trip=1）かどうか。
-   *  ★ロースターが出先のイベントへ持って行くための、2つめのチェックインプレートです。
-   *  ★これが付いているときは、トーク画面へ移る【前】に、いまいる場所を1回だけサーバーへ送ります。
-   *    ⇒ サーバーが5分だけ覚えておき、お客さまの一文が届いたときに その場所で距離を数えます。
-   *    ⇒ ★カードはいままでどおり【返信】で出ます＝LINEの通数を1通も使いません。
-   *  ★お店に置いたままのチェックインプレートには、この印を付けません
-   *    ⇒ ★だから、ふだんのお店のチェックインは1文字も変わりません。 */
-  let TRIP = params.get("trip") ? "1" : "";
-  let st = null;      // checkin_state の結果
+  let st = null;
   let count = 1;
   let busy = false;
   /*★★2026-10-11 追加：チェックイン完了のときに作った「今日の一杯は？」の中身を、ここに覚えます。
    *  🔴★なぜ要るか＝券を使うと renderTicketUsed が画面の中身を【丸ごと置き換える】ので、
    *    ★記録ボタンが消えていました（2026-10-11 オーナー指摘「今日の一杯は？のボタンがない」）。
-   *  ⇒ ★★当日、ブースで試飲した方が【コーヒー日記に1件も残せません】。
-   *  ★受付のときは空のままです（★2026-10-07 オーナー指示＝受付では出さない）。*/
+   *  ⇒ ★★当日、ブースで試飲した方が【コーヒー日記に1件も残せません】。*/
   let RECORD_HTML = "";
+  /*★★2026-10-11 追加：受付でカップをお渡しする分。
+   *  ★中身を決めるのは すべてサーバー側です。★この画面は「出すかどうか」を自分で判断しません。*/
+  let cupBusy = false;
+  let freeBusy = false;
+  /*★2026-11-05：この店が試飲チケット対応かどうかを覚えておきます。
+   *  ★無料の1杯を受け取ったあとに「券を使う枠」を出し直すのに要ります。*/
+  let TICKET_ENABLED = false;
+  /*🛑★2026-11-05 オーナーさまご判断：会場のQR（お店の番号が AIC_FS_AICHI）で開いたときは、
+   *  券を使う枠を出しません。★受付の合言葉つきQRも【同じ会場の番号】です＝どちらも出しません。
+   *  ★理由＝券を1枚 お使いになると、コーヒーをお出ししたロースターさまへ300円 お支払いします。
+   *    その払い先は、お客さまが読んだQRの【お店の番号】で決まります。
+   *    （ticket.js の consumeTickets_ が、その番号をそのまま roaster_pool の
+   *      「ロースターID」の列に書きます。11月末の精算は、その一覧で行います。）
+   *    ⇒ 会場の番号で使われると、払い先が【会場】になり、ロースターさまに1円も入りません。
+   *    ⇒ あとから「どのロースターさまがお出ししたか」を調べる手立てもありません。
+   *  ★受付でコーヒーはお出ししません（2026-10-22 オーナーさまご指示で、受付では
+   *    「今日の一杯は？」も出していません）。だから受付で券をお使いになる場面はありません。
+   *  ★受付では、お持ちの枚数は「チケット ○枚」の枠に いままでどおり出ます。
+   *  ★戻すときは、下の && !isVenueDeskSpot_() を消すだけです。*/
+  const VENUE_DESK_SPOT_ID = "AIC_FS_AICHI";   // ★FIELDSTYLE会場そのものの お店の番号
+  function isVenueDeskSpot_(){
+    return String(SPOT || "").trim().toUpperCase() === VENUE_DESK_SPOT_ID;
+  }
+  // ★受付の紙のQRにだけ入っている合言葉。★この画面は中身を判断しません。そのまま渡すだけです。
+  function cupRk_(){ return params.get("rk") || ""; }
 
   function showLoading(msg){ $("status").classList.remove("hidden"); $("spin").classList.remove("hidden"); $("statusText").textContent = msg; }
   function showStatusText(msg){ $("status").classList.remove("hidden"); $("spin").classList.add("hidden"); $("statusText").textContent = msg; }
@@ -274,153 +239,160 @@
     return await res.json();
   }
 
-  // ① 開いた画面：店名＋お願い文＋「現在地を確認して進む」（位置確認あり）
   function renderPrompt(){
     hideStatus();
-    /*★★2026-10-08 オーナー指示：会場（イベントIDが付いたQR）のときは、
-     *  ★お店の写真を出しません（★実際にそのお店へ行ったわけではないため）。
-     *  ★「着いたら、チェックイン」「許可を押すと…」の案内も出しません（★ふつうの来店の文なので）。
-     *  ★会場では、お店の名前とボタンだけにします。
-     *  ★ふつうのお店（イベントIDが無いQR）は、1文字も変わりません。 */
-    /*★★2026-11-20：会場かどうかを、QRに書いてある印（EV）ではなく
-     *  サーバーが表から返す区分で決めます。
-     *  🛑 ここが !!EV のままだったため、ブースのQRで開いてもお店の写真と
-     *    「着いたら、チェックイン。」が出ていました（2026-11-19 23:06 の実機）。*/
-    const atVenue = evp_();
-    /*★★2026-11-20 オーナーさまご指示：会場でも、お店の写真を出します。
-     *  ★2026-10-08 の「会場では写真を出さない」を、オーナーさまご自身が取り消されました。
-     *  ★測った結果＝写真は140〜187KB・受け取りに約0.1秒。画面とは別に後から読み込まれるので、
-     *    押せるまでの時間は変わりません（高さ170pxが先に取ってあるので、ずれも起きません）。
-     *  ★「着いたら、チェックイン。」の案内は、いままでどおり会場では出しません
-     *    （ふつうの来店の文なので）。*/
-    $("hero").src = (st.shopImage || "");
+    $("hero").src = st.shopImage || "";
     $("hero").classList.toggle("hidden", !st.shopImage);
     $("body").classList.remove("hidden");
     $("body").innerHTML =
       '<div class="brand">JOURNEY PASSPORT</div>' +
       '<div class="shop">' + esc(st.shopName) + '</div>' +
-      (atVenue ? '' : '<div class="pref">' + esc(st.pref) + '</div>') +
-      (atVenue ? ''
-               : '<div class="ask"><b>着いたら、チェックイン。</b><br>' +
-                 '<span class="asknote">「許可」を押すと、いまいる場所で記録できます。押さなくてもチェックインはできます。</span></div>') +
-      '<button id="go" class="go">' + goLabel_() + '</button>';
+      '<div class="pref">' + esc(st.pref) + '</div>' +
+      '<button id="go" class="go">チェックインする</button>' +
+      /*★2026-11-30 待っている間に出す文。★ご登録の画面と同じ置き場所（押すボタンのすぐ下）です。*/
+      '<div id="jcjWait" class="jcjWait" aria-live="polite">' +
+        '<div class="jcjSpin"></div>' +
+        '<div id="jcjWaitText" class="jcjWaitText"></div>' +
+      '</div>';
     $("go").onclick = doCheckin;
   }
 
-  /*★★2026-11-20 オーナーさまご決定（審査会 条件1）＝ブースで1回押しのときの
-   *  ボタンの文は【チケット1枚で 一杯 もらう】です。
-   *  🛑 前の文「このお店で 1杯 もらう」は、★チケットを1枚 使うと言っていませんでした。
-   *    ⇒ 押した瞬間に1枚 減り、取り消せません。
-   *    ⇒ お客さまが「もらえる」と読んで押し、あとで減っていることに気づかれます
-   *      （2026-11-20 審査会・顧客視点 84点／ノーマン＝迷いは人でなく設計の責任）。
-   *  ★文はここ1か所で決めます。★押し直しのときも、この文に戻します
-   *    （前は「チェックインする」に化けていました）。*/
-  function goLabel_(){
-    return ONE_TAP ? "チケット1枚で 一杯 もらう" : "チェックインする";
-  }
-
-  /*★★2026-11-20 ブースでは、押す回数を1回にします（設計 A-4）。
-   *  🔴 なぜ要るか＝11月のFIELDSTYLEで、無料の一杯をお持ちでブースまで行かれたのに
-   *    「使う」を押しておられない方が【709名】いらっしゃいました（本部が本番の記録で実測）。
-   *    ★押す回数が2回（チェックインする → チケットを使う）だったためです。
-   *  ★出す条件＝①いまいる所がイベントの【ブース】 ②このお店が試飲チケット対応
-   *             ③お持ちの枚数が【ちょうど1枚】。この3つが揃ったときだけです。
-   *  ★受付では出しません（受付でコーヒーはお出ししないため）。
-   *  ★ふだんのお店でも出しません。
-   *  ★★2026-11-20 オーナーさまご指示（①）＝【2枚以上お持ちのときは、1回で済ませません】。
-   *    🛑 なぜ＝お一杯で2枚 お使いいただく試飲（高いコーヒー）が在るためです。
-   *      2枚以上のときに1回で済ませると、★1枚だけ勝手に減って、選びようがなくなります
-   *      （オーナーさまが 2026-11-20 に実際に踏まれました＝有料1枚・無料1枚で1枚だけ減った）。
-   *    ⇒ 2枚以上のときは、いままでどおり【チェックインする → 枚数を選ぶ → チケットを使う】です。
-   *  ★うまくいかなかったときは、いままでの完了画面に落ちて、
-   *    「チケットを使う」から押し直せます（★一杯が消えることはありません）。
-   *  ★戻すときは、下の return false; だけにしてください。*/
-  function oneTapReady_(){
-    try {
-      if (String(EV_PLACE || "").trim() !== "ブース") return false;
-      if (!(st && st.ticketEnabled === true)) return false;
-      return (Number(st && st.ticketBalance) || 0) === 1;   // ★ちょうど1枚のときだけ
-    } catch (eOne) { return false; }
-  }
-
-  /*★内部：1杯だけ使います。返すのはサーバーの返事そのままです。*/
-  async function useOneTicket_(){
-    const opId = "one_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
-    return await api("use_do", {
-      spotId: st.shopId, count: 1, opId: opId,
-      seenBalance: (Number(st && st.ticketBalance) || 0),
-      shopName: (st && st.shopName) || "", ev: EV || ""
-    });
-  }
-
-  // 現在地を取得（取れたら {ok:true,lat,lng,acc} / 取れない・断られたら {ok:false,reason}）
-  function getPosition_(){
-    return new Promise(function(resolve){
-      if (!navigator.geolocation){ resolve({ ok:false, reason:"unsupported" }); return; }
+  // 位置情報を取得して checkin_do に付ける（サーバ側 parseGeoParam_ / recordUrlCheckin_ の300m判定に使う）。
+  // 成功→{lat,lng,acc}／拒否・失敗→{geo:denied|timeout|unavailable}。取れない時もサーバは従来どおり満額(フェイルオープン)。
+  // options＝enableHighAccuracy=false/timeout2.5s/maximumAge60s：iOS LINE内webviewでの取得成功率を優先（300m判定に高精度GPS不要／geotestで19m取得を実証）。
+  //   ※2026-08-26 速度改善：サーバは現在 位置確認OFF(CHECKIN_GEO_ENFORCE=false)＝geoを判定に使わない。25s待ちは待ち損だったので timeout 25000→2500 に短縮（取れなければ即 checkin_do・満額成立）。位置確認を将来ONに戻す時は timeout を戻す。
+  //   粗い測位でaccが大きくても、サーバ側が実効半径 300+min(acc,500) で店客を誤保留にしない（コード.js recordUrlCheckin_ のacc考慮）。
+  function getGeoParams(){
+    return new Promise((resolve)=>{
+      if (!navigator.geolocation) { resolve({ geo: "unavailable" }); return; }
       navigator.geolocation.getCurrentPosition(
-        function(pos){
-          resolve({ ok:true, lat:pos.coords.latitude, lng:pos.coords.longitude, acc:Math.round(pos.coords.accuracy||0) });
-        },
-        function(err){
-          // 1=許可しない / 2=取得不可 / 3=タイムアウト
-          var reason = (err && err.code===1) ? "denied" : ((err && err.code===3) ? "timeout" : "unavailable");
-          resolve({ ok:false, reason:reason });
-        },
-        { enableHighAccuracy:false, timeout:2500, maximumAge:60000 }
+        (pos)=> resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: Math.round((pos.coords && pos.coords.accuracy) || 0) }),
+        (err)=> resolve({ geo: (err && err.code === 1) ? "denied" : ((err && err.code === 3) ? "timeout" : "unavailable") }),
+        { enableHighAccuracy: false, timeout: 2500, maximumAge: 60000 }
       );
     });
   }
 
   async function doCheckin(){
     if (busy) return; busy = true;
+    /*★★2026-11-30【実証審査2回目の指摘③】
+     *  ★ボタンは押せなくします。★ボタンの文字は変えません。
+     *    ★なぜ＝ご登録の画面（2026-11-30 本番）もボタンの文字を変えていません。
+     *      お客さまから見て2つの画面の動きが同じになるようにそろえました。
+     *      「いま どうなっているか」は、下の1か所（jcjWaitText）だけが申します。*/
     const b = $("go"); b.disabled = true;
-    /*★2026-10-08：会場（イベントIDが付いたQR）のときは、現在地を取りに行きません。
-     *  ★理由＝会場では位置を見ていません。★許可を聞くだけ無駄で、2.5秒 待たせます。 */
-    let geo = null;
-    if (evp_()) {
-      b.textContent = "記録しています…";
-    } else {
-      b.textContent = "位置を確認しています…";
-      // ① 現在地を取りに行く（OS標準の許可ポップアップはここで出る）
-      geo = await getPosition_();
-      b.textContent = "記録しています…";
-    }
+    jcjWaitStart("jcjWait", "チェックインしています",
+                 "チェックインしています。あと10秒ほどお待ちください。この画面を閉じないでください。");
+    let extra = null;
+    let r = null;
+    /*★★2026-11-30【実証審査1回目の指摘(ア)で直しました】
+     *  ★サーバーへ問い合わせる所だけを、この try の中に入れます。
+     *  ★なぜ＝前の形は、できあがりの画面を作る renderDone も try の中に入れていました。
+     *    ⇒ 画面を作る所で落ちると「通信が切れた」と同じ扱いになり、
+     *      ★チェックインはもう済んでいるのに、もう一度 送っていました。
+     *    ⇒ ★さらに、やり直した方で画面を作る所が また落ちると、
+     *      ★本当は成功しているのに「チェックインできませんでした」と嘘をついていました。*/
     try{
-      const extra = { spot: SPOT };
-      if (EV) extra.ev = EV;                        // ★2026-09-26：どのイベントかを一緒に送る
-      if (geo && geo.ok){ extra.lat = geo.lat; extra.lng = geo.lng; extra.acc = geo.acc; }
-      else { extra.geo = (geo && geo.reason) ? geo.reason : "unavailable"; }
-      const r = await api("checkin_do", extra);
-      busy = false;
-      if(!r || !r.ok){
-        if (r && r.error === "not_registered"){ renderNeedRegister(); return; }
-        b.disabled = false; b.textContent = goLabel_();
-        showMsgInline("チェックインに失敗しました。時間をおいて再度お試しください。", false); return;
-      }
-      /*★★2026-11-20：ブースで1回にしたときは、ここで続けて1杯 使います。
-       *  ★うまくいかなければ、いままでの完了画面に落とします（押し直せます）。*/
-      if (ONE_TAP) {
-        try {
-          b.textContent = "一杯をご用意しています…";
-          const d = await useOneTicket_();
-          if (d && d.ok) { renderDone(r); renderTicketUsed(d); return; }
-          renderDone(r);
-          showMsgInline(
-            (d && d.error === "insufficient") ? "お持ちのチケットが足りませんでした。"
-            : (d && d.error === "event_only") ? "このチケットは、イベント会場のブースでのみお使いいただけます。"
-            : "一杯のお渡しができませんでした。下の「チケットを使う」からもう一度 お試しください。", false);
-          return;
-        } catch (eOneUse) {
-          renderDone(r);
-          showMsgInline("一杯のお渡しができませんでした。下の「チケットを使う」からもう一度 お試しください。", false);
-          return;
-        }
-      }
-      renderDone(r);
+      const geoParams = await getGeoParams();   // 初回は「位置情報を許可しますか？」ポップアップが出る
+      extra = Object.assign({ spot: SPOT }, geoParams);
+      if (EV) extra.ev = EV;                    // ★2026-09-29：どのイベントかを一緒に送る
+      r = await api("checkin_do", extra);
     }catch(e){
-      busy = false; b.disabled = false; b.textContent = goLabel_();
-      showMsgInline("通信に失敗しました。電波の良い場所でもう一度お試しください。", false);
+      /*★2026-11-30 通信が切れたときは、自動で1回だけやり直します*/
+      if(!JCJ_RETRIED){ JCJ_RETRIED = true; return jcjRetryOnce(extra); }
+      jcjCheckinFailed_(); return;
     }
+    /* ★ここから下は try の外です（＝画面を作る所で落ちても、もう一度 送りません） */
+    if(!r || !r.ok){
+      /*★ご登録がまだの方＝これは「失敗」ではなく【はっきりしたお返事】です。
+       *  ★もう一度 送っても同じお返事が返るだけなので、やり直しません。*/
+      if (r && r.error === "not_registered"){ jcjWaitStop(); busy = false; renderNeedRegister(); return; }
+      /*★2026-11-30 自動で1回だけやり直します（2回目で だめなら そこで止めます）*/
+      if(!JCJ_RETRIED){ JCJ_RETRIED = true; return jcjRetryOnce(extra); }
+      jcjCheckinFailed_(); return;
+    }
+    jcjWaitStop(); busy = false;
+    renderDone(r);
+  }
+
+  /* ★失敗したときに出すもの。★1か所にまとめて、言い方が食い違わないようにします。 */
+  function jcjCheckinFailed_(){
+    jcjWaitStop(); busy = false;
+    var b = $("go"); if (b) b.disabled = false;
+    showMsgInline("チェックインできませんでした。もう一度QRを読んでください。", false);
+  }
+
+  /* ★★2026-11-30【実証審査2回目の指摘③】待っている間に出す文
+   *  ★文言はオーナーさまのご決定どおり、1文字も変えていません。
+   *  🛑 Apps Script が配る画面では alert が1文字も出ません。画面の中の文字として出します。
+   *    0.8秒  ボタンを押せなくして「チェックインしています」＋回る印
+   *    3秒    「チェックインしています。あと10秒ほどお待ちください。この画面を閉じないでください。」
+   *    10秒   「ただいま混み合っています。このままお待ちください。1分ほどかかることがあります。」
+   *    35秒   「まだ処理中です。閉じずにお待ちください。」
+   *    失敗   「チェックインできませんでした。もう一度QRを読んでください。」＋自動で1回だけやり直す
+   *  🛑 35秒の文は【失敗の文ではありません】。
+   *  🛑 やり直しは【1回だけ】です。
+   *  ★秒数の数え方・回る印・ボタンを押せなくする所・自動のやり直しは、
+   *    ご登録の画面（2026-11-30 本番）と同じにしてあります。 */
+  var JCJ_WAIT_TIMERS = [];
+  var JCJ_RETRIED = false;      // ★チェックインのやり直し（1回だけ）
+  /*★★2026-11-30【券の待ちの文】
+   *  ★この画面には、待っている間に文を出す所が3か所あります。
+   *    jcjWait     … チェックインする
+   *    jcjWaitTk   … 券を使う（＝一杯を受け取る）
+   *    jcjWaitFree … 無料の1杯ぶんの券を受け取る
+   *  ★仕掛けは【1つ】です。どこに出すかを JCJ_WAIT_BOX で切り替えるだけで、
+   *    2つの書き方を並べていません。
+   *  ★同時に2つは動きません（busy / freeBusy / cupBusy で1つずつしか動かないため）。*/
+  var JCJ_WAIT_BOX = "";
+  var JCJ_RETRIED_TK = false;   // ★券を使うやり直し（1回だけ）
+  var JCJ_RETRIED_FREE = false; // ★無料の1杯のやり直し（1回だけ）
+  function jcjWaitSay(t){
+    if(!JCJ_WAIT_BOX) return;
+    var w = document.getElementById(JCJ_WAIT_BOX);
+    var x = document.getElementById(JCJ_WAIT_BOX + "Text");
+    if(!w || !x) return;
+    x.textContent = t;
+    w.classList.add("on");
+  }
+  /*★boxId  ＝どこに出すか
+   *★say08  ＝0.8秒に出す文  ★say3 ＝3秒に出す文
+   *★10秒と35秒の文は、3か所とも同じです（オーナーさまのご決定どおり）。*/
+  function jcjWaitStart(boxId, say08, say3){
+    jcjWaitStop();
+    JCJ_WAIT_BOX = boxId;
+    JCJ_WAIT_TIMERS.push(setTimeout(function(){ jcjWaitSay(say08); }, 800));
+    JCJ_WAIT_TIMERS.push(setTimeout(function(){ jcjWaitSay(say3); }, 3000));
+    JCJ_WAIT_TIMERS.push(setTimeout(function(){ jcjWaitSay("ただいま混み合っています。このままお待ちください。1分ほどかかることがあります。"); }, 10000));
+    JCJ_WAIT_TIMERS.push(setTimeout(function(){ jcjWaitSay("まだ処理中です。閉じずにお待ちください。"); }, 35000));
+  }
+  function jcjWaitStop(){
+    for(var i=0;i<JCJ_WAIT_TIMERS.length;i++){ clearTimeout(JCJ_WAIT_TIMERS[i]); }
+    JCJ_WAIT_TIMERS = [];
+    if(JCJ_WAIT_BOX){
+      var w = document.getElementById(JCJ_WAIT_BOX);
+      if(w) w.classList.remove("on");
+      JCJ_WAIT_BOX = "";
+    }
+  }
+  /* ★自動のやり直し。★1回だけ。★待っている間の文はそのまま続けます */
+  async function jcjRetryOnce(extra){
+    let r2 = null;
+    try{
+      /*★★ご登録の画面で1度 間違えた所です（2026-11-29 実証審査3回目の指摘(a)）。
+       *  ★やり直すときに、送る中身を付け直していないと、片方だけ欠けたお返事になります。
+       *  ⇒ ★ここでは、位置の値が取れていないときだけ もう一度 取り直して付け直します。*/
+      if(!extra){
+        const g2 = await getGeoParams();
+        extra = Object.assign({ spot: SPOT }, g2);
+        if (EV) extra.ev = EV;
+      }
+      r2 = await api("checkin_do", extra);
+    }catch(e2){ jcjCheckinFailed_(); return; }
+    /* ★ここから下は try の外です（★成功しているのに「できませんでした」と言わないため） */
+    if (r2 && r2.error === "not_registered"){ jcjWaitStop(); busy = false; renderNeedRegister(); return; }
+    if (r2 && r2.ok){ jcjWaitStop(); busy = false; renderDone(r2); return; }
+    jcjCheckinFailed_();
   }
 
   function showMsgInline(text, ok){
@@ -429,215 +401,163 @@
     m.className = "msg " + (ok?"ok":"ng"); m.textContent = text;
   }
 
-  // ④ 位置とれない/遠い → 保留（チェックインは記録・マイルは確認中）
-  function renderHold(r){
-    $("hero").classList.add("hidden");
-    const card = document.querySelector(".card");
-    const oldB = card.querySelector(".done, #donecard"); if(oldB) oldB.remove();
-    card.insertAdjacentHTML("afterbegin",
-      '<div class="done hold"><div class="ic">🕒</div><div class="t">チェックインを記録しました</div></div>');
-    $("body").innerHTML =
-      '<div style="height:8px"></div>' +
-      '<div style="text-align:center;font-size:16px;font-weight:800">' + esc(r.shopName || st.shopName) + '</div>' +
-      '<div class="holdmsg"><b>マイルは確認中です。</b><br>位置情報が確認できなかったため、マイルは保留になっています。お店の近くでもう一度チェックインすると受け取れます。</div>' +
-      '<div class="fine" style="margin-top:12px">※ ずるを防ぐための仕組みです。ご協力ありがとうございます</div>';
-  }
-
-  // 🎁 豆クーポン進捗バーのHTMLを組む。値は全てサーバ(r)から。couponMile=0/未設定なら空文字（非表示）。
-  //    Y(=合計マイル)に対し、あと△マイルで1枚。Y≧couponMile なら「交換できます＋交換ボタン」に切替。
-  function beansProgressHtml(r){
-    const couponMile = Number(r && r.couponMile) || 0;
-    if (couponMile <= 0) return "";
-    const y = Number(r.newTotal) || 0;
-    const prog = y % couponMile;                 // 次の1枚に向けた進捗
-    const remain = couponMile - prog;            // あと何マイルで次の1枚
-    const canEx = Math.floor(y / couponMile) >= 1;
-    const disc = Number(r.beansDiscountYen) || 0;
-    const discTxt = disc > 0 ? '（¥' + disc + '割引）' : '';
-    const exUrl = String((r && r.beansExchangeUrl) || '');
-    // 帯グラフはやめ、既存の小さい文字リンク（.link）1行に下げる（本部_v40＋オーナー確定 2026-09-06）。
-    //   ・主役は「この一杯を記録する」。豆割は目立たせない（★2026-09-26 文言を画面に合わせて直しました）
-    //   ・ただし「あと◯マイル」の数字は必ず残す（進み具合が分かる情報は捨てない）
-    //   ・必ず押せるようにする（リッチメニューが3ボタンになり豆割の入り口が減っているため、ここで入り口を潰さない）
-    const label = canEx
-      ? '豆割が1枚もらえます（あと ' + remain + ' マイルで次の1枚）'
-      : 'あと ' + remain + ' マイルで 豆割' + discTxt;
-    return exUrl
-      ? '<a class="link" href="' + esc(exUrl) + '" id="beansLink">' + label + ' ›</a>'
-      : '<div class="link" style="text-decoration:none">' + label + '</div>';
-  }
-
-  // ② 完了 →（対応店＆残あり）チケット案内
   function renderDone(r){
-    // 位置は記録用に取得を試みるが「保留」で弾かない＝結果に関わらず完了画面へ進めマイル確定（本部v31 2026-08-22）。
     $("hero").classList.add("hidden");
+
+    // 位置は記録用に取得を試みるが「保留」で弾かない＝結果に関わらず完了画面へ進めマイル確定（本部v31 2026-08-22）。
+
     // 完了時の一番上：新規チェックインは店ごとの完了カード画像(checkin.jpg)。
     // 画像が無い店は onerror で従来の緑帯にフォールバック（画面が崩れない保険）。
     let banner;
     if (r.alreadyToday) {
-      // ★2026-10-07 オーナー指示：時計の絵は出しません。
-      banner = '<div class="done today"><div class="t">本日チェックイン済み</div></div>';
+      banner = '<div class="done today"><div class="ic">🕒</div><div class="t">本日チェックイン済み</div></div>';
     } else {
       const shopId = st.shopId || SPOT || "";
       const cardUrl = CHECKIN_CARD_BASE + encodeURIComponent(shopId) + "/checkin.jpg";
       banner = '<img id="donecard" class="donecard" alt="チェックイン完了" src="' + esc(cardUrl) + '">';
     }
-    // ★2026-10-07：足される数が0のときは、数字そのものを出しません。
-    //   ★「＋0km」と出すと、お客さまに「損をした」と読まれます。
-    //   ★0になるのは【イベントのブース】だけです（ふつうのお店は最低10なので0になりません）。
-    // ★2026-10-07 オーナー指示：単位は「マイル」ではなく【km】。
-    // 🔴★「合計」は出しません。★理由＝合計の数字は【マイルの合計】で、
-    //   ★距離の合計ではありません（紹介などの距離でないものが混ざっています）。
-    //   ★それを「合計 ◯km」と書くと、画面が嘘をつきます。
     const mileHtml = r.alreadyToday
-      ? '<div class="total">同じ日の重複は二重に付けません</div>'
-      : ((Number(r.earnedMile)||0) > 0
-          ? '<div class="mile">＋' + (Number(r.earnedMile)||0) + 'km</div>'
-          : '');
+      ? '<div class="total">同じ日の重複は二重に数えません</div>'
+      : '<div class="mile">＋' + (Number(r.earnedMile)||0) + 'km</div>';   // ★2026-10-22 オーナー指示：単位 km を出す
+
+    /* ☕ ★★2026-12-25 足しました＝いま付いたポイントと、その内わけ。
+     *  ★「＋◯pt」を大きく、その下に内わけを1行ずつ出します。
+     *  ★内わけの例＝「距離 12pt」「今月初 20pt」「はじめての店 10pt」
+     *  ★ポイントが付かなかったとき（止めてあるとき・同じお店のその日2回目・ブース）は
+     *    1文字も出しません（空の枠を出さない・いままでと同じ考え方）。
+     *  ★読みに行く先は1本も増やしていません
+     *    （チェックインのお返事の中の points を見るだけです）。
+     *  ★Apps Script がまだ古くて points が返ってこないときも、画面は普通に出ます。 */
+    let ptHtml = "";                                                     // ★足した行
+    try {                                                                // ★足した行
+      const pt = r.points;                                               // ★足した行
+      if (pt && Number(pt.total) > 0) {                                  // ★足した行
+        const parts = (pt.parts || []).map(function (q) {                // ★足した行
+          return '<div class="ckPtRow">' + esc(q.kind || "") +           // ★足した行
+                 ' <b>' + (Number(q.pt) || 0) + 'pt</b></div>';          // ★足した行
+        }).join("");                                                     // ★足した行
+        ptHtml = '<div class="ckPt">'                                    // ★足した行
+          + '<div class="ckPtBig">＋' + (Number(pt.total) || 0) + ' pt</div>'  // ★足した行
+          + parts + '</div>';                                            // ★足した行
+      }                                                                  // ★足した行
+    } catch (ePt) { ptHtml = ""; }                                       // ★足した行
 
     // 旅の記録への導線（素の一行・控えめ）。新型チェックインはトークに残らないため、確認先を案内する。
     const noteHtml = '<div style="font-size:13px;color:#332822;font-weight:500;text-align:center;margin-top:8px">チェックインは、旅の記録から確認できます。</div>';
 
-    // 🎁 豆クーポン進捗バー：マイル合計に対し「あと△マイルで豆クーポン」を可視化。
-    //    値は全てサーバ(apiCheckinDo)が config から読んで渡す＝ここに数値を書かない。couponMile=0 なら非表示。
-    /*★2026-10-07 オーナー指示：豆割の「あと◇マイルで豆割」を出しません。
-     *  ★理由＝豆割は 2026-09-30 で終わっています（有効なクーポンは全部 失効済み）。
-     *  ★上の beansProgressHtml は残してあります★戻すときはこの1行を
-     *    const beansProgHtml = beansProgressHtml(r); に戻すだけです。 */
-    const beansProgHtml = "";
+    // ★2026-10-01：マイルの使い道（豆の割引）が終わったので、
+    //   「あと◯マイルで…」の案内と、交換ページへのリンクは出しません。
+    const beansHtml = "";
+
+    // 記録（今日の一杯）：区切り線の下に「今日の一杯は？／まだ香りが残っているうちに。／この一杯を残す」。
+    //   渡すのは shop（店ID）と name（店名）の2つだけ＝本番「旅の記録」ページの記録リンクと同じ形。
+    //   pref＝記録ページ側で受け取るだけで使っていない／date＝過去の来店に足す時だけの値。どちらも渡さない。
+    /* ☕ ★【2026-12-08 B-3】ck＝いま終わったチェックインの来店番号。
+     *  ★日記とこの来店を結ぶためだけの文字で、画面には1文字も出しません。
+     *  ★お返事に来店番号が入っていないとき（measure_on を off にしているとき・
+     *    この直しより前のチェックイン）は、&ck= を1文字も付けません
+     *    ⇒ いままでと同じ道になり、日記はこれまでどおり残ります。 */
+    const ckNo = String(r.ckNo || "").trim();
+    const recUrl = LOG_DRINK_LIFF_ID
+      ? ('https://liff.line.me/' + LOG_DRINK_LIFF_ID + '?shop=' + encodeURIComponent(st.shopId || SPOT || "") + '&name=' + encodeURIComponent(r.shopName || "")
+         + (ckNo ? ('&ck=' + encodeURIComponent(ckNo)) : ''))
+      : "";
+    const recordHtml =
+      '<div style="text-align:center;font-size:13px;font-weight:700;color:#2B5D4F;margin:14px 0 2px;line-height:1.7">コーヒー日記に一杯が残ります。<br>あとから書き足せます。</div>' +
+      '<div class="recsec">' +
+        '<div class="rectitle">今日の一杯は？</div>' +
+        '<div class="fine" style="margin-top:4px">まだ香りが残っているうちに。</div>' +
+        '<a id="recordBtn" class="rec"' + (recUrl ? (' href="' + esc(recUrl) + '"') : '') + '>この一杯を残す</a>' +
+        /* ☕ ★【2026-12-18 日記の使い方を教える（マルさんの依頼 項目39・梅津さま決定 2026-12-17）】
+         *  ★出す文＝マルさんの指示書のとおり、一字一句そのままです。
+         *  ★CONFIG diary_howto_on を off にすると、この1文だけが消えます。
+         *    ★消えても、上の「この一杯を残す」とその上の2行は そのまま残ります。
+         *  🛑★読みに行く回数は1回も増えていません。
+         *    ＝この画面は前から checkin_state を【1回】呼んでいて、そのお返事の
+         *      diaryHowto を見るだけです。新しい fetch は1本も足していません。
+         *  ★お返事に diaryHowto が入っていないとき（この直しより前のApps Script）は
+         *    出します＝いままでと同じ形になります。 */
+        ((st && st.diaryHowto === false) ? '' :
+          '<div class="dhw">書くと、次の人がこの店を見つけやすくなります。</div>') +
+      '</div>';
+    RECORD_HTML = recordHtml;   // ★2026-10-11：券を使ったあとにも出せるよう、覚えておきます
 
     // ★2026-11-05：この店で券を使えるか。★会場のQRのときは false になります（上の説明）。
-    IS_RECEPTION = (String(r.visitType || "").trim() === "イベント受付");
-    TICKET_ENABLED = !!r.ticketEnabled && !IS_RECEPTION;
+    TICKET_ENABLED = !!r.ticketEnabled && !isVenueDeskSpot_();
     let ticketHtml = "";
     if (TICKET_ENABLED && Number(r.ticketBalance) > 0){
       const bal = Number(r.ticketBalance);
       ticketHtml = ticketBoxHtml_(bal);   // ★2026-11-05：見た目は ticketBoxHtml_ の1か所にまとめました
     }
 
-    /*★2026-10-07 オーナー指示：紹介のコーナーを出しません（「＋100マイル」の表記を消すため）。
-     * 🔴★消えるのは【この画面からの紹介の入口】です。
-     *   ★＋100を渡す仕組みそのものは、いまも生きています（コード.js 8643行から）。
-     *   ★LINEのトークに出るチェックインのカードには、紹介のボタンが残っています。
-     *   ★戻すときは、下の refHtml を元の文字列に戻すだけです。 */
-    const refHtml = "";
+    /*★★2026-11-06 オーナーさま決定：**券を使える所では、チェックインした直後に
+     *  「この一杯を残す」の枠を出しません。★券を1枚 使ったあとにだけ出します。**
+     *  🔴★なぜ＝いまは1回のご来店で【2回】出ていました
+     *     ①チェックインした直後 ②券を1枚 使ったあと（renderTicketUsed が RECORD_HTML を出します）。
+     *  ★オーナーさまのお言葉＝「チェックイン後の画面にはこの一杯を残す枠は出さない」。
+     *
+     *  ★出し分けは ticketHtml が空かどうかだけで決めます。
+     *    ＝「券を使う枠が出ているとき」と【同じ1つの値】です（★新しい決め方を作っていません）。
+     *    ⇒ 券を使う枠が出る  … チケットを使ったあとに出します（★飲んだあと）
+     *    ⇒ 券を使う枠が出ない … いままでどおり、チェックインした直後に出します
+     *  ★券を1枚も持っていない方（使い切った方）は ticketHtml が空なので、
+     *    ★コーヒー日記の入口が いままでどおり残ります。
+     *  ★ふだんのお店は TICKET_ENABLED が false なので、★1文字も変わりません。
+     *
+     *  🔴★RECORD_HTML（覚えておく分）は、わざと空にしていません。
+     *    ★空にすると、券を使ったあとの画面にも出なくなります。
+     *  ★戻すときは、下の1行を消して、この下の $("body").innerHTML の
+     *    recordNowHtml を recordHtml に戻すだけです。*/
+    const recordNowHtml = (ticketHtml || isVenueDeskSpot_()) ? "" : recordHtml;
 
-    // 頭＝ロゴ（左）＋右に店名・マイル縦積み。ロゴ＝①自社 shop/<ID>/logo.png → ②外観写真 → ③頭文字。
-    const extUrl = CHECKIN_CARD_BASE + encodeURIComponent(st.shopId || SPOT || "") + "/exterior.jpg";
-    const logoUrl = CHECKIN_CARD_BASE + encodeURIComponent(st.shopId || SPOT || "") + "/logo.png";
-    const initial = esc(String(r.shopName || "?").trim().slice(0,1) || "?");
-    // ★2026-10-07：0 のときは出しません（上の mileHtml と同じ理由・同じ条件）。
-    //   ★単位は km。★「合計」は出しません（上と同じ理由）。
-    const cimile = r.alreadyToday
-      ? '<div class="citotal">同じ日の重複は二重に付けません</div>'
-      : ((Number(r.earnedMile)||0) > 0
-          ? '<div class="cimile"><span class="pl">＋</span><span class="n">' + (Number(r.earnedMile)||0) + '</span><span class="u"> km</span></div>'
-          : '');
-    const headerHtml =
-      '<div class="cihead">' +
-        '<img id="cilogoImg" class="cilogo" src="' + esc(logoUrl) + '" data-ext="' + esc(extUrl) + '" alt="" onerror="if(this.dataset.ext&&this.src!==this.dataset.ext){this.src=this.dataset.ext;this.removeAttribute(\'data-ext\');}else{this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';}">' +
-        '<div class="cilogo fallback" style="display:none">' + initial + '</div>' +
-        '<div class="cimeta"><div class="cishop">' + esc(r.shopName) + '</div>' + cimile + '</div>' +
-      '</div>';
-    // 主＝記録（今日の一杯）。LIFF未発行のあいだは遷移なし（枠のみ）。
-    // 渡すのは shop（店ID）と name（店名）の2つだけ。本番「旅の記録」ページの記録リンクと同じ形。
-    //   pref＝記録ページ側で受け取るだけで一度も使っていない（実コードで確認）ため渡さない。
-    //   date＝「過去の来店にあとから足す」時だけの値。今回は“飲んだ直後”なので渡さない。
-    const recUrl = LOG_DRINK_LIFF_ID
-      ? ('https://liff.line.me/' + LOG_DRINK_LIFF_ID + '?shop=' + encodeURIComponent(st.shopId || SPOT || "") + '&name=' + encodeURIComponent(r.shopName || ""))
-      : "";
-    // ★2026-10-07 オーナー指示：JCJの受付ではコーヒーをお出ししないので、
-    //   ★受付のときだけ「この一杯を記録する」を出しません。
-    //   ★ブース（イベント）とふつうのお店では、いままでどおり出ます。
-    const isReception = IS_RECEPTION;
-    // ☕ ★★2026-10-29 案1（審査会 2026-10-28・86.9点／オーナーさま決定の文）。
-    //   ★チェックインした時点で、コーヒー日記に1杯 立ちます。それを黙って増やさず、ここでお伝えします。
-    //   ★「残りました」ではなく「残ります」＝オーナーさまのご指摘（2026-10-28）
-    //     「チェックインした時にはおそらくまだ飲んでいないから」。過去形で書きません。
-    //   ★受付（JCJの受付）では出しません。コーヒーをお出ししないためです。
-    const cupNoteHtml = isReception ? '' :
-      '<div style="text-align:center;font-size:13px;font-weight:700;color:#2B5D4F;margin-top:14px;line-height:1.7">' +
-      'コーヒー日記に一杯が記録されます。<br>あとから書き足せます。</div>';
-    const recordHtml = isReception ? '' :
-      '<div style="text-align:center;font-size:15px;font-weight:700;color:var(--ink);margin-top:16px">今日の一杯は？</div>' +
-      '<div class="fine" style="text-align:center;margin-top:4px">まだ香りが残っているうちに。</div>' +
-      '<a id="recordBtn" class="go" style="margin-top:8px;display:flex;align-items:center;justify-content:center;text-decoration:none"' + (recUrl ? (' href="' + esc(recUrl) + '"') : '') + '>この一杯を記録する</a>';
-    // ★2026-10-11：券を使ったあとにも出せるよう、覚えておきます
-    //   ☕ ★2026-10-29 案1：そちらの画面にも、同じ1行を一緒に出します（同じ完了の場面のため）。
-    /*★★2026-11-19 オーナーさまご指示：チケットを使ったあとの文。
-     *  ★チェックインした時点で、コーヒー日記に1件 立っています（本部が実測で確認）。
-     *    ⇒ `_handleMyHistory_` は checkin_raw と drink_log の両方から一覧を作ります。
-     *    ⇒ だから「残ります」ではなく「記録されました」。
-     *  ★「この一杯を記録する」は、そこに飲みもの・メモを書き足すためのものです。
-     *  🛑 チェックインしたばかりの画面（cupNoteHtml）は 2026-11-05 にお決まりの
-     *    「コーヒー日記に一杯が記録されます。」です（2026-11-19 23:12 オーナーさまが
-     *    ご自身で「残ります」→「記録されます」にお変えになりました）。★そちらとは文が違います。*/
-    RECORD_HTML = (isReception ? '' :
-      '<div style="text-align:center;font-size:15px;font-weight:700;color:#2B5D4F;margin-top:16px;line-height:2.0;letter-spacing:.04em">' +
-      'コーヒー日記に記録されました。</div>' +
-      '<div style="text-align:center;font-size:15px;margin-top:10px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A">' +
-      '飲み終わったら、日記を書いてみませんか？</div>' +
-      '<a id="recordBtn" class="go" style="margin-top:10px;display:flex;align-items:center;justify-content:center;text-decoration:none"' +
-      (recUrl ? (' href="' + esc(recUrl) + '"') : '') + '>この一杯を記録する</a>');
-    /*★★2026-11-19 オーナーさまご指示：「記録ボタンはここではいらない。一杯を使ってから記録でしょう」
-     *  ★券を使える画面では、はじめは出しません。券を使ったあとの画面に出ます（RECORD_HTML）。
-     *  ★券を使えない画面（ふだんのお店など）では、いままでどおり はじめから出ます。
-     *  ★戻すときは、下の1行の style を外すだけです。*/
-    const recordBlkHtml = recordHtml
-      ? ('<div id="ciRecordBlk"' + (ticketHtml ? ' style="display:none"' : '') + '>' + recordHtml + '</div>')
-      : '';
-    const areaHtml = '<div id="areaProg" class="areaprog hidden"></div>';
+    // 紹介コーナー：チェックインした今この瞬間に友だちへお店を紹介（友だち初来店で、紹介した方へ祝福のお知らせが届く）。
+    /*🔴★2026-11-06 オーナーさま決定：★印（ev=）が付いたQRから開いたときは、この枠を出しません。
+     *  ★オーナーさまのお言葉＝「友達を誘うの枠は、イベントには必要ない」。
+     *  ★ふだんのお店のチェックイン（ev= が無いとき）は、いままでどおり出ます。
+     *  ★見分け方は renderFreeSection_ の if (!EV) と【同じ値（EV）】を使っています
+     *    ＝新しい決め方を1つも作っていません。向きだけが逆です（EV が在るときに出さない）。
+     *  ★戻すときは、下の EV ? "" : の1か所を消すだけです。*/
+    const refHtml = EV ? "" :
+      '<div class="refcard"><div class="refbox">' +
+        '<div class="reftitle">友だちを誘う</div>' +
+        '<div class="refdesc">今この場でお店をシェア。友だちが初めてこのお店に来ると、お知らせが届きます。</div>' +
+        '<button id="refBtn" class="refbtn">このお店を紹介する</button>' +
+      '</div></div>';
 
     $("body").innerHTML =
       '<div style="height:8px"></div>' +
-      headerHtml +
-      // ☕ ★2026-10-29 案1：チェックインで一杯が1つ立ったことを、お店の名前のすぐ下でお伝えします。
-      cupNoteHtml +
-      /*★★2026-10-22 オーナー指示：チケットのまとまりを【上】にしました。
-       *  ★理由＝「この一杯を記録する」が上に在ると、先にそちらを押してしまうため。
-       *  ★戻すときは、下の3行を recordHtml → areaHtml → ticketHtml の順に戻すだけです。*/
-      ticketHtml +
-      /*★2026-10-22 オーナー指示：「1枚を使う」と「今日の一杯は？」の間が狭いので、少し空けます。
-       *  ★両方が出ているときだけ空けます（★片方しか無いときは何も変わりません）。*/
-      recordBlkHtml +
-      areaHtml +
-      beansProgHtml +
-      // ★2026-10-06：受付の帯と「無料の1杯」の置き場所を足しました。
-      //   ★中身は下の1回の問い合わせ（cup_state）で、カップと一緒に埋めます＝通信は1回のままです。
-      '<div id="recsec"></div>' +
+      '<div style="text-align:center;font-size:16px;font-weight:800">' + esc(r.shopName) + '</div>' +
+      mileHtml + ptHtml + noteHtml +
+      //         ↑★足した分（2026-12-25） recordNowHtml + beansHtml + ticketHtml +
+      /*★★2026-10-11 追加：受付の帯・無料の1杯・持っている券・カップの置き場所。
+       *  ★最初は空の入れ物だけです。★中身は下の1回の問い合わせ（cup_state）で埋めます。
+       *  ★受付の紙のQRから開いていない方には、★どれも出ません（★サーバーが決めます）。*/
+      '<div id="recpband"></div>' +
+      /*★★2026-11-08 オーナーさま決定：**買う所を、受付の帯のすぐ下へ上げました。**
+       *  ★オーナーさまのお言葉（2026-11-07）＝「受付の時が一番購入する。そこを重点的に」。
+       *  🔴★なぜ ここまで上げたか＝390×664（iPhone SE・iPhone 13 mini ほど）の画面で
+       *    測ったところ、無料の1杯の枠の下だと買うボタンが上から705〜757ピクセルの所に来て、
+       *    指で動かさないと見えませんでした。受付の帯のすぐ下なら504〜556ピクセルで、
+       *    最初に出た画面の中に入ります（★2026-11-08 実測）。
+       *  ★2026-11-07 の置き場所（無料の1杯の枠のすぐ下）から、ここへ移しました。
+       *  ★入れ替えたのは【出てくる順番】だけです。出す・出さないの決まりは1文字も変えていません。
+       *  ★戻すときは、この buysec_ev の行を freesec の次（下）へ戻すだけです。*/
+      '<div id="buysec_ev"></div>' +
       '<div id="freesec"></div>' +
       '<div id="tksec"></div>' +
-      // ★★ 2026-11-19：ブースのQRを読むボタンの置き場所。
-      //   ★受付の画面で、券を1杯以上 お持ちの方にだけ出ます。
-      '<div id="camsec"></div>' +
-      // ☕ カップ（2026-09-26）。★最初は空の入れ物だけ。★あとから別の小さな問い合わせで埋めます。
-      //   ★理由＝受付の画面を重くしないため。★カップが無い方には、何も出ません。
       '<div id="cupsec"></div>' +
-      /*★2026-11-05：会場で「券を買う」をお出しする枠の置き場所。
-       *  ★最初は空の入れ物だけです。★中身は下の1回の問い合わせ（cup_state）で埋めます。
-       *  ★FIELDSTYLEのQRから開いた方で、券が0枚・何も買っていない方にだけ出ます。*/
-      '<div id="buysec_ev"></div>' +
+      /* ☕ ★【2026-12-03 この店のみんなの一杯（第1弾・D）】
+       *  ★ここは、まだ中身が空です。★中身は下の loadShopDiarySection_ が入れます。
+       *  ★このお店の公開のコーヒー日記が１件もないときは、枠ごと出しません。
+       *  ★置き場所＝受付の帯・買う所・無料の１杯・券・カップのあと、「友だちを誘う」の前。
+       *    ★ふだんのお店（券が無いお店）では、上の5つが空なので
+       *      「この一杯を残す」のすぐ下に出ます。
+       *    ★出てくる順番を変えただけで、出す・出さないの決まりは1文字も触っていません。 */
+      '<div id="sdsec"></div>' +
       refHtml;
+      // 「試飲チケットについて」リンク＋説明は削除（試飲を隠す方針＝豆割引1本／本部v21 2026-08-16）。
+      // 試飲チケット本体(ticketHtml)は ticketEnabled&&残>0 の時だけ描画＝本番は試飲販売なしのため実質非表示。
 
-    /*★★2026-10-22 オーナー指示：会場（イベントのQR）では「あと◯店で◯◯コンプリート」を出しません。
-     *  ★理由＝イベントでは必要のない案内のためです。
-     *  ★ふつうのお店（ev が付かないQR）では、いままでどおり出ます。
-     *  ★戻すときは、下の `if (!EV)` の1行を外すだけです。*/
-    // 地域コンプリート進捗＋正しいロゴ（area_progressが logo=R列 と exterior を同梱）。未デプロイ・非対象時は静かに据え置き。
-    if (!evp_()) (async ()=>{
-      try{
-        const ap = await api("area_progress", { shopId: st.shopId || SPOT || "" });
-        if (!ap) return;
-        // ロゴは初期表示で自社 shop/<ID>/logo.png を直読み済（→404はexterior→頭文字）。ここは進捗テキストのみ。
-        // 進捗テキスト
-        if (ap.ok && ap.area){
-          $("areaProg").innerHTML = 'あと <b>' + (Number(ap.remaining)||0) + '</b> 店で ' + esc(ap.area) + ' コンプリート（' + (Number(ap.got)||0) + '/' + (Number(ap.total)||0) + '）';
-          $("areaProg").classList.remove("hidden");
-        }
-      }catch(e){ /* 未デプロイ・非対象は何も出さない */ }
-    })();
-
-    // バナーをカード先頭に
     const card = document.querySelector(".card");
     const oldB = card.querySelector(".done, #donecard"); if(oldB) oldB.remove();
     card.insertAdjacentHTML("afterbegin", banner);
@@ -646,109 +566,277 @@
     const dc = document.getElementById("donecard");
     if (dc) dc.onerror = function(){ dc.outerHTML = '<div class="done ci"><div class="ic">✓</div><div class="t">チェックイン完了！</div></div>'; };
 
-    // 記録ボタン：今日の一杯（記録ページ）を開く（LINE内はアプリ内ウィンドウ＝下の紹介ボタンと同じ作法）。
-    //   ★★2026-10-11：配線を wireRecordBtn_ にまとめました（★券を使ったあとにも、もう一度 配線するため）。
-    wireRecordBtn_();
-
-    // 豆割リンク：LINE内はアプリ内ウィンドウで開く（記録ボタン・紹介ボタンと同じ作法）。
-    const bl = document.getElementById("beansLink");
-    if (bl) bl.onclick = function(ev){
-      const url = bl.getAttribute("href");
-      if (!url) { ev.preventDefault(); return; }
-      if (JCJ.isInClient()) { ev.preventDefault(); JCJ.openWindow(url, false); }
-    };
-
     // 紹介ボタン：紹介ランディングLIFFを開く（LINE内はアプリ内ウィンドウ）。
     const rb = document.getElementById("refBtn");
     if (rb) rb.onclick = function(){
-      // 送る側ページへ「いまチェックインした店ID」を渡す（share は shopId 必須）。
+      // 送る側ページへ「いまチェックインした店ID」を渡す（share_prod は shopId 必須）。
       const url = SHARE_URL + "?shopId=" + encodeURIComponent(st.shopId || SPOT || "");
       if (JCJ.isInClient()) JCJ.openWindow(url, false);
       else location.href = url;
     };
 
+    // 記録ボタン：記録ページ(log_drink)を開く（LINE内はアプリ内ウィンドウ＝この画面の他のリンクと同じ作法）。
+    //   ★★2026-10-11：配線を wireRecordBtn_ にまとめました（★券を使ったあとにも、もう一度 配線するため）。
+    wireRecordBtn_();
+
     if (TICKET_ENABLED && Number(r.ticketBalance) > 0) wireTicket(Number(r.ticketBalance));
 
-    /*★★2026-11-16：この【1回目の返事】だけで、もう描けるものは描きます。
-     *  🔴★なぜ＝これまでは「無料の1杯」のボタンも、お持ちの枚数も、
-     *    この下の loadCupSection_()（cup_state）の返事を待たないと出ませんでした。
-     *    ★cup_state は実測で5.6〜7.0秒かかります＝お客さまを2回 待たせていました。
-     *  ★r.free は、会場のQRで開いたときだけサーバーが入れてくれます
-     *    （ふつうのお店では null ＝ ここは何もしません）。
-     *  ★このあと loadCupSection_() の返事が来たら、同じ所が上書きされます
-     *    ＝食い違いは残りません。
-     *  ★戻すときは、下の if 2つを消すだけです。*/
-    CHECKIN_BAL = Number(r.ticketBalance) || 0;
-    if (r.free) renderFreeSection_({ free: r.free });
-    if (CHECKIN_BAL > 0) renderTicketSection_({ tickets: CHECKIN_BAL, free: r.free });
-    renderCameraSection_();
-
-    // ☕ カップ（2026-09-26）。★この画面の他の部分が出そろってから、あとで埋めます。
+    /*★★2026-10-11 追加：受付の分を1回の問い合わせで埋めます。
+     *  ★取れなければ何も出しません（★いままでの画面を壊さないため）。*/
     loadCupSection_();
+
+    /* ☕ ★【2026-12-03 この店のみんなの一杯（第1弾・D）】
+     *  ★返事を待たずに読みに行きます。★読めなくても、この画面の他の所は普通に出ます。 */
+    /* ★★【2026-12-03】イベントのQR（ev=）から開いたときと、受付のときは、読みに行きません。
+     *  ★なぜ＝この問い合わせ（shop_diary）は、スプレッドシートを【まるごと2枚】読みます
+     *    （drink_log と profile。profile は nickname.js の nickMap_ が getDataRange で読んでいます）。
+     *    ★イベントは1分に何十人もチェックインされる場面で、
+     *      スプレッドシートを1分間に読める回数を使い切ってしまいます。
+     *  ★見分け方は refHtml と、券の枠のところと【同じ値（EV と isVenueDeskSpot_）】です
+     *    ＝新しい決め方を1つも作っていません。
+     *  ★ふだんのお店（ev= が無い）では、いままでどおり読みに行きます。
+     *  ★戻すときは、下の if の条件を消して、中の1行だけにするだけです。*/
+    if (!EV && !isVenueDeskSpot_()) loadShopDiarySection_(st.shopId || SPOT || "");
+  }
+
+  /* ☕ ★★【2026-12-03 この店のみんなの一杯（第1弾・D）】
+   *  ★受け口＝GASの shop_diary。★すでに在るものをそのまま使います。
+   *  ★返ってくるのは 日付・お名前（ニックネーム）・飲みもの・生産国・精製方法・
+   *    メモ・写真 だけです。★ユーザーIDは送っていませんし、受け取っていません。
+   *    ★この問い合わせだけは api() を使わず、ただの fetch にしてあります
+   *      （api() はユーザーIDを一緒に送る作りなため）。
+   *  ★「自分だけが見る」と「消された」記録を外すのは GAS 側です
+   *    （drink_log.js handleShopDiary_ の diaryIsPublic_）。★画面側では決めていません。
+   *  ★並びも GAS 側で新しい順にしてから返しています。★出すのは先頭の3件だけ。 */
+  function sdThumb_(u){
+    if(!u) return u;
+    var m = u.match(/lh3\.googleusercontent\.com\/d\/([^=?/]+)/) || u.match(/[?&]id=([^&]+)/) || u.match(/\/d\/([^/?]+)/);
+    if(m && m[1]) return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
+    return u;
+  }
+  async function loadShopDiarySection_(shopId){
+    const el = $("sdsec");
+    if (!el || !shopId) return;
+    let j = null;
+    try {
+      /* ☕ ★2026-12-25 &uid= を足しました＝「この方が すでに押したか」を出すためです。
+       *  🛑 返事には利用者IDは1文字も入りません（誰が書いたかは出さない決まりのままです）。
+       *  ★この画面は すでにLINEのご本人を知っています（180行目の USER_ID に、
+       *    1160行目で入れています） ⇒ 新しく外へ出る所は1つも増えません。 */
+      const res = await fetch(GAS_URL+"?action=shop_diary&shop="+encodeURIComponent(shopId)+"&limit=3"
+            +(USER_ID ? "&uid="+encodeURIComponent(USER_ID) : "")+"&_="+Date.now());
+      j = await res.json();
+    } catch (e) { return; }   // ★取れなければ、何も出しません
+    if (!j || j.ok !== true || !j.entries || !j.entries.length) return;   // ★１件もなければ、枠ごと出しません
+    /* ☕ ★2026-12-25 足しました＝いいねの件数と、押した印。 */
+    try {                                                                // ★足した行
+      if (window.JCJLike) { JCJLike.setState(j); JCJLike.setUser(USER_ID); }  // ★足した行
+    } catch (eLk1) {}                                                    // ★足した行
+    const items = j.entries.slice(0, 3).map(function(x){
+      var tg = "";
+      if (x.drink)   tg += '<span>'+esc(x.drink)+'</span>';
+      if (x.country) tg += '<span>'+esc(x.country)+'</span>';
+      if (x.process) tg += '<span>'+esc(x.process)+'</span>';
+      return '<div class="cd-i">'
+        + '<div class="cd-d">'+esc(x.date||"")+(x.name ? ('　'+esc(x.name)) : '')+'</div>'
+        + (tg ? '<div class="cd-tg">'+tg+'</div>' : '')
+        + (x.memo ? '<div class="cd-m">'+esc(x.memo)+'</div>' : '')
+        + (x.photo ? '<img class="cd-ph" loading="lazy" alt="" src="'+esc(sdThumb_(x.photo))+'" onerror="this.remove()">' : '')
+        /* ☕ ★2026-12-25 足しました＝この一杯の いいね。
+         *  ★まだ誰も押していない日記にも、押せる印を出します（htmlAlways）。
+         *    ★なぜ＝チェックインの直後は、そのお店への気持ちがいちばん高いときだからです。 */
+        + (window.JCJLike ? JCJLike.htmlAlways(x) : "")                  // ★足した行
+        + '</div>';
+    }).join("");
+    el.innerHTML =
+      '<div class="cdsec">'
+      + '<div class="cd-h">この店のみんなの一杯</div>'
+      + '<div class="cd-s">お立ち寄りになった方が残した記録です。</div>'
+      + items
+      + '</div>';
+    /* ☕ ★2026-12-25 足しました＝置いたあとに、押したときの動きを付けます。
+     *  ★この1行が無いと、印は出ますが押しても何も起きません。 */
+    try { if (window.JCJLike) JCJLike.bind(el); } catch (eLk2) {}         // ★足した行
+  }
+
+  /*★2026-11-05：券を使う枠の見た目。★ここ1か所だけに書きます。
+   *  ★理由＝チェックインの直後と、無料の1杯を受け取った直後の2回 使うためです。
+   *    2か所に書くと、片方だけ直したときに食い違います。*/
+  function ticketBoxHtml_(bal){
+    return '<div class="tsec">' +
+      '<div class="thd">🎫 試飲チケット <span style="color:#999;font-weight:600">（残'+bal+'枚）</span></div>' +
+      '<div class="stepper"><button id="minus">−</button><div class="cnt"><div class="n"><span id="cnt">1</span>枚</div></div><button id="plus">＋</button></div>' +
+      '<button id="use" class="use">使う</button>' +
+      /*★2026-11-30 待っている間に出す文。★押すボタンのすぐ下（チェックインと同じ置き場所）*/
+      '<div id="jcjWaitTk" class="jcjWait" aria-live="polite">' +
+        '<div class="jcjSpin"></div>' +
+        '<div id="jcjWaitTkText" class="jcjWaitText"></div>' +
+      '</div>' +
+      '<div id="tmsg"></div>' +
+    '</div>';
+  }
+
+  /*🔴★2026-11-05 オーナーさまご判断：券を使う枠を、いまの枚数に合わせ直します。
+   *  ★なぜ要るか＝ロースターのブースで【無料の1杯を受け取った直後】、
+   *    券を使う枠が出ませんでした。
+   *    券を使う枠は、チェックインしたときの返事（そのときは0枚）から作られるためです。
+   *    ⇒ お客さまは、もう一度 ブースのQRを読まないと券を使えませんでした。
+   *  ★やること＝枠が無ければ作り、在れば枚数を書き直して、押したときの仕掛けを付け直すだけです。
+   *  🛑★チェックインそのものはやり直しません（同じ日に2回 記録すると、距離の扱いが変わります）。
+   *  ★この店が試飲チケット対応でなければ、何もしません。
+   *  ★戻すときは、loadCupSection_ の中の syncTicketBox_(s.tickets); の1行を消すだけです。*/
+  function syncTicketBox_(n){
+    if (!TICKET_ENABLED) return;
+    const bal = Number(n) || 0;
+    const box = document.querySelector(".tsec");
+    if (bal <= 0){ if (box) box.remove(); return; }   // ★0枚になったら枠を消します
+    if (!box){
+      const anchor = $("recpband");
+      if (!anchor) return;                            // ★置き場所が無ければ、何もしません
+      anchor.insertAdjacentHTML("beforebegin", ticketBoxHtml_(bal));
+    } else {
+      box.outerHTML = ticketBoxHtml_(bal);            // ★枚数を書き直します
+    }
+    wireTicket(bal);                                   // ★押したときの仕掛けを付け直します
+  }
+
+  function wireTicket(bal){
+    count = 1;
+    /*★★2026-10-10 追加：この1回の使用につく「合言葉」（opId）。
+     *  ★★2026-11-30 この説明文を直しました。★中身（動き）は変えていません。
+     *    ★古い文＝「いまの本番は これを送っていません」。
+     *    ★2026-11-30 にこのファイルが本番へ上がり、★いまは送っています（下の api 呼び出し）。
+     *    ⇒ 受ける側（ticket.js の consumeTickets_）の「同じ操作を2回 引かない」歯止めが
+     *      2つとも効きます（①置き場 6時間 ②消えない表。★どちらも確定の前に書かれます）。
+     *  ★★作り直すのは「別の使用になったとき」だけです。
+     *    ・通信が切れて押し直したとき → ★同じ値を送ります（＝2枚 減りません）
+     *    ・枚数を変えたとき           → 別の使用なので作り直します
+     *    ・はっきり断られたとき       → その使用は成立していないので作り直します
+     *  ★券を使う画面（ticket_use.html）と同じ考え方です。*/
+    let useOpIdCk = "";
+    let opCount = 0;
+    /*★★2026-11-30【券の待ちの文】「使う」ボタンを押せなくする1つを足しました。
+     *  ★前は、押しても二度は送らない歯止め（busy）は在りましたが、
+     *    ★ボタンは【押せる見た目のまま】でした。
+     *  ⇒ オーナーさまのご決定「0.8秒 ボタンを押せなくして…」に合わせ、
+     *    手続きのあいだは灰色にして押せなくします（.use:disabled で薄くなります）。*/
+    const render = ()=>{ $("cnt").textContent = count; $("minus").disabled = busy || count<=1; $("plus").disabled = busy || count>=Math.min(bal,10); $("use").disabled = busy; $("use").textContent = busy ? "処理中…" : (count+"枚を使う"); };
+    $("minus").onclick = ()=>{ if(busy) return; if(count>1){count--; render();} };
+    $("plus").onclick  = ()=>{ if(busy) return; if(count<Math.min(bal,10)){count++; render();} };
+    /*★★2026-11-30【券の待ちの文】失敗したときに出す文を、1か所にまとめました。
+     *  ★オーナーさまのご決定どおりの文＝2つだけです。
+     *    (あ) 券が残っていない   「お使いいただける一杯が残っていません。」
+     *    (い) うまくいかなかった 「受け取れませんでした。もう一度QRを読んでください。」
+     *  🛑★下の3つは【ご決定の2つに当てはまらない場面】です。
+     *    ★いままでの文をそのまま出します。★新しい文は作っていません。
+     *    ・not_enabled  … この店は試飲チケット対応ではありません（いままでの文）
+     *    ・event_only   … イベント会場のブースでのみ（いままでの文。
+     *                     ★本番のサーバーはこの値を返しません＝通らない道です）
+     *    ・stopped / claim_failed … ★サーバーが文そのものを返してきます。
+     *                     ★(い)に置き換えると「もう一度QRを読んで」と誤って言うことになります
+     *                     （正しくは、スタッフにお声がけ／少し待つ）。だから そのまま出します。*/
+    function tkMsg_(d){
+      var er = d && d.error;
+      if (d && d.message) return String(d.message);          // ★サーバーが文を持っているときは それ
+      if (er === "insufficient") return "お使いいただける一杯が残っていません。";
+      if (er === "event_only")   return "このチケットは、イベント会場のブースでのみお使いいただけます。";
+      if (er === "not_enabled")  return "この店は試飲チケット対応ではありません。";
+      return "受け取れませんでした。もう一度QRを読んでください。";
+    }
+    /*★やり直して【よい】かどうか。
+     *  ★はっきり断られた答え＝やり直しても同じ答えが返るだけなので、やり直しません。
+     *  🛑★claim_failed は、置いたあとで落ちた可能性があるので やり直しません（2枚 減る恐れ）。*/
+    function tkIsFinal_(d){
+      var er = d && d.error;
+      return er === "insufficient" || er === "event_only" || er === "not_enabled"
+          || er === "stopped" || er === "claim_failed"
+          || er === "missing_userId" || er === "missing_spotId" || er === "bad_count";
+    }
+    function tkShow_(d){
+      jcjWaitStop(); busy = false; render();
+      if (d && d.error) useOpIdCk = "";   // ★はっきり断られた＝その使用は成立していません
+      var m = document.getElementById("tmsg");
+      if (m){ m.className = "msg ng"; m.textContent = tkMsg_(d); }
+    }
+    /*★自動のやり直し。★1回だけ。★待っている間の文はそのまま続けます。
+     *  ★★同じ合言葉（opId）を そのまま送り直します。
+     *    ⇒ 受ける側が「同じ操作」と見分けて、券を二度 引きません
+     *      （ticket.js consumeTickets_：①置き場 ②消えない表。どちらも確定の前に書く）。
+     *    ★これは、いまの画面が「押し直し」で既に頼っている歯止めと まったく同じものです。*/
+    async function tkRetryOnce_(q){
+      let d2 = null;
+      try{ d2 = await api("use_do", q); }
+      catch(e2){ jcjWaitStop(); busy = false; render();
+                 var m2 = document.getElementById("tmsg");
+                 if (m2){ m2.className="msg ng"; m2.textContent="受け取れませんでした。もう一度QRを読んでください。"; }
+                 return; }
+      /* ★ここから下は try の外です（★画面を作る所で落ちても、もう一度 送りません） */
+      if (d2 && d2.ok){ jcjWaitStop(); busy = false; renderTicketUsed(d2); return; }
+      tkShow_(d2);
+    }
+    $("use").onclick = async ()=>{
+      if(busy) return; busy = true; render();
+      // ★合言葉が無いとき、または枚数が変わったときだけ 作り直します。
+      //   ★押し直しのときは ここを通らないので、同じ値がそのまま送られます。
+      if(!useOpIdCk || opCount !== count){
+        useOpIdCk = "use_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        opCount = count;
+      }
+      jcjWaitStart("jcjWaitTk", "一杯を受け取る手続きをしています",
+                   "手続きをしています。あと10秒ほどお待ちください。この画面を閉じないでください。");
+        /*★★2026-10-10 追加：4つ 足します。★どれも無くても いままでどおり動きます。
+         *  opId        ＝この1回の使用の合言葉（★2枚 減らないための歯止め）
+         *  ev          ＝会場のQR（?ev=）から来たときだけ入る催事ID
+         *                ★これが無いと「ロースターのお店で使った」と記録され、
+         *                ★2026-10-08 オーナー決定A（催事の券は会場だけ）が働きません
+         *  seenBalance ＝この画面がいま出している残り枚数
+         *  shopName    ＝この画面が出している店名 */
+        var q = { spotId: st.shopId, count: count,
+          opId: useOpIdCk, seenBalance: bal, shopName: (st && st.shopName) || "",
+          ev: EV || "" };
+        var d = null;
+        try{
+          d = await api("use_do", q);
+        }catch(e){
+          // ★★通信が切れたとき＝★成立したかどうか分かりません。
+          //   ⇒ ★合言葉は捨てません。同じ値を送り直すので、2枚 減りません。
+          if(!JCJ_RETRIED_TK){ JCJ_RETRIED_TK = true; return tkRetryOnce_(q); }
+          jcjWaitStop(); busy = false; render();
+          $("tmsg").className="msg ng"; $("tmsg").textContent="受け取れませんでした。もう一度QRを読んでください。";
+          return;
+        }
+        /* ★ここから下は try の外です（★画面を作る所で落ちても、もう一度 送りません） */
+        if(!d || !d.ok){
+          if(tkIsFinal_(d)){ tkShow_(d); return; }
+          /*★はっきりしない失敗＝自動で1回だけやり直します。
+           *  ★合言葉はそのままなので、もし1回目が通っていても券は二度 減りません。*/
+          if(!JCJ_RETRIED_TK){ JCJ_RETRIED_TK = true; return tkRetryOnce_(q); }
+          tkShow_(d); return;
+        }
+        jcjWaitStop(); busy = false;
+        renderTicketUsed(d);
+    };
+    render();
+  }
+
+  /*★★2026-10-11 追加：記録ボタンの配線。★中身は元のまま（1文字も変えていません）。
+   *  ★呼ぶ所＝①チェックイン完了のとき ②券を使ったあと（renderTicketUsed）の2か所。
+   *  ★HTMLを置き直したら、必ずここを呼ぶこと（★押しても開かない形になります）。*/
+  function wireRecordBtn_(){
+    const rec = document.getElementById("recordBtn");
+    if (rec) rec.onclick = function(ev){
+      const url = rec.getAttribute("href");
+      if (!url) { ev.preventDefault(); return; }
+      if (JCJ.isInClient()) { ev.preventDefault(); JCJ.openWindow(url, false); }
+    };
   }
 
   /* ========================================================================
-     ☕ カップのお渡し（2026-09-26）
-     ・★受付でカップを渡すのは、ここだけです。★受付の人は【1回 押すだけ】。
-     ・🔴★「お渡ししました」のボタンは【受付の紙のQRから開いたとき】だけ出します。
-       ★合っているかを決めるのはサーバー側です（★この画面では決めません）。
-       ★別の入口から開いても、ボタンそのものが出ません＝★読まなくても止まります。
-     ・★カップを買っていない方には、この枠ごと出ません（★いまの画面と1つも変わりません）。
+     ★★2026-10-11 追加：受付でカップをお渡しする分（★テスト環境と同じ作り）
+     ・★1回の問い合わせ（cup_state）で、受付の帯・無料の1杯・券の枚数・カップを埋めます
+     ・★出すかどうかを決めるのは【サーバー側】です。★この画面は返ってきた通りに出すだけです
+     ・★取れなければ何も出しません（★いままでの画面を壊さない）
      ======================================================================== */
-  let cupBusy = false;
-
-  // ★受付の紙のQRにだけ入っている合言葉。★この画面は中身を判断しません。そのまま渡すだけです。
-  function cupRk_(){ return params.get("rk") || ""; }
-
-  let freeBusy = false;
-  /*★2026-11-05：この店が試飲チケット対応かどうかを覚えておきます。
-   *  ★無料の1杯を受け取ったあとに「券を使う枠」を出し直すのに要ります。*/
-  let TICKET_ENABLED = false;
-  /*★いまお持ちの券の合計。★数えているのは renderTicketSection_ の1か所だけです。*/
-  let HELD_TOTAL = 0;
-  /*★2026-11-16：チェックインの【1回目の返事】が言っていた券の枚数を覚えておきます。
-   *  ★使い道＝あとの返事が0枚でも、いちど出した「使う」枠を消さないため（syncTicketBox_）。*/
-  let CHECKIN_BAL = 0;
-  /*🛑★2026-11-16：この画面で「1杯ぶんの券を受け取る」が通ったかどうか。
-   *  ★なぜ要るか＝受け取ったあとの cup_state が「まだ受け取っていない」と答えることがあります
-   *    （★預かっている最中かどうかを数えられなかったとき）。
-   *    ★そのまま出すと、緑のボタンが もう一度 出て、枚数の枠が消えます
-   *    ＝お客さまには「受け取れたのに、取り消された」ように見えます。
-   *  ★いちど通ったら、この画面では二度と受け取るボタンを出しません。*/
-  let FREE_GRANTED_HERE = false;
-  /*★★2026-11-22 オーナーさまご決定＝無料の一杯が【置き場に在る】あいだの画面。
-   *  ★置き場に在るのは実測6.1〜44.7秒（中央33.7秒）です。
-   *  ★10秒ごとに1回、サーバーに聞き直します。★最大6回（＝60秒）で止めて、2つ目の文に変えます。
-   *  🛑 1秒ごとに聞き直しません（★スプレッドシートを1分に60回の上限が在ります）。
-   *  🛑 画面が自分で数字を作りません（★聞き直した返事だけを出します）。*/
-  let FC_PEND_TRIES = 0;
-  let FC_PEND_TIMER = null;
-  const FC_PEND_MAX = 6;
-  const FC_PEND_WAIT = 10000;
-  /** ★説明の文の形（オーナーさまの決まり＝15px・行の高さ2.0・字の間0.04em・黒） */
-  const FC_PEND_TXT = "font-size:15px;line-height:2.0;letter-spacing:.04em;color:#1A1A1A";
-  /*🛑★2026-11-05 オーナーさまご判断：会場のQR（お店の番号が AIC_FS_AICHI）で開いたときは、
-   *  券を使う枠を出しません。★受付の合言葉つきQRも【同じ会場の番号】です＝どちらも出しません。
-   *  ★理由＝券を1枚 お使いになると、コーヒーをお出ししたロースターさまへ300円 お支払いします。
-   *    その払い先は、お客さまが読んだQRの【お店の番号】で決まります。
-   *    （ticket.js の consumeTickets_ が、その番号をそのまま roaster_pool の
-   *      「ロースターID」の列に書きます。11月末の精算は、その一覧で行います。）
-   *    ⇒ 会場の番号で使われると、払い先が【会場】になり、ロースターさまに1円も入りません。
-   *    ⇒ あとから「どのロースターさまがお出ししたか」を調べる手立てもありません。
-   *  ★受付でコーヒーはお出ししません（2026-10-22 オーナーさまご指示で、受付では
-   *    「今日の一杯は？」も出していません）。だから受付で券をお使いになる場面はありません。
-   *  ★受付では、お持ちの枚数は「チケット ○枚」の枠に いままでどおり出ます。
-   *  ★戻すときは、renderDone の中の && !IS_RECEPTION を消すだけです。*/
-  /*★★ 2026-11-19：会場の番号を、この画面に直接 書くのをやめました。
-   *  🛑 これまでは "AIC_FS_AICHI" と書いてあり、次のイベントでは当たりませんでした。
-   *  ★代わりに、サーバーが返す「区分」（店舗／イベント／イベント受付）を使います。
-   *  ★区分を決めているのは checkin_event.js の ckEvVisitType_ だけです。*/
-  let IS_RECEPTION = false;
-  let ONE_TAP = false;     // ★ブースで、押す回数を1回にするか
-  let HELD_TITLE = "";        // ★枠の見出し（1種類なら その1行、2種類以上なら合計）
-  let HELD_ROWS = [];          // ★お持ちのチケットの内わけ（券を使う枠が使い回します）
-  let HELD_BD_READY = false;   // ★内わけが届いているか
-
   async function loadCupSection_(){
     if (!$("cupsec")) return;
     let s = null;
@@ -756,161 +844,81 @@
       const rk = cupRk_();
       s = await api("cup_state", rk ? { rk: rk } : {});
     } catch (e) {
-      return;   // ★取れなければ、何も出しません（★受付の画面を壊さない）
+      return;   // ★取れなければ、何も出しません
     }
     if (!s || s.ok !== true) return;
-    // ★2026-10-06：受付の帯と「無料の1杯」も、この1回の返事から描きます。
     renderReceptionBand_(s);
     renderFreeSection_(s);
     renderTicketSection_(s);
-    renderCameraSection_();
     if (s.cup) renderCupSection_(s);
     renderEventBuySection_(s);   // ★2026-11-05 足した1行（★戻すときはこの1行を消すだけです）
     syncTicketBox_(s.tickets);   // ★2026-11-05 足した1行（★戻すときはこの1行を消すだけです）
   }
 
-  /* ========================================================================
-     ★2026-10-06 受付の帯（お名前とパスポート番号）
-     ・🔴★受付の紙のQRから開いたときだけ出します（出すかどうかはサーバーが決めます）。
-     ・★受付の人は、ここを見て「どなたに渡すか」を目で確かめます。
-     ======================================================================== */
+  /* ★受付の帯（お名前とパスポート番号）
+     ・🔴★受付の紙のQRから開いたときだけ出します（★出すかどうかはサーバーが決めます）
+     ・★受付の人は、ここを見て「どなたに渡すか」を目で確かめます */
   function renderReceptionBand_(s){
-    const el = $("recsec");
+    const el = $("recpband");
     if (!el) return;
     if (s.reception !== true){ el.innerHTML = ""; return; }
+    /*★2026-10-22 オーナー指示：受付では「今日の一杯は？」を出しません（受付ではコーヒーをお出ししないため）。
+     *  ★受付かどうかは、サーバーが返す s.reception で決めます。★戻すときはこの3行を消すだけです。*/
+    const rs_ = document.querySelector(".recsec");
+    if (rs_) rs_.remove();
+    RECORD_HTML = "";
     const w = s.who || {};
     const nm = String(w.name || "").trim();
     const no = String(w.no || "").trim();
     el.innerHTML =
-      '<div class="recsec">' +
-        '<div class="lbl">会場の受付</div>' +
+      '<div class="recpband">' +
+        /*★★2026-11-08 オーナーさまご指示：**「会場の受付」の文字を消しました。**
+         *  ★消した文＝<div class="lbl">会場の受付</div>
+         *  ★お名前とパスポート番号は、いままでどおり出ます。
+         *  ★戻すときは、この下に '<div class="lbl">会場の受付</div>' + の1行を足すだけです。*/
         '<div class="nm">' + (nm ? esc(nm) + ' さま' : 'お名前が取れませんでした') + '</div>' +
         (no ? '<div class="no">パスポート番号 ' + esc(no) + '</div>' : '') +
       '</div>';
   }
 
-  /* ========================================================================
-     ★お持ちの券（合計＋内わけ）・★見せるだけ。ここでは使いません
-     ・★受付・ブース・ふだんのお店、どの画面でも同じ形で出します（2026-11-19）
-     ・★内わけは【０でない行だけ】出します
-       ⇒ 無料の一杯をもう受け取った方には、その行が1文字も出ません
-     ・★０杯の方には、枠ごと出しません
-     ・🔴★数えているのはサーバー（cup_state の breakdown）だけです。
-       ★画面では数えません（★同じことを2か所で数えない）。
-     ★戻すときは、この関数を 2026-11-16 の形に戻すだけです。
-     ======================================================================== */
+  /* ★持っている券（買った券＋無料の1杯）
+     ・★受付の画面でだけ出します。★見せるだけで、ここでは使いません
+     ・🔴★この枚数には【無料の1杯】も入っています（★だから画面にそう書きます） */
   function renderTicketSection_(s){
     const el = $("tksec");
     if (!el) return;
-    const bd = s.breakdown || null;
-    let total    = bd ? (Number(bd.total)  || 0) : (Number(s.tickets) || 0);
-    let free     = bd ? (Number(bd.free)   || 0) : 0;
-    const bought = bd ? (Number(bd.bought) || 0) : 0;
-    const other  = bd ? (Number(bd.other)  || 0) : 0;
-    /*★この画面で受け取れた方は、台帳に書かれる前でも1杯 多く数えます（★後戻りさせない）。*/
-    if (FREE_GRANTED_HERE && CHECKIN_BAL > total){ free = free + (CHECKIN_BAL - total); total = CHECKIN_BAL; }
-    HELD_TOTAL = total;
-    HELD_BD_READY = true;
-    if (total <= 0){ el.innerHTML = ""; return; }
-
-    /*★★2026-11-20 オーナーさまご指示：【無料のチケットを、購入チケットの下にします】。
-     *  ★理由＝減る順番と同じ並びにするためです。
-     *    有料のチケットが先に減り、無料のチケットは最後に残ります（2026-11-20 のご決定②）。
-     *    ⇒ 上から減っていく順に並んでいると、次にどれが減るかが そのまま読めます。*/
-    const rows = [];
-    if (bought > 0) rows.push("購入チケット "   + bought + "枚");
-    if (free   > 0) rows.push("無料のチケット " + free   + "枚");
-    if (other  > 0) rows.push("その他のチケット " + other  + "枚");
-    /*★★2026-11-20 オーナーさまご指摘：
-     *  「お持ちのチケット 1枚」と「無料のチケット 1枚」は同じ1枚なのに
-     *  2行 並んでいて、2枚あると勘違いされる。
-     *  ⇒ ★中身が1種類だけのときは、その1行だけにします（合計を出しません）。
-     *  ⇒ ★2種類以上のときだけ「お持ちのチケット ○枚」を見出しにして、
-     *     その下に内わけを出します（そこで初めて合計に意味が出ます）。*/
-    const oneKind = (rows.length === 1);
-    HELD_TITLE = oneKind ? rows[0] : ("お持ちのチケット " + total + "枚");
-    /*★★2026-11-19：この内わけを覚えておきます。
-     *  ★券を使う枠（ticketBoxHtml_）が、同じ中身を もう一度 出すためです。
-     *  ★同じ数を2つの枠が別々に出していたのが、「1」が4回 並んだ原因でした。*/
-    HELD_ROWS = oneKind ? [] : rows.slice();
-
+    const n = Number(s.tickets) || 0;
+    if (s.reception !== true || n <= 0){ el.innerHTML = ""; return; }
+    /*★★2026-11-06 オーナーさま決定【案1】＝本当に入っているときだけ、そう書きます。
+     *  🔴★なぜ＝ここには条件が1つも付いておらず、★**含んでいないときも必ず**
+     *    「（無料の1杯を含みます）」と出ていました。
+     *    ★2026-11-06、先行パックの券3枚だけをお持ちで、無料の1杯をまだ受け取って
+     *      おられない方の画面に「チケット 3枚（無料の1杯を含みます）」と出ていました。
+     *    ★無料の1杯を受け取ると券が1枚 足されます（3枚 → 4枚）。だから「含みます」は、
+     *      受け取ったあとにだけ当たります。
+     *  ★出し分けに使う値は、下の renderFreeSection_ が見ているものと【同じ】です
+     *    （s.free.has ／ s.free.grantable）＝新しい決め方を1つも作っていません。
+     *  ★どちらでもないとき（付与期間の外・読めないとき）は、★3行目を出しません。
+     *    ⇒ 期間の外に「受け取れます」と出すと、押せないのに期待させてしまうためです。
+     *  ★戻すときは、下の f_ と sub3_ の2つを消して、sub の行を
+     *    '<div class="sub">ロースターのブースで、一杯と交換できます<br>（無料の1杯を含みます）</div>'
+     *    に戻すだけです。*/
+    const f_ = s.free || {};
+    const sub3_ = (f_.has === true)       ? '<br>（無料の1杯を含みます）'
+                : (f_.grantable === true) ? '<br>このほかに、無料の1杯を受け取れます'
+                :                           '';
     el.innerHTML =
       '<div class="tksec">' +
         '<div class="tkbox">' +
-          '<div class="big">' + HELD_TITLE + '</div>' +
-          (oneKind ? '' : '<div class="tkbreak">' + rows.join("<br>") + '</div>') +
-          '<div class="sub">ロースターのブースで、一杯と交換できます</div>' +
+          '<div class="big">チケット ' + n + '枚</div>' +
+          '<div class="sub">ロースターのブースで、一杯と交換できます' + sub3_ + '</div>' +
         '</div>' +
       '</div>';
   }
 
-  /* ========================================================================
-     ★★ 2026-11-19 ブースのQRを読むボタン
-     ・★受付の画面で、券を1杯以上 お持ちの方にだけ出します
-     ・★押すと、LINEの中でカメラが開きます（liff.scanCodeV2）
-     ・🛑 LINE Developers の［Scan QR］が「オフ」のあいだは、カメラが開きません。
-       ★そのときは、下に「スマートフォンのカメラで読み取ってください」と出します。
-     ・★戻すときは、この関数の中を el.innerHTML = ""; の1行にするだけです。
-     ======================================================================== */
-  function renderCameraSection_(){
-    const el = $("camsec");
-    if (!el) return;
-    if (!IS_RECEPTION || HELD_TOTAL <= 0){ el.innerHTML = ""; return; }
-    el.innerHTML =
-      '<div class="camsec">' +
-        '<div class="camlead">チケットを使うブースで<br>QRを読んでチェックインします</div>' +
-        '<button id="camBtn" class="cambtn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>カメラでQRを読む</button>' +
-        '<div id="cammsg" class="camnote"></div>' +
-      '</div>';
-    const b = $("camBtn");
-    if (b) b.onclick = doScanQr_;
-  }
-
-  /*★★2026-11-19：カメラだけの画面（トーク画面の「次のブースのQRを読む」から来ます）。
-   *  ★お店の番号を持っていないので、チェックインの中身は出しません。
-   *  ★QRを読むと、そのお店のチェックインの画面へ進みます。*/
-  function renderScanOnly_(){
-    const hero = $("hero"); if (hero) hero.classList.add("hidden");
-    $("body").innerHTML =
-      '<div class="brand">JOURNEY PASSPORT</div>' +
-      '<div style="text-align:center;font-size:15px;font-weight:700;line-height:2.0;letter-spacing:.04em;margin-top:14px">' +
-        'チケットを使うブースで<br>QRを読んでチェックインします</div>' +
-      '<button id="camBtn" class="go" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px">' +
-        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>' +
-        '<circle cx="12" cy="13" r="4"/></svg>カメラでQRを読む</button>' +
-      '<div id="cammsg" class="fine" style="text-align:center;margin-top:10px;line-height:1.9"></div>';
-    const b = $("camBtn");
-    if (b) b.onclick = doScanQr_;
-    /*★すぐカメラを開きます。★断られても、上のボタンから押し直せます。*/
-    setTimeout(function(){ try { doScanQr_(); } catch (eAuto) { } }, 300);
-  }
-
-  async function doScanQr_(){
-    const msg = $("cammsg");
-    if (msg) msg.textContent = "";
-    try {
-      if (!JCJ.sdkLoaded() || typeof liff.scanCodeV2 !== "function") throw new Error("no_scan");
-      const r = await JCJ.scanCodeV2();
-      const v = (r && r.value) ? String(r.value).trim() : "";
-      if (!v){ if (msg) msg.textContent = "読み取れませんでした。もう一度 お試しください。"; return; }
-      if (/^https?:\/\//i.test(v)) {
-        try { JCJ.openWindow(v, false); } catch (e) { location.href = v; }
-        return;
-      }
-      if (msg) msg.textContent = "このQRは、ブースのQRではないようです。";
-    } catch (e) {
-      if (msg) msg.textContent = "この端末では、アプリの中でQRを読めませんでした。スマートフォンのカメラで読み取ってください。";
-    }
-  }
-
-  /* ========================================================================
-     ★2026-10-06 無料の1杯（登録付与の券を1枚）
-     ・★押すのは【お客さまご自身】です。★受付の人は触りません。
-     ・🔴★ボタンは「受付の紙のQRから開いた・まだ受け取っていない・付与期間内」の
-       3つがそろったときだけ出ます。★そろっているかを決めるのはサーバー側です。
-     ・★すでに受け取った方には「受け取り済み」と出します（★色だけに頼らず文字で出します）。
-     ======================================================================== */
+  /* ★無料の1杯（登録付与の券を1枚）
+     ・★押すのは【お客さまご自身】です。★受付の人は触りません
+     ・🔴★ボタンが出る条件（受付から開いた・まだ受け取っていない・付与期間内）は サーバーが決めます */
   function renderFreeSection_(s){
     const el = $("freesec");
     if (!el) return;
@@ -921,90 +929,31 @@
      *    また、一度 受け取った方には【会期のあとも ずっと】「受け取り済み」が出続けます。
      *  ★受付のQRにも ev=FS_AICHI_2026 が付いているので、受付でも いままでどおり出ます。
      *  ★戻すときは、下の if (!EV) の1行を消すだけです。*/
-    if (!evp_()){ el.innerHTML = ""; return; }
-    // 🛑★2026-11-16：この画面で受け取れた方には、もう何も出しません（★後戻りさせない）。
-    if (FREE_GRANTED_HERE){ el.innerHTML = ""; return; }
+    if (!EV){ el.innerHTML = ""; return; }
     const f = s.free || {};
-    // ★読めなかったときは、何も出しません（★間違ったことを出すより、出さない方が安全です）。
     if (f.readable !== true){ el.innerHTML = ""; return; }
-
-    /*🛑★2026-11-16：受け取ったあとの「無料の1杯 受け取り済み」の枠を、出すのをやめました。
-     *  ★なぜ＝うすい灰色の枠で、緑のボタンと同じ形・同じ場所に出ていました。
-     *    ⇒ お客さまは「もう使えない」と読まれます。
-     *    ⇒ 会期の実測＝無料の券937枚のうち、ブースで使われたのは188枚（20%）だけでした。
-     *  ★いまお持ちの枚数は「チケット ○枚」の枠と、「使う」枠の（残○枚）に出ます。
-     *    ⇒ 同じことを言う枠を2つ並べません（★片方が灰色だと、必ず誤解されます）。
-     *  ★戻すときは、この下の1行を、もとの freedone の枠を作る文に戻すだけです。*/
-    /*★★2026-11-20 オーナーさまご指示：受付では、一行だけ出します。
-     *  ★なぜ＝もう受け取られた方が受付のQRを読むと、買う所だけが出て、
-     *    「なぜ無料の一杯が出ないのか」がどこにも書かれていませんでした。
-     *    ⇒ 売り込みのように見えます（2026-11-20 オーナーさまが実機でご指摘）。
-     *  ★出すのは【受付】だけです。ブースでは出しません（そこでは使うことが先なので）。
-     *  🛑 2026-11-16 に枠をやめたのは「会期のあともずっと出続ける」ためでしたが、
-     *    いまは会期をイベントの表で見ているので、会期が終われば自動で出なくなります。
-     *    ★枠ではなく、文字1行です（うすい灰色の枠には戻していません）。
-     *  ★戻すときは、下のまとまりを el.innerHTML = ""; return; の1行に戻すだけです。*/
-    /*★★2026-11-22：置き場に在るあいだ（pending）の文。★f.has の手前に置きます。
-     *  ★サーバーは pending のとき has も true で返しますが、ここで先に受けます。
-     *  ★文は オーナーさまが決めてくださったものです。★足しません・縮めません。*/
-    if (f.pending === true){
-      const fcOver = (FC_PEND_TRIES >= FC_PEND_MAX);
-      if (FC_PEND_TIMER){ clearTimeout(FC_PEND_TIMER); FC_PEND_TIMER = null; }
-      if (!fcOver){
-        el.innerHTML =
-          '<div class="freesec">' +
-            '<div class="freebox">' +
-              '<div class="big">無料の1杯 受け取りました</div>' +
-              '<div style="' + FC_PEND_TXT + ';margin-top:8px">いま お支度しています。この画面を開いたまま、少しお待ちください。</div>' +
-            '</div>' +
-          '</div>';
-        FC_PEND_TIMER = setTimeout(function(){
-          FC_PEND_TRIES = FC_PEND_TRIES + 1;
-          loadCupSection_();
-        }, FC_PEND_WAIT);
-      } else {
-        el.innerHTML =
-          '<div class="freesec">' +
-            '<div class="freebox">' +
-              '<div class="big">無料の1杯 受け取りました</div>' +
-              '<div style="' + FC_PEND_TXT + ';margin-top:8px">お支度に時間がかかっています。下を押して、もう一度 確かめてください。</div>' +
-              '<button id="fcRecheck" class="freebtn">もう一度 確かめる</button>' +
-            '</div>' +
-            '<div style="' + FC_PEND_TXT + ';text-align:center;margin-top:10px">それでも出てこないときは、受付のQRをもう一度 読んでください。</div>' +
-          '</div>';
-        const rb = $("fcRecheck");
-        /*★ボタンは【1回 聞き直すだけ】です。★数は戻しません
-         *  ⇒ ★入っていなければ、この2つ目の文のまま残ります（★勝手に聞き続けません）。*/
-        if (rb) rb.onclick = function(){
-          rb.disabled = true;
-          rb.textContent = "確かめています…";
-          loadCupSection_();
-        };
-      }
-      return;
-    }
-
     if (f.has === true){
-      if (FC_PEND_TIMER){ clearTimeout(FC_PEND_TIMER); FC_PEND_TIMER = null; }
-      if (String(EV_PLACE || "").trim() === "受付") {
-        el.innerHTML =
-          '<div style="text-align:center;font-size:15px;line-height:2.0;letter-spacing:.04em;' +
-          'color:#1A1A1A;margin-top:14px">無料の一杯は、受け取り済みです。</div>';
-      } else {
-        el.innerHTML = "";
-      }
+      el.innerHTML =
+        '<div class="freesec">' +
+          '<div class="freedone">' +
+            '<div class="big">無料の1杯 受け取り済み</div>' +
+            '<div class="sub">ロースターのブースでお使いください（おひとり1枚）</div>' +
+          '</div>' +
+        '</div>';
       return;
     }
-
-    // ★まだ受け取っていない。★受付から開いていなければ、枠ごと出しません。
     if (f.grantable !== true){ el.innerHTML = ""; return; }
-
     el.innerHTML =
       '<div class="freesec">' +
         '<div class="freebox">' +
           '<div class="big">無料の1杯</div>' +
           '<div class="sub">ロースターのブースで、お好きな一杯と交換できます</div>' +
           '<button id="freeBtn" class="freebtn">1杯ぶんの券を受け取る</button>' +
+          /*★2026-11-30 待っている間に出す文。★押すボタンのすぐ下（チェックイン・券を使うと同じ置き場所）*/
+          '<div id="jcjWaitFree" class="jcjWait" aria-live="polite">' +
+            '<div class="jcjSpin"></div>' +
+            '<div id="jcjWaitFreeText" class="jcjWaitText"></div>' +
+          '</div>' +
         '</div>' +
         '<div class="freenote">※ このボタンは、お客さまご自身が押します</div>' +
       '</div>';
@@ -1012,58 +961,70 @@
     if (b) b.onclick = doFreeGrant_;
   }
 
+  /*★★2026-11-30【券の待ちの文】
+   *  ★このボタンは【お客さまご自身が押す】ものです（画面にもそう書いてあります）。
+   *  ★待っている間の文は、券を使うときと同じものを出します。
+   *  🛑★失敗したときの文は【1文字も変えていません】。
+   *    ★なぜ＝ご決定の2つ（残っていない／受け取れませんでした）は、
+   *      このボタンの失敗の形（もう受け取り済み／サーバーが返す文）に当てはまりません。
+   *      ★当てはまらない所に、こちらで文を作りません。本部へ報告しています。*/
+  function freeStop_(){
+    jcjWaitStop(); freeBusy = false;
+    var b = document.getElementById("freeBtn");
+    if (b){ b.disabled = false; b.textContent = "1杯ぶんの券を受け取る"; }
+  }
   async function doFreeGrant_(){
     if (freeBusy) return;
     freeBusy = true;
     const b = $("freeBtn");
     if (b){ b.disabled = true; b.textContent = "受け取っています…"; }
+    jcjWaitStart("jcjWaitFree", "一杯を受け取る手続きをしています",
+                 "手続きをしています。あと10秒ほどお待ちください。この画面を閉じないでください。");
     let r = null;
     try {
       r = await api("fs_free_grant", {});
     } catch (e) {
-      freeBusy = false;
-      if (b){ b.disabled = false; b.textContent = "1杯ぶんの券を受け取る"; }
+      /*★2026-11-30 通信が切れたときは、自動で1回だけやり直します。
+       *  ★二重に受け取ることはありません＝受ける側（ticket.js grantFsFreeTicket_）が
+       *    順番待ちの列の中で台帳を見て、同じ方の無料券が既に在れば reason:"already" を返します。*/
+      if(!JCJ_RETRIED_FREE){ JCJ_RETRIED_FREE = true; return freeRetryOnce_(); }
+      freeStop_();
       showMsgInline("通信に失敗しました。電波の良い場所でもう一度お試しください。", false);
       return;
     }
-    freeBusy = false;
+    /* ★ここから下は try の外です（★画面を作る所で落ちても、もう一度 送りません） */
     if (!r || r.ok !== true){
-      /*★★2026-11-22：置き場に在る（pending）は【失敗ではありません】。
-       *  🛑 「いま券をお渡しできませんでした。」を出しません。
-       *  🛑 ボタンを押せる状態で残しません ⇒ ★先に1つ目の文へ変えます（ボタンごと消えます）。
-       *    ★なぜ＝聞き直す cup_state は実測5.6〜7.0秒です。そのあいだボタンを戻すと、
-       *      ★お客さまがもう一度 押せてしまいます。
-       *  ★そのあと聞き直して、入っていれば ふだんの画面に書き直されます。*/
-      if (r && r.reason === "pending"){
-        FC_PEND_TRIES = 0;
-        renderFreeSection_({ free: { has: true, pending: true, grantable: false, readable: true } });
-        loadCupSection_();
-        return;
-      }
-      if (b){ b.disabled = false; b.textContent = "1杯ぶんの券を受け取る"; }
-      showMsgInline((r && r.message) ? r.message : "いま券をお渡しできませんでした。", false);
-      // ★「もう受け取り済み」と言われたときは、画面を最新にし直します。
+      freeStop_();
+      /*★★2026-11-30 オーナーさまご決定の文に置き替えました。
+       *  ★サーバーが文を返してきたときは、いままでどおり その文を出します（変えていません）。
+       *  ★返してこないときだけ、この文を出します。
+       *  ★理由＝このボタンを押すのは受付に並んでいただいている場面で、すぐ横にスタッフがいます。
+       *    お客さまご自身で直せることは何もないので、次の一手を1つに絞りました。*/
+      showMsgInline((r && r.message) ? r.message : "いま受け取れませんでした。スタッフにお声がけください。", false);
       if (r && r.reason === "already") loadCupSection_();
       return;
     }
-    /*★★2026-11-16：受け取れたと返ってきた時点で、先に画面を進めます。
-     *  🔴★なぜ＝これまでは、この下の loadCupSection_()（cup_state・実測5.6〜7.0秒）の
-     *    返事が来るまで、ボタンが「受け取っています…」のままでした。
-     *    ★受付でもブースでも、お客さまと係の方が、その間ずっと画面を見て待っていました。
-     *  ★やること＝①受け取るボタンの枠を消す ②お持ちの枚数を1枚ふやして出す
-     *    ③ブースなら「使う」枠も出す。
-     *  ★このあと loadCupSection_() の返事で、同じ所が正しい数字に書き直されます
-     *    ＝画面の数字を自分で作りっぱなしにはしません。
-     *  ★戻すときは、下の4行を消すだけです（loadCupSection_() は残します）。*/
-    FREE_GRANTED_HERE = true;
-    CHECKIN_BAL = CHECKIN_BAL + 1;
-    renderFreeSection_({ free: { has: true, grantable: false, readable: true } });
-    syncTicketBox_(CHECKIN_BAL);
-    renderTicketSection_({ tickets: CHECKIN_BAL, free: { has: true } });
-    renderCameraSection_();
-
-    // ★そのあと、サーバーの答えで もう一度 書き直します（★画面の数字を自分で作らない）。
+    jcjWaitStop(); freeBusy = false;
+    // ★入ったあと、★もう一度 読み直してから出します（★画面の数字を自分で作らない）
     loadCupSection_();
+  }
+  /*★自動のやり直し。★1回だけ。★待っている間の文はそのまま続けます。
+   *  ★★1回目が通っていた（お返事だけ届かなかった）ときは "already" が返ります。
+   *    ⇒ その方は【もう受け取れています】。★失敗の文を出しません（嘘になります）。
+   *    ⇒ 読み直して「無料の1杯 受け取り済み」を出すだけにします。*/
+  async function freeRetryOnce_(){
+    let r2 = null;
+    try { r2 = await api("fs_free_grant", {}); }
+    catch (e2) {
+      freeStop_();
+      showMsgInline("通信に失敗しました。電波の良い場所でもう一度お試しください。", false);
+      return;
+    }
+    if (r2 && r2.ok === true){ jcjWaitStop(); freeBusy = false; loadCupSection_(); return; }
+    if (r2 && r2.reason === "already"){ jcjWaitStop(); freeBusy = false; loadCupSection_(); return; }
+    freeStop_();
+    /*★2026-11-30 上と同じ、オーナーさまご決定の文です（★やり直したあとの分）。*/
+    showMsgInline((r2 && r2.message) ? r2.message : "いま受け取れませんでした。スタッフにお声がけください。", false);
   }
 
   function renderCupSection_(s){
@@ -1072,19 +1033,18 @@
     const cup = s.cup || {};
     const bought = Number(cup.bought) || 0;
     const remain = Number(cup.remaining) || 0;
-
-    // ★買っていない方＝何も出さない。
-    if (bought <= 0){ el.innerHTML = ""; return; }
-
+    if (bought <= 0){ el.innerHTML = ""; return; }   // ★買っていない方＝何も出さない
     if (remain > 0){
       const canDo = (s.canHandover === true);
       el.innerHTML =
         '<div class="cupsec">' +
-          // ★2026-10-08：小さい見出し「カップ」はやめました（下と二重になるため）。
           '<div class="cupbox">' +
             '<div class="big">カップ ' + remain + 'つ</div>' +
-            '<div class="sub">' + (canDo ? '受付でお受け取りください'
-                                         : '会場の<b>受付</b>でお受け取りください') + '</div>' +
+            /*★★2026-10-11 オーナー決定：「会場の受付でお受け取りください」を残します。
+             *  ★それまでは、受付の紙のQRから開いたときだけ「受付でお受け取りください」と
+             *    出し分けていました（★2つが同時に並ぶのではありません）。
+             *  ⇒ ★オーナーのご判断で【1つ】にしました。★文字はこのままです。*/
+            '<div class="sub">会場の<b>受付</b>でお受け取りください</div>' +
             (canDo ? '<button id="cupBtn" class="cupbtn">カップをお渡ししました</button>' : '') +
           '</div>' +
           /*🛑★2026-11-05 オーナーさまご指示：受付の紙のQRから開いていないときの1行を、出しません。
@@ -1102,16 +1062,11 @@
       if (b) b.onclick = doCupHandover_;
       return;
     }
-
-    // ★渡し終わったあと。★色だけでなく「お渡し済み」の文字と時刻を必ず出します。
     el.innerHTML =
       '<div class="cupsec">' +
         '<div class="cupdone">' +
           '<div class="big">カップ お渡し済み</div>' +
           (cup.lastHandedTime ? '<div class="when">' + esc(cup.lastHandedTime) + '</div>' : '') +
-          // ★2026-10-07 直し：前は「おひとり1つです」と書いていました。
-          //   🔴★買った数だけお渡しします（★先行パックを3つ買えばカップは3つ）。
-          //   ★実際に5つ お持ちの方がいて、文と食い違っていました。
           '<div class="sub">お買い上げのぶんは、すべてお渡しずみです</div>' +
         '</div>' +
       '</div>';
@@ -1136,15 +1091,36 @@
     const el = $("buysec_ev");
     if (!el) return;
     el.innerHTML = "";
-    if (!evp_()) return;                                  // ① イベントの場所ではない
+    if (!EV) return;                                      // ① FIELDSTYLEのQRから開いていない
     if (s.cupReadable !== true) return;                   // ★買ったかどうかが読めていない
-    if ((Number(s.tickets) || 0) > 0) return;             // ② 券をお持ちの方
-    const cup = s.cup || {};
-    if ((Number(cup.bought) || 0) > 0) return;            // ③ カップを買われた方
+    /*★★2026-11-07 オーナーさま決定：**券をお持ちの方にも、買う所を出します。**
+     *  🔴★これは 2026-10-22 のご指示「残りが在る方には出さない（売り込みに見えないように）」を、
+     *    ★オーナーさまご自身が取り消されたものです。★間違いではありません。ご決定です。
+     *
+     *  ★ここに在った return の行を2つ消しました。
+     *     ② 券をお持ちの方      … if ((Number(s.tickets) || 0) > 0) return;
+     *     ③ カップを買われた方  … if ((Number(cup.bought) || 0) > 0) return;
+     *    ★③でしか使っていなかった const cup = s.cup || {}; の1行も、一緒に消しました。
+     *
+     *  ★残した条件は2つです（★どちらも消していません）。
+     *     ① ev= が付いている … FIELDSTYLEのQRから開いたときだけ。ふだんのお店には出しません
+     *     ★買ったかどうかが読めていない … 分からないときは出さない（安全な側）
+     *
+     *  ★これで、受付のQR・POPのQR・ロースターさまのQR のどれから開いても、
+     *    ★買う所が出ます（どれにも ev= が付いているためです）。
+     *  ★戻すときは、消した3行を、この説明文の在る所へ戻すだけです。*/
     el.innerHTML =
+      /*★★2026-11-07 オーナーさま決定（案B＋案1）：お客さまに出す文です。
+       *  ★見出しを「ロースターの一杯を飲むには／試飲チケットが要ります」から変えました。
+       *    🔴★なぜ＝券をお持ちの方にも出すようになったので、前の文が当たらないためです
+       *      （★受付の画面では、この枠のすぐ下に「チケット ◯枚」と出ます）。
+       *  ★小さい字の1行も、オーナーさまのご決定で足しました（カップも同じ画面で買えます）。
+       *  ★下の renderTicketUsed の買う枠と、同じ文に揃えてあります。
+       *  ★文の置き場所（class）は、すでに在る fine を使っています＝新しい決まりを作っていません。*/
       '<div class="buysec">' +
-        '<div class="buytitle">ロースターの一杯を飲むには<br>試飲チケットが要ります</div>' +
-        '<a class="buybtn" href="' + buyUrl_() + '">3杯ぶん 1,500円 を買う</a>' +
+        '<div class="buytitle">試飲チケットを買い足せます</div>' +
+        '<a class="buybtn" href="https://liff.line.me/2010671952-7skS1QBT">3杯ぶん 1,500円 を買う</a>' +
+        '<div class="fine" style="font-weight:700">オリジナルカップ（1つ 600円）も、同じ画面で買えます</div>' +
       '</div>';
   }
 
@@ -1166,244 +1142,52 @@
     if (!r || r.ok !== true){
       if (b){ b.disabled = false; b.textContent = "カップをお渡ししました"; }
       showMsgInline((r && r.message) ? r.message : "いまお渡しできませんでした。", false);
-      // ★断られた理由が「もう渡してある」なら、画面を最新にし直します。
       if (r && r.reason === "already") loadCupSection_();
       return;
     }
-    // ★書けたあと、★もう一度 読み直してから出します（★画面の数字を自分で作らない）。
+    // ★書けたあと、★もう一度 読み直してから出します（★画面の数字を自分で作らない）
     loadCupSection_();
-  }
-
-  /*★2026-11-05：券を使う枠の見た目。★ここ1か所だけに書きます。
-   *  ★理由＝チェックインの直後と、無料の1杯を受け取った直後の2回 使うためです。
-   *    2か所に書くと、片方だけ直したときに食い違います。
-   *  ★中身は、もともとこの画面に在ったものをそのまま移しました。*/
-  function ticketBoxHtml_(bal){
-    /*★★2026-11-19 オーナーさまご指示：枠を1つにまとめました。
-     *  🛑 前は【試飲チケットの枠】と【お持ちのチケットの枠】が、同じ1枚を別々に出していて、
-     *    画面に「1」が4回 並んでいました（オーナーさま 2026-11-19 23:36 ご指摘）。
-     *  ★いまは、持っている枚数・内わけ・交換の案内・使うボタンを、この1つの枠に入れます。
-     *  ★チケットが1枚のときは、−＋の選び口を出しません（選びようがないため）。
-     *  ★「ロースターのブースで、一杯と交換できます」は、押す所のすぐ上に置きます。*/
-    const ttl = (HELD_BD_READY && HELD_TITLE) ? HELD_TITLE : ("お持ちのチケット " + bal + "枚");
-    const hd = '<div class="tkhead">' + ttl + '</div>' +
-      (HELD_ROWS.length ? '<div class="tkbreak">' + HELD_ROWS.join("<br>") + '</div>' : '');
-    const stepper = (bal >= 2)
-      ? ('<div class="stepper">' +
-           '<button id="minus">−</button>' +
-           '<div class="cnt"><div class="n"><span id="cnt">1</span>枚</div></div>' +
-           '<button id="plus">＋</button>' +
-         '</div>')
-      : '';
-    return '<div class="tsec">' +
-        hd +
-        '<div class="tkuse">ロースターのブースで、一杯と交換できます</div>' +
-        stepper +
-        '<button id="use" class="use">チケットを使う</button>' +
-        '<div id="tmsg"></div>' +
-      '</div>';
-  }
-
-  /*🔴★2026-11-05 オーナーさまご判断：券を使う枠を、いまの枚数に合わせ直します。
-   *  ★なぜ要るか＝ロースターのブースで【無料の1杯を受け取った直後】、
-   *    券を使う枠が出ませんでした。
-   *    券を使う枠は、チェックインしたときの返事（そのときは0枚）から作られるためです。
-   *    ⇒ お客さまは、もう一度 ブースのQRを読まないと券を使えませんでした。
-   *  ★やること＝枠が無ければ作り、在れば枚数を書き直して、押したときの仕掛けを付け直すだけです。
-   *  🛑★チェックインそのものはやり直しません（同じ日に2回 記録すると、距離の扱いが変わります）。
-   *  ★この店が試飲チケット対応でなければ、何もしません。
-   *  ★戻すときは、loadCupSection_ の中の syncTicketBox_(s.tickets); の1行を消すだけです。*/
-  function syncTicketBox_(n){
-    if (!TICKET_ENABLED) return;
-    let bal = Number(n) || 0;
-    // ★2026-11-16：受け取れたあとは、この画面が知っている枚数を下回らせません（上と同じ理由）。
-    if (FREE_GRANTED_HERE && CHECKIN_BAL > bal) bal = CHECKIN_BAL;
-    const box = document.querySelector(".tsec");
-    if (bal <= 0){
-      /*🛑★2026-11-16：1回目の返事で「お持ちです」と出ていたときは、ここで枠を消しません。
-       *  ★なぜ＝消してしまうと、券をお持ちなのに使う所が無くなります。
-       *    ★会期では、これで749枚ぶんのコーヒーが記録に残りませんでした。
-       *  ★あとの返事が0枚でも、足りなければサーバーが断ります（画面で先回りして消さない）。
-       *  ★戻すときは、下の1行を if (box) box.remove(); に戻すだけです。*/
-      if (box && CHECKIN_BAL <= 0) box.remove();
-      return;
-    }
-    if (!box){
-      const anchor = $("recsec");
-      if (!anchor) return;                            // ★置き場所が無ければ、何もしません
-      anchor.insertAdjacentHTML("beforebegin", ticketBoxHtml_(bal));
-    } else {
-      box.outerHTML = ticketBoxHtml_(bal);            // ★枚数を書き直します
-    }
-    /*★★2026-11-19：あとから券の枠が出たときも、記録のまとまりを引っ込めます。*/
-    try { const rb = document.getElementById("ciRecordBlk"); if (rb) rb.style.display = "none"; } catch (eRb) { }
-    /*★★2026-11-19：持っている枚数は、この枠の中に出しました。
-     *  ★だから、もう一方の【お持ちのチケット】の枠は消します（同じ数を2か所に出さない）。*/
-    try { const tk = document.getElementById("tksec"); if (tk) tk.innerHTML = ""; } catch (eTk) { }
-    wireTicket(bal);                                   // ★押したときの仕掛けを付け直します
-  }
-
-  function wireTicket(bal){
-    count = 1;
-    // ★★2026-09-26 追加：この「◯枚を使う」1回分の合言葉を入れておく場所。
-    //   ★券を使う画面（ticket_use.html）には前から在りましたが、★この画面には在りませんでした。
-    //   ★合言葉が無いと、当日の「預かる」受け方で断られます（＝スタッフを呼ぶしかなくなります）。
-    let useOpIdCk = "";
-    let opCount = 0;
-    /*★★2026-11-19 オーナーさまご指示：ボタンの文は「チケットを使う」。
-     *  ★1枚のときは −＋ の選び口が無いので、その3つが無くても落ちないようにします。*/
-    const render = ()=>{
-      const c = $("cnt"), m = $("minus"), p = $("plus");
-      if (c) c.textContent = count;
-      if (m) m.disabled = busy || count<=1;
-      if (p) p.disabled = busy || count>=Math.min(bal,10);
-      $("use").textContent = busy ? "処理中…" : "チケットを使う";
-    };
-    if ($("minus")) $("minus").onclick = ()=>{ if(busy) return; if(count>1){count--; render();} };
-    if ($("plus"))  $("plus").onclick  = ()=>{ if(busy) return; if(count<Math.min(bal,10)){count++; render();} };
-    $("use").onclick = async ()=>{
-      if(busy) return; busy = true; render();
-      /*★★2026-10-10 直し。★ここは【押すたびに作り直して】いました。
-       *  🔴★通信が切れて押し直すと別の値になり、★2枚 減りました。
-       *    ★説明文には「同じ押下の送り直しでは同じ値を使う」と書いてありましたが、嘘でした。
-       *  ★作り直すのは「別の使用になったとき」だけです。
-       *    ・通信が切れて押し直したとき → ★同じ値を送ります（＝2枚 減りません）
-       *    ・枚数を変えたとき           → 別の使用なので作り直します
-       *    ・はっきり断られたとき       → その使用は成立していないので作り直します
-       *  ★本番の checkin/index.html 288-293行と同じ形にしました（★新しいやり方は作っていません）。*/
-      if(!useOpIdCk || opCount !== count){
-        useOpIdCk = "use_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
-        opCount = count;
-      }
-      try{
-        // ★★2026-09-26：opId（合言葉）・seenBalance（いま出している残り）・shopName（店名）を足しました。
-        //   ★いままでの受け方（その場で減らす）では、この3つは使われません＝何も変わりません。
-        // ★2026-10-08：会場のQRから使ったときは、どの催事かを一緒に送ります。
-        //   ★これが無いと「ロースターのお店で使った」として記録され、消費区分が「イベント外」になります。
-        const d = await api("use_do", { spotId: st.shopId, count: count,
-          opId: useOpIdCk, seenBalance: bal, shopName: (st && st.shopName) || "",
-          ev: EV || "" });
-        busy = false;
-        if(!d || !d.ok){
-          render();
-          // ★2026-10-08：「会場でしか使えない券」のときは、そう書きます（前は「足りません」と出ていました）。
-          const msg = (d && d.error === "event_only") ? "このチケットは、イベント会場のブースでのみお使いいただけます。"
-            : (d && d.error === "insufficient") ? "残り枚数が足りません。"
-            : (d && d.error === "not_enabled") ? "この店は試飲チケット対応ではありません。"
-            : "チケットの使用に失敗しました。";
-          // ★2026-10-10：はっきり断られた＝その使用は成立していないので、合言葉を捨てます。
-          //   ★本番の checkin/index.html 314行と同じです。
-          if(d && d.error) useOpIdCk = "";
-          $("tmsg").className = "msg ng"; $("tmsg").textContent = msg; return;
-        }
-        renderTicketUsed(d);
-      }catch(e){
-        /*★★通信が切れたとき＝★成立したかどうか分かりません。
-         *  ⇒ ★合言葉は捨てません。押し直しで同じ値を送り、2枚 減らないようにします。*/
-        busy=false; render(); $("tmsg").className="msg ng"; $("tmsg").textContent="通信に失敗しました。もう一度お試しください。"; }
-    };
-    render();
-  }
-
-  // ③ チケット使用後
-  /*★★2026-10-11 追加：記録ボタンの配線。★中身は元のまま（1文字も変えていません）。
-   *  ★呼ぶ所＝①チェックイン完了のとき ②券を使ったあと（renderTicketUsed）の2か所。
-   *  ★HTMLを置き直したら、必ずここを呼ぶこと（★押しても開かない形になります）。*/
-  function wireRecordBtn_(){
-    const rec = document.getElementById("recordBtn");
-    if (rec) rec.onclick = function(ev){
-      const url = rec.getAttribute("href");
-      if (!url) { ev.preventDefault(); return; }
-      if (JCJ.isInClient()) { ev.preventDefault(); JCJ.openWindow(url, false); }
-    };
   }
 
   function renderTicketUsed(d){
     const card = document.querySelector(".card");
     const oldB = card.querySelector(".done, #donecard"); if(oldB) oldB.remove();
-    card.insertAdjacentHTML("afterbegin", '<div class="done ticket"><div class="ic">🎫</div><div class="t">試飲チケット '+(Number(d.consumedCount)||0)+'枚を使いました</div></div>');
+    card.insertAdjacentHTML("afterbegin", '<div class="done" style="background:#2B5D4F"><div class="ic">🎫</div><div class="t">試飲チケット '+(Number(d.consumedCount)||0)+'枚を使いました</div></div>');
     $("body").innerHTML =
       '<div style="height:8px"></div>' +
       '<div style="text-align:center;font-size:16px;font-weight:800">' + esc(d.shopName || st.shopName) + '</div>' +
       '<div class="total" style="margin-top:6px">残り ' + (Number(d.balanceAfter)||0) + '枚</div>' +
-      '<div class="fine" style="margin-top:12px;line-height:1.7">お店の人に画面を見せてください</div>' +
+      /*★★2026-11-07 オーナーさま決定：**残りが何枚でも、買う所を出します。**
+       *  🔴★ここには 2026-10-22 のご指示が書いてありました
+       *    ＝「チケットが【0枚になったときだけ】案内する。残りが在る方には出さない
+       *      （売り込みに見えないようにするため）」。
+       *    ★そのご指示は、2026-11-07 にオーナーさまご自身が取り消されました。
+       *    ★間違いではありません。ご決定です。
+       *  ★オーナーさまのお言葉（2026-11-07）
+       *    ＝「ブースのQRで試飲チケットを使ったところで、購入ボタンもつけられるのか」。
+       *  ★外した条件 … (Number(d.balanceAfter)||0) === 0
+       *  ★同じ日に、チェックインの画面の買う枠（renderEventBuySection_）からも
+       *    「券をお持ちの方」「カップを買われた方」の2つを外しました。★考え方を揃えてあります。
+       *  ★戻すときは、下の2行を
+       *      ((Number(d.balanceAfter)||0) === 0 ? '<div class="buysec">…</div>' : '') +
+       *    の形（＝残り0枚のときだけ出す形）に戻すだけです。*/
+      '<div class="fine" style="margin-top:12px;line-height:1.7">お店の人に画面を見せてください<br>（二重使用は自動で防止）</div>' +
+      /*★★2026-11-07 オーナーさま決定：**買う枠を、ここ（お店の人に見せてくださいの下）へ移しました。**
+       *  ★オーナーさまのお言葉＝「移して。ただし、買うものが画面をスクロールしないと
+       *    わからない位置にならないように」。
+       *  🔴★なぜ移すか＝この画面のいちばんの役目は、ロースターさまに「券を使った」ことを
+       *    見せることです。カウンターは混みます。ロースターさまが見たいのは
+       *    【オレンジ色の帯】と【お店の名前】です。その間に買うボタンが挟まると、目が迷います。
+       *  ★文は1文字も変えていません。★並べ替えただけです。
+       *  ★戻すときは、この買う枠の3行を、すぐ上の「お店の人に画面を見せてください」の
+       *    【上】へ戻すだけです。*/
+      '<div class="buysec"><div class="buytitle">試飲チケットを買い足せます</div>' +
+      '<a class="buybtn" href="https://liff.line.me/2010671952-7skS1QBT">3杯ぶん 1,500円 を買う</a>' +
+      '<div class="fine" style="font-weight:700">オリジナルカップ（1つ 600円）も、同じ画面で買えます</div></div>' +
       /*★★2026-10-11：記録ボタンを、ここに戻します。
-       *  ★順番＝【お店の人に見せる → 記録する】（★本部指示 2026-10-11）。
-       *  ★受付のときは RECORD_HTML が空なので、何も出ません（★2026-10-07 オーナー指示を守ります）。*/
+       *  ★順番＝【お店の人に見せる → 記録する】（★本部指示 2026-10-11）。*/
       RECORD_HTML;
     wireRecordBtn_();   // ★置き直したので、押したときの仕掛けを もう一度 付けます
-    CHECKIN_BAL = Number(d.balanceAfter) || 0;   // ★2026-11-16：使ったあとの残りに合わせます
-    sendReceiptToTalk(d);  // ★使用直後に「控えカード（レシート）」をトークへ1枚置く（入口B=ticket_use.html と同じ・配信枠を使わない無料の送信）
-  }
-
-  // ★控えカード（トークに"残る"レシート）——ticket_use.html と同じ見た目・データは use_do 返り値のみ
-  function shortWhen(at){
-    const m = String(at||"").match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
-    if(m) return Number(m[2]) + "/" + Number(m[3]) + " " + m[4] + ":" + m[5];
-    const dt = new Date();
-    const p2 = n => (n<10?"0":"")+n;
-    return (dt.getMonth()+1) + "/" + dt.getDate() + " " + p2(dt.getHours()) + ":" + p2(dt.getMinutes());
-  }
-  function buildReceiptFlex(d){
-    const shop = d.shopName || (st && st.shopName) || "このお店";
-    const num = String(Number(d.consumedCount)||0);
-    const rest = String(Number(d.balanceAfter)||0);
-    const when = shortWhen(d.at);
-    const row = (label, value, strong) => ({
-      type:"box", layout:"horizontal", margin:"sm",
-      contents:[
-        { type:"text", text:label, size:"sm", color:"#8c6e50", flex:0 },
-        { type:"text", text:value, size:"sm", color:"#332822", align:"end", weight: strong ? "bold" : "regular" }
-      ]
-    });
-    return {
-      type:"flex",
-      altText:"🎫 試飲チケットを使いました（" + shop + " / " + num + "枚）",
-      contents:{
-        type:"bubble", size:"kilo",
-        header:{ type:"box", layout:"vertical", backgroundColor:"#34595A", paddingAll:"14px",
-          contents:[ { type:"text", text:"🎫 試飲チケットを使いました", color:"#ffffff", weight:"bold", size:"md", wrap:true } ] },
-        body:{ type:"box", layout:"vertical", paddingAll:"16px",
-          contents:[
-            { type:"text", text:shop, weight:"bold", size:"lg", color:"#34595A", wrap:true },
-            row("使った枚数", num + " 枚", true),
-            row("残り", rest + " 枚", false),
-            row("使用日時", when, false),
-            { type:"separator", margin:"lg", color:"#EFE7D6" },
-            { type:"text", margin:"md", size:"xxs", color:"#8c6e50", wrap:true,
-              text:"お店の方へ：この控えは記録用です。ご注文の確認はお客様の画面でお願いします。" }
-          ] },
-        /*★★2026-11-19 オーナーさまご指示：トーク画面からも進めるようにします。
-         *  🛑 これまで、トーク画面に残るのは この控えだけで、次へ進む所がありませんでした。
-         *    ★アプリの画面を閉じてしまうと、もう一度ブースのQRを読むしか手がありませんでした。
-         *  ★このボタンは、アプリの中でカメラを開きます（お店の番号は要りません）。
-         *  ★戻すときは、この footer を丸ごと消すだけです。*/
-        footer:{ type:"box", layout:"vertical", paddingAll:"12px",
-          contents:[
-            { type:"button", style:"primary", color:"#2B5D4F", height:"sm",
-              action:{ type:"uri", label:"次のブースのQRを読む",
-                       uri:"https://liff.line.me/" + LIFF_ID + "?scan=1" } }
-          ] }
-      }
-    };
-  }
-  // 控えカードをトークへ"置く"。送れない環境（トーク外・許可未設定）でも黙って諦める＝画面表示は主役。
-  async function sendReceiptToTalk(d){
-    try{
-      if(!(JCJ.isApiAvailable("sendMessages"))) return;
-      await JCJ.sendMessages([ buildReceiptFlex(d) ]);
-    }catch(e){}
-  }
-
-  /*★★ 2026-11-19 のご決定①：登録のボタンの字。
-   *  ★無料の一杯があるイベント … 「登録して 無料の一杯を受け取る」
-   *  ★無いイベント     … 「登録して コーヒーの旅を始める」
-   *  ★ふだんのお店       … 「はじめる」（いままでどおり）*/
-  function regBtnLabel_(){
-    if (!evp_()) return "はじめる";
-    return (st && st.eventFreeCup === true)
-      ? "登録して 無料の一杯を受け取る"
-      : "登録して コーヒーの旅を始める";
   }
 
   function renderNeedRegister(){
@@ -1411,42 +1195,11 @@
     $("body").innerHTML =
       '<div class="brand">JOURNEY PASSPORT</div>' +
       '<div class="shop">' + esc(st.shopName) + '</div>' +
-      '<div style="text-align:center;margin:12px 0 4px;font-size:15px;font-weight:700;color:var(--ink)">まず登録して、コーヒー旅を始めましょう</div>' +
-      /*★★2026-11-20 オーナーさまご指示（B案）：
-       *  🛑 ここは「このお店」と書いてありましたが、イベントの受付は
-       *    ロースターさまのお店ではありません（2026-11-20 オーナーさまご指摘）。
-       *  ★イベントのときは、表の「お客さまに出す名前」を入れて出します。
-       *    ⇒ 次のイベントでは、自動でその名前になります。
-       *  ★ふだんのお店のときは、いままでどおり「このお店」のままです。*/
-      '<div class="fine" style="text-align:center;margin:0 0 4px;line-height:1.8;color:var(--muted);font-size:12px">' +
-        (String((st && st.eventName) || "").trim()
-          ? ('登録すると、' + esc(String(st.eventName).trim()) + ' に来たことが記録されます。')
-          : '登録すると、このお店に自動でチェックインされます。') +
-      '</div>' +
-      '<button id="reg" class="go">' + regBtnLabel_() + '</button>';
+      '<div class="fine" style="text-align:left;margin:12px 0;line-height:1.8;color:#555;font-size:13px">はじめての方は、先に登録が必要です。<br>登録するとこのお店に自動でチェックインされます。</div>' +
+      '<button id="reg" class="go">登録して続ける</button>';
     $("reg").onclick = ()=>{
-      /*★★ 2026-11-19：ここで行き止まっていました。
-       *  🛑 これまでは公式アカウントの画面を開くだけでした。
-       *    ★すでに友だちの方は、「追加」が起きないので
-       *      登録のご案内が1通も届かず、トーク画面で終わっていました
-       *      （2026-11-19 オーナーさまの実機で発見）。
-       *  ★直し＝【「◯◯ に来ました」を入れた状態で】トークを開きます。
-       *    ★お客さまは送るボタンを押すだけで、登録のご案内が返ってきます。
-       *  ★戻すときは、下の oa を "https://line.me/R/ti/p/@" + LINE_OA_ID に戻すだけです。*/
-      /*★★ 2026-11-19：ここからは【登録の画面】へ直接 お連れします。
-       *  ★登録の画面は、登録・お住まい・会場のチェックイン・無料の一杯まで
-       *    画面の中で終えます。トーク画面を一度も通りません。
-       *  🛑 これまではトーク画面へ落としていました。
-       *    ★オーナーさまが仰った「登録までのストレス」は、それでした。
-       *  ★登録の画面の番号が無い環境では、いままでどおりトークへ落ちます。*/
-      const regUrl = String((st && st.registerUrl) || "").trim();
-      if (regUrl) { location.href = regUrl; return; }
-
-      const nm = String((st && st.shopName) || "").trim();
-      const oa = nm
-        ? ("https://line.me/R/oaMessage/@" + LINE_OA_ID + "/?" + encodeURIComponent(nm + " に来ました"))
-        : ("https://line.me/R/ti/p/@" + LINE_OA_ID);
-      location.href = oa;
+      if (JCJ.isInClient()) JCJ.openWindow(OA_URL, false);
+      else location.href = OA_URL;
     };
   }
 
@@ -1457,60 +1210,29 @@
     const profile = await JCJ.profile();
     USER_ID = profile.userId || "";
     SPOT = params.get("spot") || params.get("spotId") || "";
-    WANT_SCAN = (String(params.get("scan") || "") === "1");
     if(!USER_ID){ showStatusText("ユーザー情報を取得できませんでした。"); return; }
-    /*★★2026-11-19 オーナーさまご指示：トーク画面からの入り口。
-     *  ★?scan=1 で開いたときは、お店の番号が無くてもカメラだけの画面を出します。
-     *  ★ブースのQRを読むと、そのお店のチェックインの画面へ進みます（いままでと同じ道）。
-     *  ★戻すときは、下の if (WANT_SCAN) のまとまりを消すだけです。*/
-    if(!SPOT && WANT_SCAN){ renderScanOnly_(); return; }
     if(!SPOT){ showStatusText("店番号がURLにありません。プレートのリンクをご確認ください。"); return; }
 
     showLoading("お店を確認しています…");
     st = await api("checkin_state", { spot: SPOT });
-    EV_PLACE = String((st && st.eventPlace) || "").trim();
-    ONE_TAP = oneTapReady_();
     if(!st || !st.ok){
       if (st && st.error === "shop_not_found"){ showStatusText("お店が見つかりませんでした。プレートのリンクをご確認ください。"); return; }
       showStatusText("読み込みに失敗しました：" + (st && st.error || "unknown")); return;
     }
-    // ★★橋渡し（審査会2026-09-13・設計骨子②）＝ここが今回の作り直しの中心。
-    //   プレート（NFC/QR）から開いたこの画面では `liff.sendMessages` が403で使えず、
-    //   このままチェックインしても【トークには何も残りません】。オーナー評価＝
-    //   「トーク画面にカードが出るのはありがたい。今はリッチメニューからしか確認できない」。
+    // ★★橋渡し（審査会2026-09-13・設計骨子②）＝チェックイン作り直しの中心。
+    //   プレート（NFC/QR）から開いたこの画面では liff.sendMessages が403で使えず、
+    //   このままチェックインしても【トークには何も残りません】。
     //   ⇒ お客さま自身に一文を送ってもらい、その【返信】としてカードを出す（★無料・pushを1通も使わない）。
-    //   ★これで63枚のプレートを1枚も刷り直さずに済む（2026-09-13 オーナーの実機で合格）。
+    //   ★これで既存のプレートを1枚も刷り直さずに済む。
     //   ★戻すときは BRIDGE_TO_MESSAGE を false にするだけ（このページ1か所）。
-    /*🔴★★2026-09-26 追加：**イベントのQRから開いたときは、橋渡しをしません。**
-     *  ★なぜ＝下の橋渡しは `location.href` で別の画面へ飛んで `return` します。
-     *    ⇒ ★**この下の renderPrompt() に来ません。**
-     *    ⇒ ★だから doCheckin() も呼ばれず、**イベントID（ev）が1度も送られませんでした**
-     *      （★2026-09-26 実機で発覚。★オーナーが3回 押して3回とも「店舗」と記録されました）。
-     *    ⇒ ★**同じ理由で、受付のカップのお渡しも出ませんでした**（`renderDone` の中から呼ばれるため）。
-     *  ★`!EV` を足すと、**ev が付いたQRのときだけ** 橋渡しを飛ばして、いままでの画面で進みます。
-     *  ★**ふつうのお店（ev が無いQR）は、1文字も変わりません**（★橋渡しもトークのカードもそのまま）。
-     *  🔴★**失うもの＝会場ではトークにカードが残りません**（★画面の中で完了して終わり）。
-     *    ★オーナー承知のうえでのご決定です（2026-09-26）。★あとから こちらから送る形も足せます。 */
-    /*★★2026-11-03：旅のほうのチェックインプレート（trip）のときは、トーク画面へ移る【前】に、
-     *  ★いまいる場所を1回だけサーバーへ送って、短い時間（5分）覚えてもらいます。
-     *  ★理由＝トーク画面へ移ると いまいる場所が1つも送られず、出先でも
-     *    「お住まい→お店の座標」で数えてしまいます（長野のプレートを山形で読むと約330km）。
-     *  ★そのあとは いままで通りトーク画面へ移ります
-     *    ⇒ ★カードはお客さまの一文への【返信】で出ます＝LINEの通数を1通も使いません
-     *      （2026-11-03 オーナーさまのご判断「通数を使う方をやめる」）。
-     *  ★印（trip）が無いプレートは、ここを通りません＝ふだんのお店は1文字も変わりません。
-     *  ★場所が取れなくても、断られても、そのまま先へ進みます（いままでどおりの距離になります）。 */
-    if (TRIP) {
-      try {
-        showLoading("いまいる場所を確認しています…");
-        const tgeo = await getPosition_();
-        if (tgeo && tgeo.ok) {
-          await api("trip_here", { spot: SPOT, lat: tgeo.lat, lng: tgeo.lng, acc: tgeo.acc });
-        }
-      } catch (eTripHere) { /* ★取れなくても、ここで止めません */ }
-    }
-
-    if (BRIDGE_TO_MESSAGE && !evp_() && JCJ.isInClient()) {
+    // ★★2026-09-29 追加：`!EV` を足します。
+    //   ★なぜ＝下の橋渡しは location.href で別の画面へ飛んで return します。
+    //     ⇒ ★この下の renderPrompt() に来ません ⇒ doCheckin() も呼ばれません
+    //     ⇒ ★イベントID（ev）が1度も送られません。
+    //   ★`!EV` を足すと、★**ev が付いたQRのときだけ** 橋渡しを飛ばし、いままでの画面で進みます。
+    //   ★**ふつうのお店（ev が無いQR）は1文字も変わりません**（橋渡しもトークのカードもそのまま）。
+    //   🔴★失うもの＝会場ではトークにカードが残りません（画面の中で完了して終わり）。
+    if (BRIDGE_TO_MESSAGE && !EV && JCJ.isInClient()) {
       const nm = String((st && st.shopName) || "").trim();
       if (nm) {
         showLoading("チェックインの画面をひらいています…");

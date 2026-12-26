@@ -184,6 +184,10 @@
     <a class="sublink" id="mapBtn" target="_blank" rel="noopener">行き方を見る（Googleマップ）</a>
   </div>
 </div>
+<!-- ☕ ★2026-12-25 足しました＝日記の「いいね」を出す決まり（6つの画面で同じものを使います）。
+     ★この画面は LINEへ聞きに行きません（利用者IDは localStorage の jcj_uid から取っています）
+       ⇒ 新しく外へ出る所は1つも増えません。読むのは このファイル1つだけです。 -->
+<script src="jcj_like.js"></script>
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
   // ★2026-09-29 追加：まだ参加していないお店の地図の置き場所。★写真と同じ形＝<この下>/<ショップID>/map.svg
@@ -425,7 +429,13 @@
       $("fsBox").classList.remove("hidden");
     };
     try{
-      const res = await fetch(GAS_URL+"?action=shop_diary&shop="+encodeURIComponent(SHOP_ID)+"&limit=20&_="+Date.now());
+      /* ☕ ★2026-12-25 &uid= を足しました＝「この方が すでに押したか」を出すためです。
+       *  🛑 返事には利用者IDは1文字も入りません（誰が書いたかは出さない決まりのままです）。
+       *  ★UID はこの画面に すでに在ります（198行目・localStorage の jcj_uid）
+       *    ⇒ LINEへ聞きに行く回数は1回も増えません。
+       *  ★空のときは、&uid= を1文字も付けません（件数だけ出て、押せません）。 */
+      const res = await fetch(GAS_URL+"?action=shop_diary&shop="+encodeURIComponent(SHOP_ID)+"&limit=20"
+            +(UID ? "&uid="+encodeURIComponent(UID) : "")+"&_="+Date.now());
       const d = await res.json();
       if (!d || !d.ok || !d.entries || !d.entries.length){ inviteFirst(); return; }   // ★まだ一杯が無いお店
       // ☕ ★2026-10-29 案2：このお店で飲まれた豆。
@@ -448,6 +458,14 @@
         $("bnBody").innerHTML = grp("生産国", _bt.country) + grp("精製方法", _bt.process);
         $("bnBox").classList.remove("hidden");
       }
+      /* ☕ ★★2026-12-25 足しました＝いいね。
+       *  ★受け口のお返事（likeOn / likes / mine）を、いちど渡します。
+       *  ★見ている方の利用者IDも渡します（これが無いと押せません）。
+       *  ★読みに行く先は1本も増やしていません（action=shop_diary のお返事の中に在ります）。
+       *  ★Apps Script がまだ古くて likeOn が返ってこないときは、1文字も出ません。 */
+      try {                                                              // ★足した行
+        if (window.JCJLike) { JCJLike.setState(d); JCJLike.setUser(UID); } // ★足した行
+      } catch (eLk1) {}                                                  // ★足した行
       $("sdList").innerHTML = d.entries.map(function(x){
         var tags = "";
         if (x.drink)   tags += '<span class="sdTag">'+esc(x.drink)+'</span>';
@@ -458,9 +476,18 @@
                               'onerror="this.remove()">' : '';
         // ★お名前は、ご本人が決めた方だけ出る（決めていなければ x.name は空）
         var who = x.name ? '<span class="sdName">'+esc(x.name)+'</span>' : '';
+        /* ☕ ★2026-12-25 足しました＝この一杯の いいね。
+         *  ★まだ誰も押していない日記には、押せる印だけを出します（htmlAlways）。
+         *    ★なぜ＝お店のページは「押していただく」のが目当ての画面だからです。
+         *    ★ほかの画面（みんなの一杯・コーヒー日記）は、0件のときは1文字も出しません。 */
+        var like = window.JCJLike ? JCJLike.htmlAlways(x) : "";          // ★足した行
         return '<div class="sdRow"><div class="sdTop"><span class="sdDate">'+esc(x.date||"")+'</span>'+
-               who+'<span class="sdTags">'+tags+'</span></div>'+memo+photo+'</div>';
+               who+'<span class="sdTags">'+tags+'</span></div>'+memo+photo+like+'</div>';
+        //                                                        ↑★足した分
       }).join("");
+      /* ☕ ★2026-12-25 足しました＝置いたあとに、押したときの動きを付けます。
+       *  ★この1行が無いと、印は出ますが押しても何も起きません。 */
+      try { if (window.JCJLike) JCJLike.bind("sdList"); } catch (eLk2) {}  // ★足した行
       if (d.total > d.entries.length){
         $("sdMore").textContent = "ほかに "+(d.total - d.entries.length)+"件 あります";
         $("sdMore").classList.remove("hidden");

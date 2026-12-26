@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!-- ☕ ★★2026-12-25 この中身は【本番の現物】を土台にしています。
+     ★なぜ＝ここに在った中身が本番より古く、いいね／ポイントを足す相手の仕組みが
+       1か所も在りませんでした（オーナーさまご決定「本番を土台にする」2026-12-25）。
+     ★入れ替える前の中身は JCJ事業部/_もどす用_webの4枚_20261225/ に控えてあります。
+     🛑 受け口（GAS_URL）と LINE公式アカウントは【テスト環境のもの】に替えてあります。
+        ★説明の行（<!-- --> や // で始まる行）には本番の文字が残っていますが、
+          動く所からは1か所も読まれません（機械で数えました）。 -->
+<!-- REL guide.html prod v+1 | 2026-10-15 | コーヒー日記の部屋 | 本番live（その日に取り直した実物）を土台に、ボタンの文字「旅の記録を見る」→「コーヒー日記を見る」の1語だけ変更（オーナー指示）。★飛び先のLINE番号は1文字も変えていません -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -9,18 +17,25 @@
   📖 JOURNEY PASSPORT「楽しみ方」（リッチメニュー「楽しみ方」ボタンの飛び先）
   ・2026-09-04 オーナー指示：ボタン名・ページ見出しとも「楽しみ方」に統一（旧＝ボタン「使い方」／見出し「遊び方・使い方」）。
   ・本部v39 起票。骨組みはオーナー確定（6ステップ）。
-  ・CSS/レイアウトは mile.html を流用。★2026-11-17 色は決まりの緑 #2B5D4F 1色にそろえました＝本番5ページと統一。
+  ・CSS/レイアウトは mile.html を流用、色はトンマナv1（深緑 #2B5D4F・テラコッタ #2B5D4F）＝本番5ページと統一。
   ・LIFF SDK 不要（表示だけの静的ページ・パラメータ不要）。
-  ・外部リンクは「5.マイルを“豆割”に使う」の2本だけ。主役＝マイルの説明（塗り）、副＝豆割ページ（深緑の枠線・環境で値が違う）。
-    ※オーナー指示2026-09-04で主役と副を入れ替え（マイルの話＝重要なのでボタン／豆割は前面に出さない）。
-    ★本番アップ時は「豆割を見る」のURLを本番値 2010671952-b5dbPe8l へ差し替える（該当箇所のコメント参照）。
-    ★3ボタン化でリッチメニューの「マイル特典」ボタンが消えるため、豆割への導線はこのページが担う。
+  ・★2026-09-29 オーナー決定：「マイルを“豆割”に使う」の項目を まるごと削除しました。
+      ⇒ 中に在った［マイルのくわしい話を見る］（mile.html）と［豆割を見る］（豆割LIFF）の
+        2つのボタンも、一緒に無くなっています。
+      ⇒ 🔴このページは、リッチメニューの「マイル特典」ボタンが無くなった代わりに
+        豆割への案内を担っていました。★削除後は、このページから豆割へ行く道はありません。
+      ⇒ 🔴このページから mile.html へ行く道も、ありません。
+  ・★2026-09-29 オーナー決定：「友だちを誘う」の説明文を1文 差し替えました。
+      前「紹介リンクを送って友だちが登録すると、お互いにマイルが入ります。」
+      後「紹介リンクを送って、気になったお店を友だちに教えられます。」
+      ⇒ 理由＝紹介で入るマイル（紹介した人50・登録した本人30）をやめたため。
+  ・項目の番号は 1〜6 です（削除にあわせて、最後の「パスポートで振り返る」を 7 → 6 に直しました）。
 -->
 <style>
   /* JCJトンマナv1（2026-08-31 全社トークン）＝本番5ページ（パスポート/旅の記録/ロゴ帳/行きたいリスト/距離）と同一 */
   :root{
     --green:#2B5D4F;      /* 深緑＝見出し・番号・帯 */
-    --green2:#2F7A57;     /* 終わったこと */
+    --green2:#2B5D4F;     /* 終わったこと */
     --terra:#2B5D4F;      /* これから起こす（リンク・ボタン） */
     --paper:#EFECE6;      /* ベージュ＝中のブロックだけ */
     --bg:#FFFFFF;
@@ -58,15 +73,46 @@
   .where b{color:var(--green); font-weight:800}
 
   /* 注意書き（3.一杯を記録する の中） */
+  /* ☕ ★【2026-12-07 みんなの一杯の実物を少し出す】
+       ★出す文字は、地図の画面（discover.html）に すでに出ているものと同じです
+         ＝見出し「みんなの一杯」と、その下の1行。新しい文は作っていません。
+       ★日記が0件のとき・読めなかったときは、この枠ごと出しません。
+       ★押せるようにはしていません（この画面にはお店のページへの行き先がないため）。 */
+  .mig{display:none; margin:14px 0 0}
+  .mig.on{display:block}
+  .mig-h{margin:0 2px 2px; font-size:15px; font-weight:800; color:var(--green)}
+  .mig-s{margin:0 2px 10px; font-size:12.5px; color:var(--ink-sub); line-height:1.7}
+  .mig-i{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 13px; margin-bottom:10px}
+  .mig-d{font-size:11px; font-weight:700; color:var(--ink-sub)}
+  .mig-n{font-size:14.5px; font-weight:800; color:var(--green); line-height:1.35; margin-top:2px}
+  .mig-t{margin-top:5px}
+  .mig-t span{display:inline-block; font-size:11px; font-weight:700; color:var(--ink-sub);
+              background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin:0 5px 4px 0}
+  .mig-m{font-size:13px; color:var(--ink); line-height:1.7; margin-top:5px}
+  .mig-p{width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-top:8px; display:block}
+  /* ☕ ★【2026-12-18 日記の使い方を教える（マルさんの依頼 項目39）】
+       ★形＝15px／行の高さ2.0／字の間0.04em／黒(#1A1A1A)。★ピンクは1色も使っていません。
+       ★色は緑1色（--green #2B5D4F）だけです。
+       ★CONFIG diary_howto_on を off にすると、この枠ごと画面から消えます（下のJS）。
+       ★はじめから出しておきます＝説明なので、お返事を待たずに読めます。
+         ★お返事に diaryHowto:false が入って返ってきたときだけ、消します。 */
+  .dhw{margin:16px 0 0}
+  .dhw-i{margin:0 2px; padding-top:8px}
+  .dhw-i + .dhw-i{border-top:1px solid var(--line); margin-top:8px}
+  .dhw-k{display:block; font-size:13px; font-weight:800; color:var(--green); letter-spacing:.04em; line-height:1.9}
+  .dhw-v{margin:0; font-size:15px; line-height:2.0; letter-spacing:.04em; color:var(--ink)}
   .note{background:var(--paper); border-radius:12px; padding:13px 14px; margin:14px 0 0}
   .note p{margin:0; font-size:12.5px; color:var(--ink); line-height:1.85}
   .note p + p{margin-top:11px}
 
-  /* 主役＝塗りの決まりの緑 #2B5D4F。★1画面に1つだけ（log_drink の #done .refBtn と同じ作り）
-     ★2026-11-17 「テラコッタ」と書かれていましたが、いまの決まりにピンクはありません */
+  /* 主役＝塗りのテラコッタ。★1画面に1つだけ（log_drink の #done .refBtn と同じ作り） */
   .btn-main{display:block; text-align:center; text-decoration:none; margin:16px 0 0;
     background:var(--terra); color:#fff; border-radius:12px; padding:14px;
     font-size:15px; font-weight:800; box-shadow:0 4px 10px rgba(192,74,85,.25)}
+  /* 準主役＝テラコッタの枠線（2026-09-19 オーナー指示。塗り＝ロゴ帳、枠＝旅の記録の2段構え） */
+  .btn-terra{display:block; text-align:center; text-decoration:none; margin:10px 0 0;
+    background:#fff; color:var(--terra); border:1.5px solid var(--terra);
+    border-radius:12px; padding:13px; font-size:14.5px; font-weight:800}
   /* 副＝深緑の枠線ボタン（passport.html の .nav .second と同じ作り・新しい見た目は作らない） */
   .btn-sub{display:block; text-align:center; text-decoration:none; margin:10px 0 0;
     background:#fff; color:var(--green); border:1.5px solid var(--green);
@@ -91,19 +137,53 @@
       <div class="sec-h"><span class="sec-no">1</span><h2>お店を探す</h2></div>
       <p class="catch2">まずは、行ってみたい一軒を見つける。</p>
       <p class="sec-lead">地図を開くと、全国のロースターが並びます。気になったお店は保存しておけば、いつでも見返せます。</p>
-      <p class="where">画面下のメニュー <b>ロースターを探す</b> から。</p>
+      <a class="btn-sub" href="https://liff.line.me/2010671952-guui9dT5">ロースターを探す</a>
     </section>
 
     <section>
       <div class="sec-h"><span class="sec-no">2</span><h2>お店に行って、チェックイン</h2></div>
-      <p class="catch2">着いたら、QRをひとつ読み込む。</p>
-      <p class="sec-lead">お店にあるJCJカードのQRコード（イベントでは会場のQRコード）を読み込むだけ。その一軒が、あなたのパスポートに旅の記録として残ります。歩いた道のりぶんのマイルも一緒に。</p>
+      <p class="catch2">着いたら、スマホをかざすか、QRをひとつ読み込む。</p>
+      <p class="sec-lead">お店にあるJCJカードに<b>スマホをタッチする</b>か、<b>QRコードを読み込む</b>だけ（イベントでは会場のQRコード）。その一軒が、あなたのパスポートに旅の記録として残ります。歩いた道のりぶんの距離も一緒に。</p>
+      <p class="where">カードが見つからないときは、こちらから。</p>
+      <a class="btn-sub" href="https://liff.line.me/2010671952-lyfGQ3qZ">その場でチェックイン</a>
     </section>
 
     <section>
       <div class="sec-h"><span class="sec-no">3</span><h2>一杯を記録する</h2><span class="new">新機能</span></div>
       <p class="catch2">その一杯を、忘れないうちに。</p>
-      <p class="sec-lead">写真を1枚、豆の生産国、ひとことメモ。チェックインのあと、そのまま残せます。あとからパスポートの「旅の記録」を開けば、あの日の一杯に会いにいけます。</p>
+      <p class="sec-lead">写真を1枚、豆の生産国、ひとことメモ。チェックインのあと、そのまま残せます。あとからパスポートの「コーヒー日記」を開けば、あの日の一杯に会いにいけます。</p>
+      <!-- ☕ ★【2026-12-18 日記の使い方を教える（マルさんの依頼 項目39・梅津さま決定 2026-12-17）】
+           ★4つを、短く1行ずつ並べています。他の所（1〜6の節・みんなの一杯・お断りの3行）は
+             1文字も動かしていません。
+           ★実例は、この下に すでに出ている「みんなの一杯」をそのまま使います
+             ＝実例のために読みに行く回数を1回も増やしていません。
+           ★ポイントのことは1文字も書いていません。 -->
+      <div class="dhw" id="dhwBox">
+        <div class="dhw-i">
+          <b class="dhw-k">コーヒー日記とは</b>
+          <p class="dhw-v">行ったお店で飲んだ一杯を、1杯ずつ残しておく記録です。</p>
+        </div>
+        <div class="dhw-i">
+          <b class="dhw-k">書き方</b>
+          <p class="dhw-v">チェックインのあと、そのまま書けます。写真1枚とひとことで十分です。あとから書き足せます。</p>
+        </div>
+        <div class="dhw-i">
+          <b class="dhw-k">書くと、どうなるか</b>
+          <p class="dhw-v">次にこのお店を探す方の参考になります。あなたの旅の記録も残ります。</p>
+        </div>
+        <div class="dhw-i">
+          <b class="dhw-k">公開するか、自分だけにするか</b>
+          <p class="dhw-v">はじめは公開です。書く画面で「自分だけの記録にする」も選べます。公開した一杯は、LINEの外からも見られます。</p>
+        </div>
+      </div>
+      <a class="btn-terra" href="https://liff.line.me/2010671952-GxiVPeeW">コーヒー日記を見る</a>
+      <!-- ☕ ★【2026-12-07】みんなの一杯の実物を3件だけ出します。
+           ★0件のとき・読めなかったときは、この枠ごと出しません（文字も出しません）。 -->
+      <div class="mig" id="migBox">
+        <div class="mig-h">みんなの一杯</div>
+        <div class="mig-s">ほかの方が残したコーヒー日記です。新しい順に出ています。</div>
+        <div id="migList"></div>
+      </div>
       <div class="note">
         <!-- 🔒 ★2026-10-18 選べるようになったので「掲載される場合があります」をやめ、言い切る形に直した。
              ★写真のことわりは、切り替えるたびには出しません（オーナー指示）。ここだけに置きます。 -->
@@ -114,40 +194,257 @@
     </section>
 
     <section>
-      <div class="sec-h"><span class="sec-no">4</span><h2>友だちを誘う</h2></div>
-      <p class="catch2">一人より、二人の旅。</p>
-      <p class="sec-lead">紹介リンクを送って友だちが登録すると、お互いにマイルが入ります。</p>
+      <div class="sec-h"><span class="sec-no">4</span><h2>ロゴを集める</h2></div>
+      <p class="catch2">空いている丸が、次の行き先になる。</p>
+      <p class="sec-lead">御朱印帳のように、チェックインしたお店のロゴがひとつずつ入っていきます。まだ空いている丸は、これから出会うお店です。</p>
+      <a class="btn-main" href="https://liff.line.me/2010671952-GGyoZVJl">ロゴ帳をひらく</a>
     </section>
 
     <section>
-      <div class="sec-h"><span class="sec-no">5</span><h2>マイルを“豆割”に使う</h2></div>
-      <p class="catch2">貯まったマイルは、豆に変わる。</p>
-      <p class="sec-lead">旅で貯まったマイルは「豆割」に交換できます。お店の値引きではなく、旅したあなたへのごほうびです。</p>
-      <!-- ★主役＝マイルの説明（オーナー指示 2026-09-04「マイルの詳しい話は、重要だからボタンがいい」）。
-           塗りの決まりの緑＝このページで1つだけ。飛び先は本番の絶対URL
-           （本番リッチメニュー「マイルについて」と同じ着地先・実クリックで着地確認済み）。 -->
-      <a class="btn-main" href="https://japancoffeejourney.com/mile.html">マイルのくわしい話を見る</a>
-
-      <!-- ★副＝豆割ページ（オーナー指示「豆割は前面出さないから、枠のボタンがいいかな」）。深緑の枠線。
-           ここは環境で値が違う。差し替えはこの1行だけ。
-             テスト（今の値）: https://liff.line.me/2008851980-70LKkgEw   ＝ mame.html（テストGAS 1368行等で実績）
-             本番            : https://liff.line.me/2010671952-b5dbPe8l   ＝ 本番リッチメニュー5番「マイル特典」と同じ飛び先
-           ★テスト値にしている理由：テスト環境のページから本番LIFFを開くと、本番のマイル残高の画面に入ってしまうため。
-           ★mame.html は必須パラメータなし（debug以外を読んでいないことを実コードで確認）。
-           ※liff.line.me はLINEの中でのみ開く。パソコンのブラウザで反応しないのは正常。着地確認は実機で行う。 -->
-      <a class="btn-sub" href="https://liff.line.me/2008851980-70LKkgEw">豆割を見る</a>
+      <div class="sec-h"><span class="sec-no">5</span><h2>友だちを誘う</h2></div>
+      <p class="catch2">一人より、二人の旅。</p>
+      <p class="sec-lead">紹介リンクを送って、気になったお店を友だちに教えられます。</p>
+      <p class="where">紹介リンクは、お店のページから送れます。</p>
+      <a class="btn-sub" href="https://liff.line.me/2010671952-guui9dT5">お店を選んで紹介する</a>
     </section>
 
     <section>
       <div class="sec-h"><span class="sec-no">6</span><h2>パスポートで振り返る</h2></div>
       <p class="catch2">あなたの旅は、1冊になる。</p>
       <p class="sec-lead">あなたのパスポート番号、歩いた道のり、集まったロゴ、記録した一杯。パスポートを開けば、全部そこにあります。</p>
-      <p class="where">画面下のメニュー <b>パスポート</b> から。</p>
+      <a class="btn-sub" href="https://liff.line.me/2010671952-7hVO8cUQ">パスポートを開く</a>
     </section>
 
-    <p class="menu-hint"><b>パスポート</b>・<b>ロースターを探す</b>は、<br>画面下のメニューからいつでも開けます。</p>
     <p class="foot">JAPAN COFFEE JOURNEY</p>
   </div>
+
+<!-- ☕ ★2026-12-25 足しました＝日記の「いいね」を出す決まり（6つの画面で同じものを使います）。
+     ★この画面では【件数だけ】出します（押せません）。
+     ★LINEへ聞きに行く所は1つも足していません＝LINEをお持ちでない方の読み込みは
+       いままでと1秒も変わりません。 -->
+<script src="/jcj_like.js"></script>
+<script>
+/* ☕ ★【2026-12-07 みんなの一杯の実物を少し出す】
+ *  ★受け口は shop_recent_diaries（★2026-12-07 に recent_diary から替えました）。
+ *  ★替えた理由＝古い受け口には、止める手（CONFIG recent_diary_on）が1つも在りません。
+ *    ★イベントの日に off にしたとき、この画面だけ止まらない形になるためです。
+ *  ★お店の番号を1つも付けずに呼ぶので、byShop は空で返り、recent だけを使います。
+ *  ★出すのは 公開・消していない日記だけ＝GAS側が決めています。この画面では決めていません。
+ *  ★お名前は、ご本人がパスポートで決めた分だけ返ってきます。ユーザーIDは送っていません。
+ *  ★0件のとき・読めなかったときは、枠ごと出しません。この画面の他の所は普通に出ます。
+ *  ★読み込みの文は出しません（新しい文を作らないため）。返ってきたら、そこで出します。
+ *  ★失敗したら、自動で1回だけやり直します（地図の画面・ご登録の画面と同じ考え方）。 */
+(function(){
+  var GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
+  var MIG_N = 3;                 // ★出す件数
+  var retried = false, answered = false;
+  /* ☕ ★2026-12-07 CONFIG recent_diary_on ＝ 出す／出さない の切り替えです。
+   *  ★off だとお返事に on:false が入って返ります。そのときは枠も文字も出さず、
+   *    そのあと RD_OFF_SEC 秒のあいだ、この端末からは もう聞きに行きません。
+   *  ★おぼえる名前は discover.html と同じ「jcj_rd_off_until」です。 */
+  var RD_OFF_KEY = "jcj_rd_off_until";
+  var RD_OFF_SEC = 300;
+  function offRemember(){
+    try{ sessionStorage.setItem(RD_OFF_KEY, String(Date.now() + RD_OFF_SEC*1000)); }catch(eO){ }
+  }
+  function offRecently(){
+    try{ return Number(sessionStorage.getItem(RD_OFF_KEY)||0) > Date.now(); }catch(eO){ return false; }
+  }
+  /* ☕ ★【2026-12-18 日記の使い方を教える】出す／止める
+   *  ★CONFIG diary_howto_on が off のとき、受け口のお返事に diaryHowto:false が入って返ります。
+   *    そのときだけ、上の説明の枠を画面から消します。
+   *  🛑★読みに行く回数は1回も増えていません。
+   *    ＝この画面は前から shop_recent_diaries を【1回】呼んでいて、そのお返事を見るだけです。
+   *      新しい fetch は1本も足していません（機械で数えました＝この画面の fetch は1本のまま）。
+   *  ★お返事が返らないとき・この受け口がまだ無いときは、説明は出たままです
+   *    （説明は読みもので、スプレッドシートを1行も読まないためです）。 */
+  var DHW_OFF_KEY = "jcj_dhw_off_until";
+  function howtoHide(){
+    var b = document.getElementById("dhwBox");
+    if(b) b.style.display = "none";
+  }
+  function howtoApply(j){
+    if(!j) return;
+    if(j.diaryHowto === false){
+      howtoHide();
+      /* ★止めてあることを RD_OFF_SEC 秒だけ おぼえます。
+       *  🛑★なぜ要るか＝CONFIG recent_diary_on も off のとき、この画面は
+       *    offRecently() で【聞きに行かずに帰ります】（2026-12-07 の作りです）。
+       *    おぼえていないと、2回目に開いたときに お返事が来ないので説明が出てしまいます。 */
+      try{ sessionStorage.setItem(DHW_OFF_KEY, String(Date.now() + RD_OFF_SEC*1000)); }catch(eD){ }
+    } else {
+      /* ★on に戻したときは、おぼえを捨てます＝次に開いたら すぐ出ます。 */
+      try{ sessionStorage.removeItem(DHW_OFF_KEY); }catch(eD){ }
+    }
+  }
+  /* ★聞きに行く前に、前の回に「止めてある」と分かっていたら消しておきます。 */
+  function howtoApplyRemembered(){
+    try{
+      if(Number(sessionStorage.getItem(DHW_OFF_KEY)||0) > Date.now()) howtoHide();
+    }catch(eD){ }
+  }
+  function esc(t){ return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function thumb(u){
+    if(!u) return u;
+    var m = u.match(/lh3\.googleusercontent\.com\/d\/([^=?/]+)/) || u.match(/[?&]id=([^&]+)/) || u.match(/\/d\/([^/?]+)/);
+    if(m && m[1]) return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
+    return u;
+  }
+  function paint(es){
+    var box = document.getElementById("migBox"), list = document.getElementById("migList");
+    if(!box || !list) return;
+    var h = es.slice(0, MIG_N).map(function(x){
+      var tg = "";
+      if(x.drink)   tg += "<span>"+esc(x.drink)+"</span>";
+      if(x.country) tg += "<span>"+esc(x.country)+"</span>";
+      if(x.process) tg += "<span>"+esc(x.process)+"</span>";
+      var sh = String(x.shopId||"").trim() ? String(x.shopName||"").trim() : "おうちの一杯";
+      return '<div class="mig-i">'
+        + '<div class="mig-d">'+esc(x.date||"")+(x.name?("　"+esc(x.name)):"")+'</div>'
+        + '<div class="mig-n">'+esc(sh)+'</div>'
+        + (tg ? '<div class="mig-t">'+tg+'</div>' : '')
+        + (x.memo  ? '<div class="mig-m">'+esc(x.memo)+'</div>' : '')
+        + (x.photo ? '<img class="mig-p" loading="lazy" alt="" src="'+esc(thumb(x.photo))+'" onerror="this.remove()">' : '')
+        /* ☕ ★2026-12-25 足しました＝この一杯の いいねの件数。
+         *  ★0件のときは1文字も出しません（オーナーさまご決定）。
+         *  ★押せません（この画面は利用者IDを持っていません）。
+         *  ★押したときの動きを付ける行（bind）は、わざと足していません。 */
+        + (window.JCJLike ? JCJLike.html(x) : "")                        // ★足した行
+        + '</div>';
+    }).join("");
+    if(!h) return;               // ★出す中身が無いときは 枠ごと出しません
+    list.innerHTML = h;
+    box.classList.add("on");
+  }
+  function go(){
+    /* ☕ ★2026-12-07 止めてあると分かっているあいだは、読みに行きません。 */
+    if(offRecently()) return;
+    /* ★お店の番号は1つも付けません＝byShop は空で返り、recent だけが返ります。
+     *  ★1件ごとの中身は、いままでの recent_diary と同じ並びです。
+     *  ★この画面に出すのは、さらに先頭 MIG_N 件（3件）だけです。 */
+    fetch(GAS_URL+"?action=shop_recent_diaries&limit="+MIG_N+"&_="+Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok){
+        if(!retried){ retried = true; return go(); }   // ★自動で1回だけ やり直します
+        return;                                        // ★2回目も だめ＝何も出しません
+      }
+      /* ☕ ★2026-12-07 止めてある（CONFIG recent_diary_on ＝ off）ときです。
+       *  ★受け口が on:false を返します。枠も文字も出しません（「止まっています」のような
+       *    文字も出しません）。やり直しもしません（失敗ではありません）。 */
+      howtoApply(j);                                    // ★2026-12-18 説明を出す／止める
+      if(j.on === false){ answered = true; offRemember(); return; }
+      answered = true;
+      /* ★新しい受け口が返す名前は recent です。★entries でも受け取れるようにしておきます
+       *  （受け口が先に上がらないとき・古い形で返ってきたときも そのまま出すため）。 */
+      var es = j.recent || j.entries || [];
+      if(!es.length) return;                           // ★0件は失敗ではありません。何も出しません
+      /* ☕ ★2026-12-25 足しました＝いいねの件数。
+       *  ★利用者IDは渡しません ⇒ 件数だけ出て、押せません。
+       *  ★読みに行く先は1本も増やしていません（shop_recent_diaries のお返事の中に在ります）。 */
+      try { if (window.JCJLike) JCJLike.setState(j); } catch (eLk1) {}    // ★足した行
+      paint(es);
+    })
+    .catch(function(){
+      if(!answered && !retried){ retried = true; return go(); }
+      /* ★読めなくても、この画面の他の所は普通に出ます */
+    });
+  }
+  howtoApplyRemembered();                            // ★2026-12-18 前の回に止めてあると分かっていたら、先に消します
+  if(window.addEventListener) window.addEventListener("load", go); else go();
+})();
+</script>
+
+<script>
+/* 📈 ★【2026-12-18 「楽しみ方」を開いた回数を数える】
+ *  ★この枠は、ぜんぶ足したものです。上の枠（みんなの一杯）は1文字も触っていません。
+ *
+ *  ■ すること
+ *    この画面を開いたときに、記録を1回だけ送ります。
+ *    送り先＝本番Apps Script の受け口 action=log_guide_view（guide_view.gs）。
+ *    残るもの＝app_usage_log に1行（型の名前は view_guide）。
+ *
+ *  ■ 画面は1ミリも待ちません
+ *    ★送るのは、この画面の中身が ぜんぶ出てから（load のあと）です。
+ *    ★お返事は、止めてあるかどうかを見るためだけに使います。
+ *    ★失敗しても、やり直しません。この画面の他の所は普通に出ます。
+ *    ★「送れませんでした」のような文は1つも出しません（エラー表示は0か所です）。
+ *
+ *  ■ 🛑 読みに行く回数（この画面の fetch）
+ *    1本 ⇒ 2本になります。★増えるのは この画面だけです。
+ *    ★上の枠（shop_recent_diaries）は1本のまま。ほかの画面は1本も増えていません。
+ *    ★止めてある（CONFIG guide_view_log_on が off）と分かったあとは、
+ *      300秒のあいだ この端末からは送らないので、また1本に戻ります。
+ *
+ *  ■ 人数（重複なし）の数え方
+ *    この端末の中だけに持つ番号（localStorage の jcj_gv_id）を1つ作って、いっしょに送ります。
+ *    ★こちらで作ったでたらめな番号です。お名前にも、LINEの番号にも つながりません。
+ *    ★ユーザーIDは送っていません（この画面は LIFF SDK を読んでいないので、取れません）。
+ *    ★番号を作れない端末（localStorage が使えない設定）からは、空で送ります
+ *      ⇒ 回数には入り、人数には入りません。
+ *
+ *  ■ 🛑 2回 数えないための決まり
+ *    この画面は、いちばん上で住所に t= を足して開き直します（取り置き対策・7行目）。
+ *    ★そこで、住所に t= が入っていないあいだは【送りません】。
+ *      ⇒ 開き直す前の1回では送らないので、1回 開けば記録は1行だけです。
+ */
+(function(){
+  var GV_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
+  var GV_ID_KEY  = "jcj_gv_id";          /* 端末ごとの番号を覚えておく名前 */
+  var GV_OFF_KEY = "jcj_gv_off_until";   /* 止めてあると分かった時刻を覚えておく名前 */
+  var GV_OFF_SEC = 300;                  /* 止めてあると分かったら、このあいだ送りません（秒） */
+
+  /* ★この端末の番号を返します。無ければ1つ作って覚えます。
+   *  ★作れないとき（localStorage が使えない設定）は空の文字を返します。 */
+  function gvKey(){
+    try{
+      var k = localStorage.getItem(GV_ID_KEY);
+      if(k && /^g[0-9a-z]{12}$/.test(k)) return k;
+      var s = "g";
+      for(var i=0;i<12;i++){ s += "0123456789abcdefghijklmnopqrstuvwxyz".charAt(Math.floor(Math.random()*36)); }
+      localStorage.setItem(GV_ID_KEY, s);
+      return s;
+    }catch(eK){ return ""; }
+  }
+
+  /* 🛑★おぼえる先は localStorage です（上の枠の「みんなの一杯」は sessionStorage です）。
+   *  ★なぜ 変えたか＝LINEのアプリの中のブラウザは、リッチメニューを押すたびに
+   *    新しい画面として開き直すことが在ります。そのとき sessionStorage は空に戻るので、
+   *    「止めてある」を覚えていられず、催事の日に毎回 送ってしまいます。
+   *  ★localStorage なら、開き直しても覚えています＝止めたら本当に送らなくなります。
+   *  ★覚えているのは300秒だけなので、on に戻したら 5分以内に また送り始めます。 */
+  function gvOffRecently(){
+    try{ return Number(localStorage.getItem(GV_OFF_KEY)||0) > Date.now(); }catch(eO){ return false; }
+  }
+  function gvOffRemember(){
+    try{ localStorage.setItem(GV_OFF_KEY, String(Date.now() + GV_OFF_SEC*1000)); }catch(eO){ }
+  }
+
+  function gvSend(){
+    /* 🛑★住所に t= が入っていないあいだは送りません（上の「2回 数えないための決まり」）。
+     *  ★7行目の取り置き対策と、まったく同じ見分け方にそろえてあります。 */
+    if(location.search.indexOf("t=") < 0) return;
+    /* ★止めてあると分かっているあいだは送りません。 */
+    if(gvOffRecently()) return;
+
+    try{
+      fetch(GV_URL+"?action=log_guide_view&k="+encodeURIComponent(gvKey())+"&_="+Date.now())
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        /* ★止めてある（CONFIG guide_view_log_on ＝ off）ときです。
+         *  ★お返事に on:false が入って返ります。そのあと300秒は送りません。
+         *  ★画面には何も出しません。 */
+        if(j && j.on === false) gvOffRemember();
+      })
+      .catch(function(){ /* ★何も出しません。やり直しもしません。 */ });
+    }catch(eF){ /* ★fetch が使えない古い端末でも、ここで静かに終わります。 */ }
+  }
+
+  /* ★この画面の中身が ぜんぶ出てから送ります（表示を待たせないため）。 */
+  if(window.addEventListener) window.addEventListener("load", gvSend); else gvSend();
+})();
+</script>
 
 </body>
 </html>
