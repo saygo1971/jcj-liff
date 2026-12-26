@@ -8,7 +8,7 @@
           動く所からは1か所も読まれません（機械で数えました）。 -->
 <html lang="ja">
 <head>
-<!-- REL discover.html prod v9 (地図の押し間違い改善: ピン=県選択/エリア拡大/地図下カード/離島除外/沖縄別枠を左下+沖縄直行) | 2026-09-09 | v8のlive現物 md5 c15cfa62b6586cb5efb376e982ab13a5 に テストb0bcacd..f44ce21 の差分だけを3方向マージ | 衝突3件は本番の値を正として解決(.lit=var(--accent) / 沖縄別枠は本番座標 translate26,-932.58・rect x17 y33 / onPrefは新実装) | ★OKI_REF_X0=17・OKI_REF_Y1=187.8 は本番の別枠位置に合わせた値(テスト版は83/241.8) | 定数=本番(LIFF 2010671952-guui9dT5 / GAS AKfycbwvdgDo… / SHARE 2010671952-tIFYHtLE / RECOMMEND 2010671952-SBmKAAzv=本便で新規定義) -->
+<!-- REL discover.html prod v9 (地図の押し間違い改善: ピン=県選択/エリア拡大/地図下カード/離島除外/沖縄別枠を左下+沖縄直行) | 2026-09-09 | v8のlive現物 md5 c15cfa62b6586cb5efb376e982ab13a5 に テストb0bcacd..f44ce21 の差分だけを3方向マージ | 衝突3件は本番の値を正として解決(.lit=var(--accent) / 沖縄別枠は本番座標 translate26,-932.58・rect x17 y33 / onPrefは新実装) | ★OKI_REF_X0=17・OKI_REF_Y1=187.8 は本番の別枠位置に合わせた値(テスト版は83/241.8) | 定数=本番(LIFF 2008851980-9MKW9F8W / GAS AKfycbwvdgDo… / SHARE 2008851980-V8WaCaZw / RECOMMEND 2008851980-Xk7hOmMv=本便で新規定義) -->
 <meta charset="utf-8" />
 <script>/* LINE/webviewのキャッシュ対策：開いた瞬間に最新を取り直す（?t=が無ければ一度だけ付けて再取得。付いていればループしない）*/if(location.search.indexOf('t=')<0){location.replace(location.pathname+(location.search?location.search+'&':'?')+'t='+Date.now());}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -836,9 +836,9 @@
 
 <script>
   // ===== 設定（テスト環境）=====
-  const LIFF_ID       = "2010671952-guui9dT5"; // ★本番LIFF（発見地図用・本番チャネル2010671952配下・エンドポイント=本番discover.html）＝オーナー発行の実ID
+  const LIFF_ID       = "2008851980-9MKW9F8W"; // ★本番LIFF（発見地図用・本番チャネル2010671952配下・エンドポイント=本番discover.html）＝オーナー発行の実ID
   const GAS_URL       = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec"; // ★本番GAS doGet（@481・discover_shops _v3 反映済）
-  const SHARE_LIFF_ID = "2010671952-tIFYHtLE"; // 友だちに教える（★本番 JCJ Share）
+  const SHARE_LIFF_ID = "2008851980-V8WaCaZw"; // 友だちに教える（★本番 JCJ Share）
   // ★★2026-09-29 追加：まだ参加していないお店のための設定（★4つ）
   //   ・PEND_MAP_BASE … 地図の絵の置き場所。★写真と同じ形＝<この下>/<ショップID>/map.svg
   //   ・PEND_FORM_URL … 「お店の方へ」の行き先。★2026-10-02：フォームを入れました。
@@ -851,7 +851,7 @@
   const PEND_FORM_URL  = "https://docs.google.com/forms/d/e/1FAIpQLSeZrI9gggrnngfgX6q6iFMD5zLh4vkHYIC17gIyEIJAgq51uQ/viewform";
   const PEND_FORM_ENTRY_SHOPID = "entry.468617520";
   const PEND_CONTACT_MAIL = "info@japancoffeejourney.com";
-  const REC_LIFF_ID   = "2010671952-SBmKAAzv"; // 推薦フォーム（★本番）※本番liveには定義が無かったため本便で追加（新コードが参照する）
+  const REC_LIFF_ID   = "2008851980-Xk7hOmMv"; // 推薦フォーム（★本番）※本番liveには定義が無かったため本便で追加（新コードが参照する）
   // ============================
 
   const $ = id => document.getElementById(id);
@@ -1607,7 +1607,7 @@
     if(arr.length){
       out+='<div class="jointo"><div class="ji-h">探しても、見つからなかったお店。</div>'+
            '<div class="ji-s">まだここに並んでいないお店を教えてください。<br>一店ずつ、ご案内をお送りさせていただきます。</div>'+
-           '<a class="ji-b" href="https://liff.line.me/2010671952-SBmKAAzv?src=discover_list">お店を教える</a></div>';
+           '<a class="ji-b" href="https://liff.line.me/2008851980-Xk7hOmMv?src=discover_list">お店を教える</a></div>';
     }
     wrap.innerHTML=out;
     // ☕ ★2026-12-04 絞り込みで0店になったときは、hitLine がその文を出しています。

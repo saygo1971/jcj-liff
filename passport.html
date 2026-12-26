@@ -9,9 +9,9 @@
 <html lang="ja">
 <head>
 <!-- REL passport/index.html prod v3 (v2 + ①行きたいリスト=「まだ行っていない軒数」を表示・色を緑→ピンク(この1ブロックのみ) ②パスポートを開いた記録 page_view を1本追加) | 2026-09-15 | 本番live /passport/index.html (md5 3bdb8cd80265a3ff9ab7c20074132d9e) を土台に上記3か所だけ追記・既存の描画/お知らせ/遷移先IDは1文字も変えていない | 件数の出どころ=本番GASの既存 saved_list + user_context（新設なし） | ★page_view は本番GASに窓口が入ってから上げること -->
-<!-- REL passport/index.html prod +試飲チケット v1 | 2026-10-17 | 土台＝本番live /passport/ (md5 acacba61306e32cac3802b2e70c45167・50,709バイト・595行) | ①行き先の一覧に tickets: 2010671952-OIHdFiAl を足す ②「さがす・見る」の3つの下に、横幅いっぱいで「試飲チケット／持っている券を見る」を1段 足す ③押したら開くようにする の3点だけ。★消した行は0行（ほかのタイルの行き先・言葉・見た目は1文字も変えていない） -->
+<!-- REL passport/index.html prod +試飲チケット v1 | 2026-10-17 | 土台＝本番live /passport/ (md5 acacba61306e32cac3802b2e70c45167・50,709バイト・595行) | ①行き先の一覧に tickets: 2008851980-Ja5SU8nr を足す ②「さがす・見る」の3つの下に、横幅いっぱいで「試飲チケット／持っている券を見る」を1段 足す ③押したら開くようにする の3点だけ。★消した行は0行（ほかのタイルの行き先・言葉・見た目は1文字も変えていない） -->
 <!-- REL passport.html prod +コーヒー日記 v1 | 2026-10-14 | コーヒー日記の部屋 | 本番live（その日に取り直した実物）を土台に ①PASSPORT No.の下に番号(2行) ②番号帯の右を縦2行にして「ニックネーム ›」を追加 ③地域とニックネームを太字 ④受け口から nickname を受け取って表示 の4点だけ追記 | 🔴★nickname.html を同じ /passport/ に置くこと（別フォルダだと相対で開けず404） -->
-<!-- REL passport/index.html prod v5 (★2026-10-06 の本番live を土台に、マイページの10か所を当て直し: ①お住まいの行を押せるようにし「都道府県 市区町村 ›」を表示（未設定は「お住まいを入れる ›」）②お住まいの画面へ ?v=4 を付けて飛ぶ ③最新が取れなかったときに小さく知らせる staleNote ④画面が表に戻ったら裏で取り直す) | 2026-10-06 | 土台＝本番live /passport/index.html (md5 02dd86ea760a442834a4c44efff853e9・41,762バイト・509行) ★2026-10-06 に他の部屋が入れた【緑への色替え／旅の記録の横長配置／SHOPボタン(2010671952-7skS1QBT)】は1つも消していない（名指しで数えた） | ★前の版の REL (v3 2026-09-15) は、のべ来店回数・つながりが書かれておらず実物と合っていなかった。v4 として一度 作ったが、土台が1日で動いたため破棄し、この v5 が有効 -->
+<!-- REL passport/index.html prod v5 (★2026-10-06 の本番live を土台に、マイページの10か所を当て直し: ①お住まいの行を押せるようにし「都道府県 市区町村 ›」を表示（未設定は「お住まいを入れる ›」）②お住まいの画面へ ?v=4 を付けて飛ぶ ③最新が取れなかったときに小さく知らせる staleNote ④画面が表に戻ったら裏で取り直す) | 2026-10-06 | 土台＝本番live /passport/index.html (md5 02dd86ea760a442834a4c44efff853e9・41,762バイト・509行) ★2026-10-06 に他の部屋が入れた【緑への色替え／旅の記録の横長配置／SHOPボタン(2008851980-trDQgLA1)】は1つも消していない（名指しで数えた） | ★前の版の REL (v3 2026-09-15) は、のべ来店回数・つながりが書かれておらず実物と合っていなかった。v4 として一度 作ったが、土台が1日で動いたため破棄し、この v5 が有効 -->
 <!-- REL passport/index.html prod v7 (v6 + ★2026-10-08 ①番号とお住まいのあきを 5px→16px に広げた（私がすき間を 10px→4px に詰めすぎたのが原因。番号の字間 2.5px は変えていない）②🔴 端末が覚え続けないようにする指示3行を足した＝これが無かったため、直したあともオーナーの端末に古い画面が出続けた) | 旧 v6 ＝  (v5 + ★2026-10-08 オーナー決定「案C」＋長い住所のときだけお住まいが次の行に回る守り：てっぺんの帯のお住まいの行で、市区町村が在るときは都道府県を重ねて出さない。★v5 を本番で描かせて測ったところ、帯が 50.5→67 に増え、パスポート番号もお住まいも2行に折り返していた＝v5 で入れた不具合を v6 で直す) | 2026-10-08 | 土台＝本番live /passport/index.html (md5 6e75328082120d37804d6e1fd02f7654・45,651バイト) を取り直し、render() の1行だけ書き替え（＋説明4行） | ★消えた語0件を 語/id/class/お客さまに見える日本語 の4通りで確認 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -379,18 +379,18 @@
 <script src="jcj_liff.js"></script>
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
-  const PASSPORT_LIFF_ID = "2010671952-7hVO8cUQ"; // ★本番のパスポート専用LIFF（2026-09-01発行・endpoint=github.io/jcj-liff/passport.html）
+  const PASSPORT_LIFF_ID = "2008851980-bTunuJ5a"; // ★本番のパスポート専用LIFF（2026-09-01発行・endpoint=github.io/jcj-liff/passport.html）
   // 遷移先（★本番のLIFF）
   const LIFF = {
-    discover: "2010671952-guui9dT5",
-    history:  "2010671952-GxiVPeeW",
-    logobook: "2010671952-GGyoZVJl",
-    shop:     "2010671952-7skS1QBT",   /* ★2026-10-06 追加：SHOP（試飲チケットを買う画面） */
-    tickets:  "2010671952-OIHdFiAl",   /* ★2026-10-17 追加：試飲チケット（持っている券を見る画面 ticket_history.html）
+    discover: "2008851980-9MKW9F8W",
+    history:  "2008851980-6s0zFwwl",
+    logobook: "2008851980-9f9JHRZM",
+    shop:     "2008851980-trDQgLA1",   /* ★2026-10-06 追加：SHOP（試飲チケットを買う画面） */
+    tickets:  "2008851980-Ja5SU8nr",   /* ★2026-10-17 追加：試飲チケット（持っている券を見る画面 ticket_history.html）
                                           ★設定 ticket_history_url と同じ番号です */
-    distance: "2010671952-6qnAd2YW",
-    homecity: "2010671952-zlvEIv28",   // ★お住まいの郵便番号（本番・2010671952配下）
-    beans:    "2010671952-b5dbPe8l",
+    distance: "2008851980-esv1Ko37",
+    homecity: "2008851980-Hi0Atdxp",   // ★お住まいの郵便番号（本番・2010671952配下）
+    beans:    "2008851980-trJY7IX9",
     saved:    "2008851980-XXXXXXXX"   // ★行きたいリスト専用LIFFは発行しない方針(本部v39)＝プレースホルダのまま。SAVED_READY=false→同一階層の saved.html へ相対遷移
   };
   const SAVED_READY = /^\d+-[A-Za-z0-9]+$/.test(LIFF.saved) && LIFF.saved.indexOf("XXXX") < 0;

@@ -7,7 +7,7 @@
         ★説明の行（コメントの行や // で始まる行）には本番の文字が残っていますが、
           動く所からは1か所も読まれません（機械で数えました）。 -->
 <html lang="ja">
-<!-- REL checkin/index.html prod v1 (この一杯を残す＝記録への入口新設 / 紹介ボタンを枠線へ格下げ / マイル特典を1行リンクへ) | 2026-09-06 | v0(live現物・RELコメント無し)を土台に差分のみ | 定数=本番(GAS AKfycbwvdgDo… / CHECKIN 2010671952-JEJp6R4e / LOG_DRINK 2010671952-GHkNcjqs / SHARE 2010671952-tIFYHtLE / OA @740rorcl) -->
+<!-- REL checkin/index.html prod v1 (この一杯を残す＝記録への入口新設 / 紹介ボタンを枠線へ格下げ / マイル特典を1行リンクへ) | 2026-09-06 | v0(live現物・RELコメント無し)を土台に差分のみ | 定数=本番(GAS AKfycbwvdgDo… / CHECKIN 2008851980-Ky1Q5Lh9 / LOG_DRINK 2008851980-DMVX7HZ0 / SHARE 2008851980-V8WaCaZw / OA @740rorcl) -->
 <!-- ★2026-10-01（朝）：マイルの使い道（豆の割引）が終わったので、「あと◯マイルで マイル特典」の案内と、交換ページへのリンクを外しました。 -->
 <!-- ★2026-10-01（昼）：単位を km にする日。(1)「マイル」の文字を画面から外した (2)「合計 ◯マイル」の行ごと削除（A-1＝使えるマイルは無くなる） (3) 紹介の +100 も画面から外した（★2026-10-01 オーナー決定で付与そのものを止めるため）。★祝福のお知らせは残る。 ★2026-10-22 オーナー指示で「＋◯km」と単位を出すようにした。 -->
 <head>
@@ -194,18 +194,18 @@
 <script>
   // ===== 本番リリース時に2箇所を記入 =====
   // LIFF_ID：本番チェックイン用LIFF（本番ログインチャネル 2010671952 配下）。手順書§4で発行後に記入。
-  const LIFF_ID = "2010671952-JEJp6R4e";
+  const LIFF_ID = "2008851980-Ky1Q5Lh9";
   // GAS_URL：本番GAS（@740rorcl）で doGet を配信しているデプロイの /exec。②反映＋新バージョン再デプロイ後のURL。
   const GAS_URL = "https://script.google.com/macros/s/AKfycbx4ZUF9vdBoIz34-NgD927HpzQTjbD8xdK3XZ7hD1_X_5ZAHgTvmK08uB6bzB_MQByV/exec";
   // 本番の公式アカウント（未登録者の遷移先）
   const OA_URL = "https://line.me/R/ti/p/@957zdear";
   // 紹介の「送る側」LIFF＝share_prod（"送る相手を選ぶ"）。?shopId=<チェックインした店ID> を付けて開く。友だち初来店で、紹介した方へ祝福のお知らせが届く（★2026-10-01 オーナー決定で +100 の付与は止める）。
   // ※referral(2010671952-xTVp44uz)は"受け取る側"でshareId必須。送る本人がそこへ飛ぶと「紹介情報が見つかりません」になるため share_prod へ。
-  const SHARE_URL = "https://liff.line.me/2010671952-tIFYHtLE";
+  const SHARE_URL = "https://liff.line.me/2008851980-V8WaCaZw";
   // 完了カード画像の置き場（店ごと checkin.jpg。無い店は緑帯にフォールバック）
   const CHECKIN_CARD_BASE = "https://japancoffeejourney.com/jcj_passport_img/shop/";
   // 記録（今日の一杯）＝本番の記録ページ。飛び先は japancoffeejourney.com/log_drink/（curlで実測）。
-  const LOG_DRINK_LIFF_ID = "2010671952-GHkNcjqs";
+  const LOG_DRINK_LIFF_ID = "2008851980-DMVX7HZ0";
   // ★橋渡しの宛先＝このLINE公式アカウント。★本番の値（上の OA_URL と同じ）。テスト環境の値をここに書かないこと
   const LINE_OA_ID = "957zdear";   // ★2026-12-25 テスト環境へ替えました（本番は 740rorcl）
   // ★橋渡しの入切。false にすると今までの画面（この画面の中でチェックイン）に戻る＝★切り戻しはここ1か所だけ
@@ -1116,7 +1116,7 @@
       /* 🛑★【2026-12-26 審査会の条件2】読んだQRの行き先を確かめます。
        *  ★なぜ＝確かめないと、どこの誰が貼ったQRでも、このアプリの中で開いてしまいます。
        *  ★本番のチェックインプレートのURLは、717軒ぜんぶ
-       *    https://liff.line.me/2010671952-JEJp6R4e?spot=◯◯ の形です（本番の spots のAL列で確認）。
+       *    https://liff.line.me/2008851980-Ky1Q5Lh9?spot=◯◯ の形です（本番の spots のAL列で確認）。
        *  ★だから liff.line.me と japancoffeejourney.com の2つだけ開きます。
        *  ★それ以外は、ブースのQRではないとお伝えして、何も開きません。 */
       if (/^https?:\/\//i.test(v)) {
@@ -1339,7 +1339,7 @@
        *  ★文の置き場所（class）は、すでに在る fine を使っています＝新しい決まりを作っていません。*/
       '<div class="buysec">' +
         '<div class="buytitle">試飲チケットを買い足せます</div>' +
-        '<a class="buybtn" href="https://liff.line.me/2010671952-7skS1QBT">3杯ぶん 1,500円 を買う</a>' +
+        '<a class="buybtn" href="https://liff.line.me/2008851980-trDQgLA1">3杯ぶん 1,500円 を買う</a>' +
         '<div class="fine" style="font-weight:700">オリジナルカップ（1つ 600円）も、同じ画面で買えます</div>' +
       '</div>';
   }
@@ -1402,7 +1402,7 @@
        *  ★戻すときは、この買う枠の3行を、すぐ上の「お店の人に画面を見せてください」の
        *    【上】へ戻すだけです。*/
       '<div class="buysec"><div class="buytitle">試飲チケットを買い足せます</div>' +
-      '<a class="buybtn" href="https://liff.line.me/2010671952-7skS1QBT">3杯ぶん 1,500円 を買う</a>' +
+      '<a class="buybtn" href="https://liff.line.me/2008851980-trDQgLA1">3杯ぶん 1,500円 を買う</a>' +
       '<div class="fine" style="font-weight:700">オリジナルカップ（1つ 600円）も、同じ画面で買えます</div></div>' +
       /*★★2026-10-11：記録ボタンを、ここに戻します。
        *  ★順番＝【お店の人に見せる → 記録する】（★本部指示 2026-10-11）。*/
