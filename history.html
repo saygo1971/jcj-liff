@@ -420,7 +420,7 @@
     if (notYet.length){
       const top = notYet.slice(0, 3);
       todoHtml =
-        '<div class="todo"><div class="todoT">あとから書き足せる一杯</div>' +
+        '<div class="todo"><div class="todoT">あとから書ける一杯</div>' +
         top.map(r=>{
           const u = "https://liff.line.me/"+LOG_DRINK_LIFF_ID+"?shop="+encodeURIComponent(r.shopId||"")
                   + "&name="+encodeURIComponent(r.shopName||"")+"&date="+encodeURIComponent(r.date||"");
@@ -494,7 +494,7 @@
         // 中身がまだ空の一杯＝押すと、その一杯に書き足す画面へ（そのお店と日付を引き継ぐ）
         // ★2026-10-29 オーナーさま決定の言葉に直しました（前＝「＋ 記録を追加する」）。
         const u = "https://liff.line.me/"+LOG_DRINK_LIFF_ID+"?shop="+encodeURIComponent(r.shopId||"")+"&name="+encodeURIComponent(r.shopName||"")+"&date="+encodeURIComponent(r.ms||"");
-        tags += '<a class="tag addrec" href="'+u+'">書き足す</a>';
+        tags += '<a class="tag addrec" href="'+u+'">書く</a>';
       }
       if (r.km!=null) tags += '<span class="tag dist">約'+r.km+'km</span>';
       // B案：記録に写真があれば、下に大きく（タップで拡大＝行タップの店詳細とは別動作）
