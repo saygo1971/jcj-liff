@@ -44,6 +44,10 @@
      *  ★この1文は .recsec の中に置きます＝受付では .recsec ごと消えるので、
      *    受付の画面にも出ません（renderReceptionBand_ が .recsec を消しています）。 */
     .dhw{text-align:center;font-size:15px;line-height:2.0;letter-spacing:.04em;color:var(--ink2);margin-top:10px}
+    /* ★2026-12-27：ボタンの下の文が「書けます。」の途中で折り返していたのを直します。
+       ★span を display:inline-block にすると、その中では折り返さなくなり、
+         span と span の切れ目（＝文や文節の切れ目）でだけ改行されます。 */
+    .dhw span{display:inline-block}
     /*★★2026-10-11 追加：受付の帯・持っている券・無料の1杯・カップ。
      *  🔴★テスト環境では受付の帯を .recsec と呼んでいますが、
      *    ★本番では .recsec が【記録（今日の一杯）の枠】に使われています。
@@ -629,7 +633,7 @@
          *  ★文はマルさまの指示書のとおり、一字一句そのままです。
          *  ★大きさは dhw と同じ（15px・行の高さ2.0・字の間0.04em）にしました。
          *    ＝2026-11-19 の梅津さまご決定「説明文は15px・行2.0・黒」に合わせています。 */
-        '<div class="dhw">写真1枚とひとことで十分です。あとからでも書けます。</div>' +
+        '<div class="dhw"><span>写真1枚とひとことで十分です。</span><span>あとからでも書けます。</span></div>' +
         /* ☕ ★【2026-12-18 日記の使い方を教える（マルさんの依頼 項目39・梅津さま決定 2026-12-17）】
          *  ★出す文＝マルさんの指示書のとおり、一字一句そのままです。
          *  ★CONFIG diary_howto_on を off にすると、この1文だけが消えます。
@@ -640,7 +644,7 @@
          *  ★お返事に diaryHowto が入っていないとき（この直しより前のApps Script）は
          *    出します＝いままでと同じ形になります。 */
         ((st && st.diaryHowto === false) ? '' :
-          '<div class="dhw">書くと、次の人がこの店を見つけやすくなります。</div>') +
+          '<div class="dhw"><span>書くと、</span><span>次の人がこの店を</span><span>見つけやすくなります。</span></div>') +
       '</div>';
     RECORD_HTML = recordHtml;   // ★2026-10-11：券を使ったあとにも出せるよう、覚えておきます
 
