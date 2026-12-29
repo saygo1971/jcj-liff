@@ -196,7 +196,7 @@
   <div class="mybn hidden" id="mybn"><div class="mybnH">あなたが飲んだ豆</div><div id="mybnBody"></div></div>
   <!-- ★2026-10-05 コーヒー日記（審査会A-1）：お店が決まっていない記録の入口。
        お店を渡さずに記録の画面を開く＝向こうで「どこで飲みましたか？」から選べる。 -->
-  <a class="recnew" id="recNewBtn">コーヒー日記に書く</a>
+  <a class="recnew" id="recNewBtn">コーヒー日記を書く</a>
   <div class="recnew-s">家でも、出かけた先でも、お店でも。</div>
   <div class="kswitch" id="kswitch">
     <button type="button" data-kind="all" class="on">すべて</button>
@@ -227,7 +227,7 @@
   <div class="m">ロースターでチェックインして飲んだ一杯は「旅の記録」、<br>家や出かけた先で飲んだ一杯は「暮らしの記録」として、<br>ここに並んでいきます。</div>
   <!-- ★2026-10-05 コーヒー日記（審査会A-1）：★ここを忘れると、家でしか淹れない方は
        1件目がいつまでも書けない（この画面しか出ないため）。 -->
-  <a class="recnew" id="recNewBtn2">コーヒー日記に書く</a>
+  <a class="recnew" id="recNewBtn2">コーヒー日記を書く</a>
   <div class="recnew-s">家でも、出かけた先でも、お店でも。</div>
 </div>
 
@@ -463,7 +463,7 @@
       return true;
     });
     if (!rows.length){
-      $("list").innerHTML = '<div class="kempty">ここに出せる一杯は、まだありません。<br>上の「コーヒー日記に書く」から残せます。</div>';
+      $("list").innerHTML = '<div class="kempty">ここに出せる一杯は、まだありません。<br>上の「コーヒー日記を書く」から書けます。</div>';
       return;
     }
     $("list").innerHTML = (KIND === "home" ? "" : TODO_HTML) + rows.map(r=>{

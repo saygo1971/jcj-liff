@@ -749,7 +749,7 @@
       var ymd = isNaN(dt.getTime()) ? "" : (dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate());
       $("chkLine").textContent = "🗓 " + (SHOP_NAME||"お店") + (ymd ? "（"+ymd+"）" : "");
       $("qHead").textContent = "この日は何を飲みましたか？";
-      $("subLine").textContent = "あとから思い出して残せます。";
+      $("subLine").textContent = "あとから思い出して書けます。";
       $("submitBtn").textContent = "コーヒー日記に記録する";
     }
     // ★2026-10-11 オーナー決定：コーヒー日記から来たとき（お店を渡されていない）は、見出しを変える。
@@ -759,8 +759,8 @@
     $("barTitle").textContent = CAME_WITH_SHOP ? "旅の記録" : "コーヒー日記";
     document.title = $("barTitle").textContent;
     if (!IS_BACK && !CAME_WITH_SHOP){
-      $("qHead").textContent = "コーヒー日記に書く";
-      $("subLine").innerHTML = "どこで飲んだ一杯でも残せます。<br>あとで見返すと、自分の好みが見えてきます。";
+      $("qHead").textContent = "コーヒー日記を書く";
+      $("subLine").innerHTML = "どこで飲んだ一杯でも書けます。<br>あとで見返すと、自分の好みが見えてきます。";
     }
     $("submitBtn").textContent = SUBMIT_LABEL;
     paintFields();   // ★2026-10-06 開いた時点の場所に合わせて、選ぶ項目を並べる
