@@ -236,7 +236,7 @@
    *  ★中身を決めるのは すべてサーバー側です。★この画面は「出すかどうか」を自分で判断しません。*/
   let cupBusy = false;
   let freeBusy = false;
-  /*★2026-11-05：この店が試飲チケット対応かどうかを覚えておきます。
+  /*★2026-11-05：この店が飲み比べチケット対応かどうかを覚えておきます。
    *  ★無料の1杯を受け取ったあとに「券を使う枠」を出し直すのに要ります。*/
   let TICKET_ENABLED = false;
   /*🛑★2026-11-05 オーナーさまご判断：会場のQR（お店の番号が AIC_FS_AICHI）で開いたときは、
@@ -319,7 +319,7 @@
           ★「イベント受付」と答えたときは出しません（受付でコーヒーはお出ししません）。
           ★「店舗」と答えたときも出しません（ふだんのお店は1文字も変わりません）。
           ★決めているのは受け取る側の ckEvVisitType_ だけです。この画面は決めません。
-       ② このお店が試飲チケット対応のとき
+       ② このお店が飲み比べチケット対応のとき
        ③ お持ちの枚数が【ちょうど1枚】のとき
      ★★2026-11-20 オーナーさまご指示＝【2枚以上お持ちのときは、1回で済ませません】。
        🛑 なぜ＝お一杯で2枚 お使いいただく試飲が在るためです。
@@ -544,7 +544,7 @@
     if (d && d.message) return String(d.message);          // ★サーバーが文を持っているときは それ
     if (er === "insufficient") return "お使いいただける一杯が残っていません。";
     if (er === "event_only")   return "このチケットは、イベント会場のブースでのみお使いいただけます。";
-    if (er === "not_enabled")  return "この店は試飲チケット対応ではありません。";
+    if (er === "not_enabled")  return "この店は飲み比べチケット対応ではありません。";
     return "受け取れませんでした。もう一度QRを読んでください。";
   }
   /*★やり直して【よい】かどうか。
@@ -747,8 +747,8 @@
        *    ★出てくる順番を変えただけで、出す・出さないの決まりは1文字も触っていません。 */
       '<div id="sdsec"></div>' +
       refHtml;
-      // 「試飲チケットについて」リンク＋説明は削除（試飲を隠す方針＝豆割引1本／本部v21 2026-08-16）。
-      // 試飲チケット本体(ticketHtml)は ticketEnabled&&残>0 の時だけ描画＝本番は試飲販売なしのため実質非表示。
+      // 「飲み比べチケットについて」リンク＋説明は削除（試飲を隠す方針＝豆割引1本／本部v21 2026-08-16）。
+      // 飲み比べチケット本体(ticketHtml)は ticketEnabled&&残>0 の時だけ描画＝本番は試飲販売なしのため実質非表示。
 
     const card = document.querySelector(".card");
     const oldB = card.querySelector(".done, #donecard"); if(oldB) oldB.remove();
@@ -856,7 +856,7 @@
    *    2か所に書くと、片方だけ直したときに食い違います。*/
   function ticketBoxHtml_(bal){
     return '<div class="tsec">' +
-      '<div class="thd">🎫 試飲チケット <span style="color:#999;font-weight:600">（残'+bal+'枚）</span></div>' +
+      '<div class="thd">🎫 飲み比べチケット <span style="color:#999;font-weight:600">（残'+bal+'枚）</span></div>' +
       '<div class="stepper"><button id="minus">−</button><div class="cnt"><div class="n"><span id="cnt">1</span>枚</div></div><button id="plus">＋</button></div>' +
       '<button id="use" class="use">使う</button>' +
       /*★2026-11-30 待っている間に出す文。★押すボタンのすぐ下（チェックインと同じ置き場所）*/
@@ -875,7 +875,7 @@
    *    ⇒ お客さまは、もう一度 ブースのQRを読まないと券を使えませんでした。
    *  ★やること＝枠が無ければ作り、在れば枚数を書き直して、押したときの仕掛けを付け直すだけです。
    *  🛑★チェックインそのものはやり直しません（同じ日に2回 記録すると、距離の扱いが変わります）。
-   *  ★この店が試飲チケット対応でなければ、何もしません。
+   *  ★この店が飲み比べチケット対応でなければ、何もしません。
    *  ★戻すときは、loadCupSection_ の中の syncTicketBox_(s.tickets); の1行を消すだけです。*/
   function syncTicketBox_(n){
     if (!TICKET_ENABLED) return;
@@ -926,7 +926,7 @@
      *    (い) うまくいかなかった 「受け取れませんでした。もう一度QRを読んでください。」
      *  🛑★下の3つは【ご決定の2つに当てはまらない場面】です。
      *    ★いままでの文をそのまま出します。★新しい文は作っていません。
-     *    ・not_enabled  … この店は試飲チケット対応ではありません（いままでの文）
+     *    ・not_enabled  … この店は飲み比べチケット対応ではありません（いままでの文）
      *    ・event_only   … イベント会場のブースでのみ（いままでの文。
      *                     ★本番のサーバーはこの値を返しません＝通らない道です）
      *    ・stopped / claim_failed … ★サーバーが文そのものを返してきます。
@@ -1339,14 +1339,14 @@
      *  ★戻すときは、消した3行を、この説明文の在る所へ戻すだけです。*/
     el.innerHTML =
       /*★★2026-11-07 オーナーさま決定（案B＋案1）：お客さまに出す文です。
-       *  ★見出しを「ロースターの一杯を飲むには／試飲チケットが要ります」から変えました。
+       *  ★見出しを「ロースターの一杯を飲むには／飲み比べチケットが要ります」から変えました。
        *    🔴★なぜ＝券をお持ちの方にも出すようになったので、前の文が当たらないためです
        *      （★受付の画面では、この枠のすぐ下に「チケット ◯枚」と出ます）。
        *  ★小さい字の1行も、オーナーさまのご決定で足しました（カップも同じ画面で買えます）。
        *  ★下の renderTicketUsed の買う枠と、同じ文に揃えてあります。
        *  ★文の置き場所（class）は、すでに在る fine を使っています＝新しい決まりを作っていません。*/
       '<div class="buysec">' +
-        '<div class="buytitle">試飲チケットを買い足せます</div>' +
+        '<div class="buytitle">飲み比べチケットを買い足せます</div>' +
         '<a class="buybtn" href="https://liff.line.me/2008851980-trDQgLA1">3杯ぶん 1,500円 を買う</a>' +
         '<div class="fine" style="font-weight:700">オリジナルカップ（1つ 600円）も、同じ画面で買えます</div>' +
       '</div>';
@@ -1380,7 +1380,7 @@
   function renderTicketUsed(d){
     const card = document.querySelector(".card");
     const oldB = card.querySelector(".done, #donecard"); if(oldB) oldB.remove();
-    card.insertAdjacentHTML("afterbegin", '<div class="done" style="background:#2B5D4F"><div class="ic">🎫</div><div class="t">試飲チケット '+(Number(d.consumedCount)||0)+'枚を使いました</div></div>');
+    card.insertAdjacentHTML("afterbegin", '<div class="done" style="background:#2B5D4F"><div class="ic">🎫</div><div class="t">飲み比べチケット '+(Number(d.consumedCount)||0)+'枚を使いました</div></div>');
     $("body").innerHTML =
       '<div style="height:8px"></div>' +
       '<div style="text-align:center;font-size:16px;font-weight:800">' + esc(d.shopName || st.shopName) + '</div>' +
@@ -1392,7 +1392,7 @@
        *    ★そのご指示は、2026-11-07 にオーナーさまご自身が取り消されました。
        *    ★間違いではありません。ご決定です。
        *  ★オーナーさまのお言葉（2026-11-07）
-       *    ＝「ブースのQRで試飲チケットを使ったところで、購入ボタンもつけられるのか」。
+       *    ＝「ブースのQRで飲み比べチケットを使ったところで、購入ボタンもつけられるのか」。
        *  ★外した条件 … (Number(d.balanceAfter)||0) === 0
        *  ★同じ日に、チェックインの画面の買う枠（renderEventBuySection_）からも
        *    「券をお持ちの方」「カップを買われた方」の2つを外しました。★考え方を揃えてあります。
@@ -1409,7 +1409,7 @@
        *  ★文は1文字も変えていません。★並べ替えただけです。
        *  ★戻すときは、この買う枠の3行を、すぐ上の「お店の人に画面を見せてください」の
        *    【上】へ戻すだけです。*/
-      '<div class="buysec"><div class="buytitle">試飲チケットを買い足せます</div>' +
+      '<div class="buysec"><div class="buytitle">飲み比べチケットを買い足せます</div>' +
       '<a class="buybtn" href="https://liff.line.me/2008851980-trDQgLA1">3杯ぶん 1,500円 を買う</a>' +
       '<div class="fine" style="font-weight:700">オリジナルカップ（1つ 600円）も、同じ画面で買えます</div></div>' +
       /*★★2026-10-11：記録ボタンを、ここに戻します。

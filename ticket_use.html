@@ -1,9 +1,16 @@
+<!-- ★★2026-11-29【どちらを貼るか・間違い防止】
+     ★このファイルは【web（japancoffeejourney.com）に上げる方】です。
+     🛑 Apps Script のプロジェクトへ貼るのは、同じ名前の【別のファイル】です＝
+        JCJ事業部/GAS_本番と同じ形_20261124/ticket_use.html
+     ★2026-11-29 の実証審査4回目で、同じ名前が2か所に在ることを指摘されました。
+       古い方を貼ると、券が使えなかったときに画面へ1文字も出ない形に戻ります。
+     ★貼る一覧＝JCJ事業部/docs/2026-11-29_本番へ上げる段取り.md -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>試飲チケットを使う</title>
+  <title>飲み比べチケットを使う</title>
   <script src="jcj_liff.js"></script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; background: #FBF7EF; margin: 0; padding: 20px 16px 40px; color: #5a4632; }
@@ -49,7 +56,7 @@
 
   <!-- ① 枚数選択画面 -->
   <div id="select" class="hidden">
-    <h1>試飲チケットを使う</h1>
+    <h1>飲み比べチケットを使う</h1>
     <div class="card">
       <div class="shop" id="sel-shop"></div>
       <p class="lead" id="sel-balance"></p>
@@ -74,7 +81,7 @@
   <!-- ③ 使用中画面（店員に見せる） -->
   <div id="used" class="hidden">
     <div class="head">
-      <div class="ttl">試飲チケットを使いました</div>
+      <div class="ttl">飲み比べチケットを使いました</div>
     </div>
     <div class="body">
       <div class="u-shop" id="u-shop"></div>
@@ -218,7 +225,7 @@
       } else if (data && data.error === "insufficient") {
         showEmpty("チケットが足りませんでした。残り枚数をご確認ください。");
       } else if (data && data.error === "not_enabled") {
-        showEmpty("このお店は試飲チケットの対象外です。\n対応しているお店でご利用ください。");
+        showEmpty("このお店は飲み比べチケットの対象外です。\n対応しているお店でご利用ください。");
       } else {
         hideStatus();
         $("doUseBtn").disabled = false;
@@ -272,13 +279,13 @@
     });
     return {
       type: "flex",
-      altText: "🎫 試飲チケットを使いました（" + shop + " / " + num + "枚）",
+      altText: "🎫 飲み比べチケットを使いました（" + shop + " / " + num + "枚）",
       contents: {
         type: "bubble", size: "kilo",
         header: {
           type: "box", layout: "vertical", backgroundColor: "#34595A", paddingAll: "14px",
           contents: [
-            { type: "text", text: "🎫 試飲チケットを使いました", color: "#ffffff", weight: "bold", size: "md", wrap: true }
+            { type: "text", text: "🎫 飲み比べチケットを使いました", color: "#ffffff", weight: "bold", size: "md", wrap: true }
           ]
         },
         body: {
@@ -337,11 +344,11 @@
     shopName = data.shopName || "";
     balance = Number(data.balance) || 0;
     if (data.enabled === false) {
-      showEmpty("このお店は試飲チケットの対象外です。\n対応しているお店でご利用ください。");
+      showEmpty("このお店は飲み比べチケットの対象外です。\n対応しているお店でご利用ください。");
       return;
     }
     if (balance <= 0) {
-      showEmpty("使える試飲チケットがありません。\nチケットは「買う」またはマイル交換で手に入ります。");
+      showEmpty("使える飲み比べチケットがありません。\nチケットは「買う」またはマイル交換で手に入ります。");
       return;
     }
 

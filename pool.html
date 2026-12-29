@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>試飲チケットの 預かり金</title>
+  <title>飲み比べチケットの 預かり金</title>
   <style>
     :root{ --brand:#2B5D4F; --brand-d:#2B5D4F; --brand-l:#E1F5EE; --brand-l2:#9FE1CB; --line:#e6e6e6; --muted:#666; --hint:#999; }
     *{box-sizing:border-box}
@@ -47,7 +47,7 @@
 <body>
 <div class="wrap">
   <div class="head">
-    <div class="sub">JCJ 試飲チケット</div>
+    <div class="sub">JCJ 飲み比べチケット</div>
     <div class="ttl"><span id="shopName">お店</span> さまの 預かり金</div>
   </div>
 
@@ -63,7 +63,7 @@
         <div class="num">¥<span id="bal">0</span></div>
         <div class="sub" id="balSub"></div>
         <div class="brk">
-          <div class="r"><span>試飲チケット枚数</span><b><span id="cntTickets">0</span> 枚</b></div>
+          <div class="r"><span>飲み比べチケット枚数</span><b><span id="cntTickets">0</span> 枚</b></div>
           <div class="r"><span>提供杯数</span><b><span id="cntCups">0</span> 杯</b></div>
         </div>
       </div>
@@ -71,7 +71,7 @@
       <div class="rule">
         <div class="h">お振込について</div>
         <div class="b">
-          試飲チケットの売上は、イベントの終了後にお振込します。
+          飲み比べチケットの売上は、イベントの終了後にお振込します。
         </div>
       </div>
 
@@ -108,7 +108,7 @@
     $("bal").textContent = yen(d.balanceYen);
 
     const per = Number(d.perTicketYen)||0;
-    $("balSub").textContent = per>0 ? "（試飲チケット 1枚 ¥" + yen(per) + "）" : "";
+    $("balSub").textContent = per>0 ? "（飲み比べチケット 1枚 ¥" + yen(per) + "）" : "";
 
     // ★2026-09-25（オーナー要望）：枚数と杯数を別々に出す。
     //   ★1杯に2枚要る店がある（高価な豆など）ので、この2つは一致しないことがある。
@@ -119,7 +119,7 @@
     $("cntCups").textContent = cups;
 
     // ★2026-09-25（オーナー決定・B案）：「あと◯枚で入金」「◯月◯日までに」の表示をやめた。
-    //   ★理由＝20枚／半年のルールは日常の試飲チケットに付いていたもので、日常の試飲が
+    //   ★理由＝20枚／半年のルールは日常の飲み比べチケットに付いていたもので、日常の試飲が
     //     終わった今は働く場面が無い。イベントぶんは会期の終了後にまとめてお支払いする。
     //   ★受け取る中身（thresholdCount / remainingCount / nextPayout）は今までどおり届くが、
     //     この画面では使わない。数え直しは裏側を触らずに済ませている。

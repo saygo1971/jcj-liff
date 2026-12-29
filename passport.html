@@ -9,7 +9,7 @@
 <html lang="ja">
 <head>
 <!-- REL passport/index.html prod v3 (v2 + ①行きたいリスト=「まだ行っていない軒数」を表示・色を緑→ピンク(この1ブロックのみ) ②パスポートを開いた記録 page_view を1本追加) | 2026-09-15 | 本番live /passport/index.html (md5 3bdb8cd80265a3ff9ab7c20074132d9e) を土台に上記3か所だけ追記・既存の描画/お知らせ/遷移先IDは1文字も変えていない | 件数の出どころ=本番GASの既存 saved_list + user_context（新設なし） | ★page_view は本番GASに窓口が入ってから上げること -->
-<!-- REL passport/index.html prod +試飲チケット v1 | 2026-10-17 | 土台＝本番live /passport/ (md5 acacba61306e32cac3802b2e70c45167・50,709バイト・595行) | ①行き先の一覧に tickets: 2008851980-Ja5SU8nr を足す ②「さがす・見る」の3つの下に、横幅いっぱいで「試飲チケット／持っている券を見る」を1段 足す ③押したら開くようにする の3点だけ。★消した行は0行（ほかのタイルの行き先・言葉・見た目は1文字も変えていない） -->
+<!-- REL passport/index.html prod +飲み比べチケット v1 | 2026-10-17 | 土台＝本番live /passport/ (md5 acacba61306e32cac3802b2e70c45167・50,709バイト・595行) | ①行き先の一覧に tickets: 2008851980-Ja5SU8nr を足す ②「さがす・見る」の3つの下に、横幅いっぱいで「飲み比べチケット／持っている券を見る」を1段 足す ③押したら開くようにする の3点だけ。★消した行は0行（ほかのタイルの行き先・言葉・見た目は1文字も変えていない） -->
 <!-- REL passport.html prod +コーヒー日記 v1 | 2026-10-14 | コーヒー日記の部屋 | 本番live（その日に取り直した実物）を土台に ①PASSPORT No.の下に番号(2行) ②番号帯の右を縦2行にして「ニックネーム ›」を追加 ③地域とニックネームを太字 ④受け口から nickname を受け取って表示 の4点だけ追記 | 🔴★nickname.html を同じ /passport/ に置くこと（別フォルダだと相対で開けず404） -->
 <!-- REL passport/index.html prod v5 (★2026-10-06 の本番live を土台に、マイページの10か所を当て直し: ①お住まいの行を押せるようにし「都道府県 市区町村 ›」を表示（未設定は「お住まいを入れる ›」）②お住まいの画面へ ?v=4 を付けて飛ぶ ③最新が取れなかったときに小さく知らせる staleNote ④画面が表に戻ったら裏で取り直す) | 2026-10-06 | 土台＝本番live /passport/index.html (md5 02dd86ea760a442834a4c44efff853e9・41,762バイト・509行) ★2026-10-06 に他の部屋が入れた【緑への色替え／旅の記録の横長配置／SHOPボタン(2008851980-trDQgLA1)】は1つも消していない（名指しで数えた） | ★前の版の REL (v3 2026-09-15) は、のべ来店回数・つながりが書かれておらず実物と合っていなかった。v4 として一度 作ったが、土台が1日で動いたため破棄し、この v5 が有効 -->
 <!-- REL passport/index.html prod v7 (v6 + ★2026-10-08 ①番号とお住まいのあきを 5px→16px に広げた（私がすき間を 10px→4px に詰めすぎたのが原因。番号の字間 2.5px は変えていない）②🔴 端末が覚え続けないようにする指示3行を足した＝これが無かったため、直したあともオーナーの端末に古い画面が出続けた) | 旧 v6 ＝  (v5 + ★2026-10-08 オーナー決定「案C」＋長い住所のときだけお住まいが次の行に回る守り：てっぺんの帯のお住まいの行で、市区町村が在るときは都道府県を重ねて出さない。★v5 を本番で描かせて測ったところ、帯が 50.5→67 に増え、パスポート番号もお住まいも2行に折り返していた＝v5 で入れた不具合を v6 で直す) | 2026-10-08 | 土台＝本番live /passport/index.html (md5 6e75328082120d37804d6e1fd02f7654・45,651バイト) を取り直し、render() の1行だけ書き替え（＋説明4行） | ★消えた語0件を 語/id/class/お客さまに見える日本語 の4通りで確認 -->
@@ -344,7 +344,7 @@
         <a class="second" id="navLogo"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4a2 2 0 0 1 4 0v1.4c0 .8.35 1.1 1 1.45.75.4 1.2.6 1.2 1.65V12H7.8v-1.05c0-1.05.45-1.25 1.2-1.65.65-.35 1-.65 1-1.45z"/><rect x="4.5" y="12.5" width="15" height="5.2" rx="1.2"/></svg><span class="lb">ロゴ帳</span></a>
         <a class="primary" id="navShop"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.15 11.1a1.5 1.5 0 0 1-1.5 1.35H7.65a1.5 1.5 0 0 1-1.5-1.35z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg><span class="lb">SHOP</span></a>
       </div>
-      <!-- ★2026-10-17 追加：試飲チケット。
+      <!-- ★2026-10-17 追加：飲み比べチケット。
            ★3つの並びには足さず、下に【横幅いっぱいで1段】置きます
              （4つ横に並べると、スマートフォンの幅で文字がつぶれるためです）。
            ★上の「コーヒー日記」と同じ形（横向き）にそろえています。
@@ -353,7 +353,7 @@
              使える券が0枚の方には、この囲みごと出しません（render の中で出し入れします）。
              🛑 中の1段だけを消すと、空いた余白（margin-top:9px）が残るため、囲みごとにしています。 -->
       <div class="nav" style="margin-top:9px" id="navTicketsRow">
-        <a class="second" id="navTickets" style="flex-direction:row;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5V7.5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2.5 2.5 0 0 0 0 5v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 8.2v7.6"/></svg><span class="lb">試飲チケット<br><small>持っている券を見る</small></span></a>
+        <a class="second" id="navTickets" style="flex-direction:row;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="#2B5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5V7.5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2.5 2.5 0 0 0 0 5v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 8.2v7.6"/></svg><span class="lb">飲み比べチケット<br><small>持っている券を見る</small></span></a>
       </div>
     </div>
 
@@ -385,8 +385,8 @@
     discover: "2008851980-9MKW9F8W",
     history:  "2008851980-6s0zFwwl",
     logobook: "2008851980-9f9JHRZM",
-    shop:     "2008851980-trDQgLA1",   /* ★2026-10-06 追加：SHOP（試飲チケットを買う画面） */
-    tickets:  "2008851980-Ja5SU8nr",   /* ★2026-10-17 追加：試飲チケット（持っている券を見る画面 ticket_history.html）
+    shop:     "2008851980-trDQgLA1",   /* ★2026-10-06 追加：SHOP（飲み比べチケットを買う画面） */
+    tickets:  "2008851980-Ja5SU8nr",   /* ★2026-10-17 追加：飲み比べチケット（持っている券を見る画面 ticket_history.html）
                                           ★設定 ticket_history_url と同じ番号です */
     distance: "2008851980-esv1Ko37",
     homecity: "2008851980-Hi0Atdxp",   // ★お住まいの郵便番号（本番・2010671952配下）
@@ -706,7 +706,7 @@
     }
   }
 
-  /* ★★2026-12-08 「試飲チケット」の段を出すか出さないかを決めます。
+  /* ★★2026-12-08 「飲み比べチケット」の段を出すか出さないかを決めます。
      ★決めているのは受け口（passport_ticket_row.gs）です。この画面は受け取って出し入れするだけです。
      ★出さないのは、受け口が ticketRowHide に【true そのもの】を返したときだけです。
      ★それ以外は ぜんぶ出します＝
@@ -790,7 +790,7 @@
     _fbBlock = d.feedback || null;                                       // ★足した行
     pmPtPaint();                                                         // ★足した行
     pmFbPaint();                                                         // ★足した行
-    /* ★★2026-12-08 足しました＝「試飲チケット」の段を出すか出さないか。
+    /* ★★2026-12-08 足しました＝「飲み比べチケット」の段を出すか出さないか。
        🛑 出す側に倒します。受け口が true そのものを返したときだけ出しません。
           理由＝隠す側に倒すと、券をお持ちの方が券の画面へ行けなくなります。
        ★端末に残っている前回の中身には ticketRowHide が入っていません ⇒ そのときも段は出ます。

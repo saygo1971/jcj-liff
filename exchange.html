@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>マイルで試飲チケットと交換</title>
+  <title>マイルで飲み比べチケットと交換</title>
   <style>
     :root{ --brand:#34595A; --brand2:#DCE7D8; --line:#e6e6e6; --muted:#666; --hint:#999; }
     *{box-sizing:border-box}
@@ -67,7 +67,7 @@
 <div class="wrap">
   <div class="head">
     <div class="sub">JOURNEY PASSPORT</div>
-    <div class="ttl">マイルで試飲チケットと交換</div>
+    <div class="ttl">マイルで飲み比べチケットと交換</div>
   </div>
 
   <div class="card">
@@ -87,9 +87,9 @@
         <div class="row">
           <div class="col"><div class="v" id="rateMile">-</div><div class="u">マイル</div></div>
           <div class="eq">=</div>
-          <div class="col"><div class="v">試飲チケット</div><div class="u">1枚</div></div>
+          <div class="col"><div class="v">飲み比べチケット</div><div class="u">1枚</div></div>
         </div>
-        <div class="desc" id="rateDesc">たまったマイルで、全国の加盟ロースターで使える試飲チケットと交換できます。</div>
+        <div class="desc" id="rateDesc">たまったマイルで、全国の加盟ロースターで使える飲み比べチケットと交換できます。</div>
       </div>
 
       <div class="sec">
@@ -119,7 +119,7 @@
 
       <div class="fine">
         ・チケットは発行から<span id="days">180</span>日で失効します<br>
-        ・交換したチケットは全国の加盟ロースターで試飲1回に使えます<br>
+        ・交換したチケットは全国の加盟ロースターでコーヒー1杯に使えます<br>
         ・上限：1人あたり月<span id="cap">5</span>枚まで
       </div>
     </div>
@@ -198,7 +198,7 @@
     $("cap").textContent  = Number(state.cap)||5;
     const face = Number(state.faceValue)||250;
     $("rateMile").textContent = rate.toLocaleString();
-    $("rateDesc").innerHTML = "たまった<b>" + rate.toLocaleString() + "マイル</b>で、全国の加盟ロースターで使える<b>試飲チケット1枚</b>（試飲1回・¥" + face.toLocaleString() + "相当）と交換できます。";
+    $("rateDesc").innerHTML = "たまった<b>" + rate.toLocaleString() + "マイル</b>で、全国の加盟ロースターで使える<b>飲み比べチケット1枚</b>（コーヒー1杯・¥" + face.toLocaleString() + "相当）と交換できます。";
     $("allow").textContent = maxExchangeable();
 
     const max = maxExchangeable();
@@ -249,7 +249,7 @@
     const rate = Number(state.milePerTicket)||0;
     const ok = await confirmSheet(
       count + "枚を交換しますか？",
-      "<b>" + (rate*count).toLocaleString() + "マイル</b>を使って試飲チケット<b>" + count + "枚</b>を受け取ります"
+      "<b>" + (rate*count).toLocaleString() + "マイル</b>を使って飲み比べチケット<b>" + count + "枚</b>を受け取ります"
     );
     if(!ok) return;
 

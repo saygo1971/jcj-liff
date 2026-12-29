@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>試飲チケットを受け取る</title>
+<title>飲み比べチケットを受け取る</title>
 <!--
-  🏬 三越のレジで買っていただいた試飲チケットを、アプリの中の券にする画面
+  🏬 三越のレジで買っていただいた飲み比べチケットを、アプリの中の券にする画面
   ・設計＝docs/2026-10-31_三越_レジで買った券をアプリに入れる_設計.md
   ・審査＝docs/2026-10-31_三越_設計審査_審査会記録.md（平均86.3点・全員承認・条件付き通過）
   ・受け口＝GAS の doGet action=dept_claim（dept_claim.js の handleDeptClaim_）
@@ -66,7 +66,7 @@
 </style>
 </head>
 <body>
-<div class="bar">試飲チケットを受け取る</div>
+<div class="bar">飲み比べチケットを受け取る</div>
 <div id="status"><div class="spin"></div>受け取りの手続きをしています…</div>
 <div id="main" class="wrap hidden"></div>
 
@@ -180,10 +180,14 @@
     $("main").innerHTML =
       '<div class="check">✓</div>' +
       '<div class="num">' + n + '枚</div>' +
-      '<div class="headline">試飲チケットを受け取りました。</div>' +
+      '<div class="headline">飲み比べチケットを受け取りました。</div>' +
       '<div class="card">' +
         'このチケットは、<b>会場のブースでロースターの一杯と交換</b>できます。<br>' +
         'ブースに置いてあるQRを読み取ってお使いください。<br>' +
+        /* ★2026-12-08 足しました。カードに日付を刷らなくなったので、
+         *   いつまで使えるかを ここでお伝えします（本部のご指示④）。
+         *   ★期限が取れないときは、この行そのものを出しません。 */
+        (data.expiry ? 'このチケットは<b>' + esc(data.expiry) + 'まで</b>お使いいただけます。<br>' : '') +
         '受け取ったチケットは、アプリの「購入履歴」からいつでもご確認いただけます。' +
       '</div>' +
       noteHtml(doneNote(data));
